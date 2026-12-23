@@ -511,6 +511,13 @@ def build_home(site: dict[str, Any], notes: list[dict[str, Any]], comments_map: 
         for s in site["skills"]
     )
 
+    has_equal = any("*" in a["name"] for p in site["publications"] for a in p["authors"])
+    equal_note = (
+        f'\n      <p style="font-size:0.84rem;color:var(--text-faint);margin-top:0.4rem;">{bi("* denotes equal contribution.", "* 表示共同第一作者。")}</p>'
+        if has_equal
+        else ""
+    )
+
     body = f"""    <section id="about" class="hero">
       <div class="hero-bio">
         <h1 class="hero-name">{html.escape(site['site_title'])}<span class="cn">{html.escape(site['cn_name'])}</span></h1>
@@ -559,8 +566,7 @@ def build_home(site: dict[str, Any], notes: list[dict[str, Any]], comments_map: 
       <div class="section-header">
         <h2>{bi('Publications &amp; Preprints', '论文与预印本')}</h2>
       </div>
-{chr(10).join(pubs_chunks)}
-      <p style="font-size:0.84rem;color:var(--text-faint);margin-top:0.4rem;">{bi('* denotes equal contribution.', '* 表示共同第一作者。')}</p>
+{chr(10).join(pubs_chunks)}{equal_note}
     </section>
 
     <section id="experience" class="section">

@@ -93,28 +93,6 @@
         {"label": "arXiv", "url": "https://arxiv.org/abs/2611.22994"}
       ],
       "bibtex": "@article{wang2026relaywam,\n  title={Making Future-Predictive Representations Actionable},\n  author={Wang, Fangchuan and Zhang, Hao and Zhao, Qiyan and Zhao, Huanqi and Ye, Guanting and Zhang, Xu-Yao and Gao, Yuqing},\n  journal={arXiv preprint arXiv:2611.22994},\n  year={2026}\n}"
-    },
-    {
-      "id": "atrope2026",
-      "venue": "Preprint 2026",
-      "role": "Co-First Author",
-      "role_zh": "共同第一作者",
-      "title": "Ordered Action Transport for Generative Robot Policies (AT-RoPE)",
-      "authors": [
-        {"name": "Guanting Ye*"},
-        {"name": "Fangchuan Wang*", "me": true},
-        {"name": "Wenhao Yu"},
-        {"name": "Jiahao Li"},
-        {"name": "Haohan Ge"},
-        {"name": "Qiyan Zhao"},
-        {"name": "Xiaofeng Zhang"},
-        {"name": "Sin-Chi Kuok"},
-        {"name": "Ka-Veng Yuen"}
-      ],
-      "summary": "Introduces Action-Transport RoPE (AT-RoPE), dynamically parameterizing non-commutative orthogonal transport operators from step-wise actions to modulate rotary attention across action chunks. Adapts CoT attribution diagnostics to quantify intra-chunk temporal coupling, showing consistent long-horizon and zero-shot robustness gains across 4 VLA/WAM backbones on LIBERO, RoboTwin 2.0, and LIBERO-Plus/Pro.",
-      "summary_zh": "针对标准 RoPE 仅编码静态步距、忽略物理运动与执行顺序的问题，提出以单步动作动态参数化非交换正交传输算子的 AT-RoPE；同时迁移 CoT 归因方法量化 Action Chunk 内跨步时序耦合，揭示 Fast-WAM 块尾部时序退化，在 4 类 VLA/WAM 主干及 LIBERO、RoboTwin 2.0、LIBERO-Plus/Pro 上一致提升长程成功率与零样本鲁棒性。",
-      "links": [],
-      "bibtex": "@article{ye2026atrope,\n  title={Ordered Action Transport for Generative Robot Policies},\n  author={Ye, Guanting and Wang, Fangchuan and Yu, Wenhao and Li, Jiahao and Ge, Haohan and Zhao, Qiyan and Zhang, Xiaofeng and Kuok, Sin-Chi and Yuen, Ka-Veng},\n  journal={Preprint},\n  year={2026}\n}"
     }
   ],
   "experience": [
