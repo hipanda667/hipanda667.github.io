@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,61 +20,99 @@
     <div class="nav-inner">
       <a class="site-brand" href="../index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="../index.html#about">About</a>
-        <a href="../index.html#publications">Publications</a>
-        <a href="../index.html#projects">Projects</a>
-        <a href="../notes/index.html" class="active">Research Notes</a>
-        <a href="../cv.html">CV</a>
-        <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        <a href="../index.html#about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+        <a href="../index.html#publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a>
+        <a href="../index.html#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></a>
+        <a href="../notes/index.html" class="active"><span class="lang-en">Research Notes</span><span class="lang-zh">研究笔记</span></a>
+        <a href="../cv.html"><span class="lang-en">CV</span><span class="lang-zh">简历</span></a>
+        <span class="nav-controls">
+          <button id="lang-toggle" class="lang-toggle" type="button">中文</button>
+          <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        </span>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; Back to Research Notes</a></p>
+    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; <span class="lang-en">Back to Research Notes</span><span class="lang-zh">返回全部研究笔记</span></a></p>
     <article>
       <header class="article-header">
-        <div class="article-kicker">Benchmarks &amp; Real-Robot Systems</div>
-        <h1 class="article-title">Real-Robot VLA Deployment Experience</h1>
-        <p class="article-subtitle">Direct translation of my original Chinese note: VLA的真机部署经验</p>
+        <div class="article-kicker"><span class="lang-en">Benchmarks &amp; Real-Robot Systems</span><span class="lang-zh">基准与真机系统</span></div>
+        <h1 class="article-title"><span class="lang-en">Real-Robot VLA Deployment Experience</span><span class="lang-zh">VLA的真机部署经验</span></h1>
+        <p class="article-subtitle"><span class="lang-en">Direct English translation of my original RedNote post</span><span class="lang-zh">小红书原文存档（图文整理）</span></p>
         <div class="article-meta">
           <span>2026-08-18</span>
           <span>5 min read</span>
-          <span>Fangchuan Wang</span>
+          <span><span class="lang-en">Fangchuan Wang</span><span class="lang-zh">王方川 (33)</span></span>
+          <span>&#9825; 333</span>
         </div>
-        <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">Real-Robot</span><span class="tag">Piper</span><span class="tag">ROS</span><span class="tag">Async Inference</span><span class="tag">Deployment</span><span class="tag">VLA</span></div>
+        <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">Real-Robot</span><span class="tag">Piper</span><span class="tag">ROS</span><span class="tag">Async Inference</span><span class="tag">Deployment</span></div>
       </header>
-      <div class="prose">
+      <div class="prose lang-en">
 <p>This is a personal summary of my real-robot deployment experience covering SFT data collection, model training, and real-robot serving. So far I have worked mainly with <strong>Piper</strong> arms; I will update this as I gain more hardware experience.</p>
-<p>In most real-robot deployments, training and inference are separated. To keep things clear, I split the setup into three machines:</p>
-<ul><li><strong>Training machine:</strong> trains the model.</li><li><strong>Inference machine:</strong> serves the trained weights (Server).</li><li><strong>Control / operation machine:</strong> runs ROS and controls the arm (Client).</li></ul>
-<p>A full real-robot workflow builds on a policy (existing, reproduced, or modified), then connects Server and Client across three stages: <strong>Data Collection $\rightarrow$ Training $\rightarrow$ Inference &amp; Deployment</strong>.</p>
+<p>In most real-robot deployments, training and inference are separated. To keep things clear, I split the setup into three machines: <strong>Training machine</strong> (trains the model), <strong>Inference machine</strong> (serves weights as Server), and <strong>Control machine</strong> (runs ROS as Client).</p>
 <h2>1. Data Collection (Control Machine)</h2>
-<p>If you are setting up a brand-new arm from scratch:</p>
-<ol><li><strong>Verify CAN communication first before touching ROS.</strong> Loose wires or hardware issues happen often; use a simple script to confirm the arm connects reliably before bringing up ROS (ROS 1 or ROS 2 both work similarly here).</li><li><strong>Verify camera connections.</strong> A powered USB hub lets a single laptop connect cameras and CAN adapters simultaneously (though a desktop/workstation is preferable over a laptop).</li><li><strong>Set up ROS communication</strong> so both collection and inference client share the same ROS interface.</li><li><strong>Write or adopt a recording script.</strong> Define your task, data format, and collection procedure clearly upfront. I used a dual-arm <strong>Cobot Magic</strong> setup recording <strong>HDF5</strong>. If you already know which policy codebase you will train on, record directly in its native format to avoid extra format conversions.</li></ol>
-<p><strong>Dataset scale:</strong> Roughly <code>90–120</code> trajectories for complex long-horizon tasks, and <code>30–60</code> for simpler tasks. Keep demonstrations diverse—collecting lots of nearly identical trajectories adds little value.</p>
-<p><strong>Piper tip:</strong> Piper supports master and slave modes. Master mode has gravity compensation so you can drag-teach smoothly; slave mode is near unpowered. Double-clicking the teach button enters/exits teach mode to replay your dragged trajectory.</p>
+<ol><li><strong>Verify CAN communication first before touching ROS.</strong> Loose wires or hardware issues happen often; confirm reliable connection with a script first, then build ROS (ROS 1 or ROS 2 both work similarly here).</li><li><strong>Verify camera connections.</strong> A powered USB hub lets one laptop connect cameras and CAN adapters (though a desktop is preferable).</li><li><strong>Set up ROS communication</strong> shared between collection and inference client.</li><li><strong>Recording script and format:</strong> Define your task, format, and pipeline clearly. I used dual-arm Cobot Magic recording HDF5. Recording directly in your target training repo&#x27;s format avoids extra conversions.</li></ol>
+<p><strong>Dataset scale:</strong> ~90–120 trajectories for complex long-horizon tasks; ~30–60 for simpler ones. Keep data diverse—identical repeats add little value. On Piper, master mode has gravity compensation for drag teaching, while slave mode is near unpowered.</p>
 <h2>2. Training Machine</h2>
-<ol><li><strong>Inspect data before training:</strong> Write a quick script to filter out corrupted/garbage episodes, incomplete rollouts, or long static pauses.</li><li><strong>Enforce exact observation/action parity</strong> between collection and training.</li><li><strong>Verify computed <code>norm_stats</code>:</strong> Prefer the baseline repository&#x27;s original normalization script; if you implement it yourself, double-check the stats so training doesn&#x27;t collapse.</li><li><strong>Keep training and inference in the same repo whenever possible</strong> to avoid version/config conflicts. For custom models, reuse the server from your simulation/baseline repo or integrate into deployment frameworks like <code>RLinf</code> or <code>OpenPI</code>; for reproducing/fine-tuning large baselines like $\pi_{0.5}$, using the official train+infer stack directly is usually cleanest.</li></ol>
+<ol><li>Inspect and clean corrupted episodes or long static pauses before training.</li><li>Ensure observation/action definitions match byte-for-byte between collection and training.</li><li>Verify computed <code>norm_stats</code> using the baseline repo&#x27;s canonical script so training doesn&#x27;t collapse.</li><li>Keep training and inference in the same repo whenever possible (or integrate into frameworks like <code>RLinf</code> / <code>OpenPI</code>).</li></ol>
 <h2>3. Inference Machine (Server)</h2>
-<ol><li>Run the inference server from the training repository on a fixed port so the client can continuously query it, keeping the server–client contract crystal clear.</li><li><strong>Decide synchronous vs. asynchronous inference:</strong> For asynchronous inference, you can adopt an existing open-source implementation (such as LeRobot) or write your own—remembering to update client and server together.</li><li><strong>Tune action horizon and published chunk length:</strong> Among <code>10</code>, <code>16</code>, and <code>25</code> that I tested, <code>16</code> felt best.</li><li><strong>Smoothness:</strong> Adding <strong>RTC</strong> or interpolation smoothing makes motion noticeably smoother (mostly implemented on the client side, aligned with the server).</li></ol>
+<ol><li>Expose the server on a fixed port with a clear server–client contract.</li><li>Choose <strong>asynchronous vs. synchronous</strong> inference intentionally (updating server and client together).</li><li>Tune action horizon and published chunk length—among <code>10</code>, <code>16</code>, and <code>25</code>, <code>16</code> worked best for me.</li><li>Add <strong>RTC</strong> or interpolation smoothing to make arm motion smooth.</li></ol>
 <h2>4. Control Machine (Client)</h2>
-<ol><li><strong>Dry-run 5–10 steps before full rollout</strong> to inspect whether predicted chunks contain sudden jumps or anomalies.</li><li><strong>Add safety guards</strong> (joint/velocity limits) to prevent the arm from hurting anyone.</li><li>In my setup, the client directly publishes the absolute positions returned by the server without extra coordinate transforms.</li><li>For control-frequency trade-offs, NVIDIA&#x27;s paper <em>How Fast Can I Run My VLA?</em> (<code>arXiv:2602.18397</code>) is a great read: practical VLA execution typically spans <code>10–100 Hz</code>, and <code>25–30 Hz</code> already works very well in my experiments. Add per-stage timing logs on the client to spot abnormal latency spikes—though the biggest latency chunk is usually policy forward inference itself.</li></ol>
-<p>Get the full end-to-end loop working reliably first, then optimize the details.</p>
+<ol><li>Dry-run 5–10 steps before full rollout to catch sudden chunk jumps.</li><li>Add safety limits to prevent collisions or injury.</li><li>Publish absolute positions returned by the server directly.</li><li>Refer to NVIDIA&#x27;s <em>How Fast Can I Run My VLA?</em> (<code>arXiv:2602.18397</code>): practical execution spans <code>10–100 Hz</code>, and <code>25–30 Hz</code> already works well. Add timing instrumentation on the client to pinpoint bottlenecks (usually model forward inference).</li></ol>
+      </div>
+      <div class="prose lang-zh">
+<p>本篇为个人真机部署的经验总结，涵盖 SFT 的数据采集、模型训练、真机部署等环节，本人经验不是很充分，使用的仅有 Piper 机械臂，后续做多了会整理新的版本，如果有错误恳请指出。</p>
+<p>大部分的真机部署应该是训练与推理分开，为了方便各个情况区分，以下我分成<strong>训练机、推理机、操作机</strong>，分别对应完成模型训练、权重部署的服务端、启动 ROS 的客户端。一个完整真机实验流程建立在 policy 上，主体是 server 和 client，流程大体是采集、训练、推理部署。</p>
+<h2>数据采集（操作机）</h2>
+<ol><li>在完整搭建 ROS 端之前，建议首先确保机械臂的 CAN 通信连接正常（有可能是接触不良/硬件问题，建议使用脚本确认）；机械臂能够正确连接之后再搭建 ROS 服务端（ROS 1 / ROS 2 都可以，区别不大）。</li><li>确保相机的连接正常，可以买一个拓展插口方便同时插摄像头/CAN 等，当然不建议用笔记本。</li><li>搭建 ROS 通信，采集和客户端是在一套 ROS 上的。</li><li>写采集脚本或使用开源采集脚本：明确任务、数据格式和采集流程。我使用的是 Cobot Magic 双臂，采集 HDF5 格式数据；如果明确训练什么模型，也可以直接采集对应格式避免再转换一次。</li></ol>
+<p><strong>数据规模</strong>：长时序复杂点的任务大概 90～120 条左右，其余大概 30～60 条左右，采集时尽量丰富一点，数据完全一样只是数量多就没有意义。<strong>Piper 机械臂</strong>：分为主臂（带重力补偿，可随意拖拽）和从臂（接近断电状态）模式，通过示教按钮进入示教与复现。</p>
+<h2>训练机</h2>
+<ol><li>开始训练之前检查数据，过滤掉采集错误、不完整或长时间静止帧的数据。</li><li>确保训练端和采集端 observation / action definition 完全一致。</li><li>检查计算好的 <code>norm_stats</code>，建议使用复现/baseline 原有仓库的计算脚本，避免训练崩掉。</li><li>训练和推理尽量使用同一个仓库，方便管理避免冲突；自定义模型可接入原有 server 或 RLinf / PhyAI 等部署框架，微调 $\pi_{0.5}$ 等大 baseline 建议直接使用原版训练+推理。</li></ol>
+<h2>推理机（Server）</h2>
+<ol><li>在实现训练的仓库里搭建服务端，通过固定端口发布，明确服务端与客户端契约。</li><li>明确采用 <strong>asynchronous 异步推理</strong>还是 <strong>synchronous 阻塞式</strong>，异步推理需要客户端和服务端同步修改。</li><li>确定 action horizon 和实际发布的 chunk 长度，目前尝试过 10、16、25，感觉 16 好一点。</li><li>可以通过加入 <strong>RTC / 插值平滑</strong>让动作变得丝滑（主要在客户端，尽量在 server 端也对齐）。</li></ol>
+<h2>操作机（Client）</h2>
+<ol><li>正式部署前建议进行 5 步、10 步的 debug，检查有无异常、chunk 是否突变。</li><li>尽量写保护措施避免打人。</li><li>我这里发布的就是 server 端直接返回来的绝对位置，没有加额外 transform。</li><li>可以看一下英伟达的论文 <code>2602.18397</code> <em>How Fast Can I Run My VLA?</em>：总体 action 执行频率一般在 10 Hz 到 100 Hz 之间，目前实现在 25–30 Hz 效果就很 work；可在客户端加上时间 debug 定位异常耗时（大头通常是模型推理）。先确保整套流程跑通，再针对细节优化～（本篇无 AI 润色）</li></ol>
       </div>
     <aside class="source-box">
-      <strong>Original Chinese Post:</strong> Directly translated from my RedNote post
-      <a href="https://www.xiaohongshu.com/explore/6a84369d0000000005028699" target="_blank" rel="noopener">&ldquo;VLA的真机部署经验&rdquo;</a>.
+      <span class="lang-en"><strong>Original Chinese Post:</strong> Directly translated from my RedNote post <a href="https://www.xiaohongshu.com/explore/6a84369d0000000005028699" target="_blank" rel="noopener">&ldquo;VLA的真机部署经验&rdquo;</a>. Click <strong>中文</strong> in the top bar to read the exact Chinese original.</span><span class="lang-zh"><strong>小红书原帖：</strong> 中文版保留我在小红书发布的原文 <a href="https://www.xiaohongshu.com/explore/6a84369d0000000005028699" target="_blank" rel="noopener">《VLA的真机部署经验》</a>，点击顶部 <strong>EN</strong> 可切换英文直译版。</span>
     </aside>
     </article>
+    <section class="comments-section" id="comments">
+      <div class="comments-header">
+        <h2><span class="lang-en">Comments &amp; Discussion</span><span class="lang-zh">评论区讨论</span></h2>
+        <span class="comments-count"><span class="lang-en">2 comments from RedNote</span><span class="lang-zh">来自小红书原帖 · 共 2 条</span></span>
+      </div>
+      <div class="comment-list">
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">Ray蒐羅</span>
+            <span class="comment-time">2026-08-24</span>
+            
+          </div>
+          <p class="comment-body">收藏了[派对R]</p>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">薛尔曼</span>
+            <span class="comment-time">2026-08-18</span>
+            <span class="comment-likes">&#9825; 3</span>
+          </div>
+          <p class="comment-body">[点赞R]</p>
+        </div>
+      </div>
+      <p style="margin-top:0.9rem;font-size:0.84rem;color:var(--text-faint);">
+        <a href="https://www.xiaohongshu.com/explore/6a84369d0000000005028699" target="_blank" rel="noopener"><span class="lang-en">View full thread or reply on RedNote &rarr;</span><span class="lang-zh">前往小红书原帖查看完整讨论或回复 &rarr;</span></a>
+      </p>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; Xinjiang University</div>
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; <span class="lang-en">Xinjiang University</span><span class="lang-zh">新疆大学</span></div>
     <div>
-      <a href="mailto:wangfangchuan@stu.xju.edu.cn">Email</a> &middot;
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a> &middot;
       <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
-      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener">RedNote</a>
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener"><span class="lang-en">RedNote</span><span class="lang-zh">小红书</span></a>
     </div>
   </footer>
 </body>

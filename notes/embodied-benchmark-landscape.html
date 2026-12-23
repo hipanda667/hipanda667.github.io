@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Current Landscape of Embodied AI Benchmarks — Fangchuan Wang</title>
+  <meta name="description" content="Field summary of four major embodied benchmarks I recently ran—LIBERO, RoboDojo (with DM0.5 notes), RoboTwin 2.0, and LIBERO-Pro/Plus—covering compute cost, evaluation pitfalls, and practical tips.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="site-brand" href="../index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html#about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+        <a href="../index.html#publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a>
+        <a href="../index.html#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></a>
+        <a href="../notes/index.html" class="active"><span class="lang-en">Research Notes</span><span class="lang-zh">研究笔记</span></a>
+        <a href="../cv.html"><span class="lang-en">CV</span><span class="lang-zh">简历</span></a>
+        <span class="nav-controls">
+          <button id="lang-toggle" class="lang-toggle" type="button">中文</button>
+          <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; <span class="lang-en">Back to Research Notes</span><span class="lang-zh">返回全部研究笔记</span></a></p>
+    <article>
+      <header class="article-header">
+        <div class="article-kicker"><span class="lang-en">Benchmarks &amp; Real-Robot Systems</span><span class="lang-zh">基准与真机系统</span></div>
+        <h1 class="article-title"><span class="lang-en">The Current Landscape of Embodied AI Benchmarks</span><span class="lang-zh">具身的bench现状</span></h1>
+        <p class="article-subtitle"><span class="lang-en">Direct English translation of my original RedNote post</span><span class="lang-zh">小红书原文存档（图文整理）</span></p>
+        <div class="article-meta">
+          <span>2026-08-31</span>
+          <span>5 min read</span>
+          <span><span class="lang-en">Fangchuan Wang</span><span class="lang-zh">王方川 (33)</span></span>
+          <span>&#9825; 91</span>
+        </div>
+        <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">Benchmarks</span><span class="tag">LIBERO</span><span class="tag">RoboDojo</span><span class="tag">RoboTwin 2.0</span><span class="tag">DM0.5</span></div>
+      </header>
+      <div class="prose lang-en">
+<p>Embodied benchmarks can feel chaotic right now—few cleanly isolate real model capability, and without a sharp research question it&#x27;s hard to validate a proposed module. Having run several benchmarks recently, here is my personal summary of their traits, compute costs, and quirks.</p>
+<h2>1. LIBERO</h2>
+<p>The classic veteran. Everyone jokes it&#x27;s saturated (while still running it), with scores near 99–100%. Its big advantage is <strong>speed and low cost</strong>: training plus evaluation can finish in a single day, and pairing with LIBERO-Plus / LIBERO-Pro cheaply expands stress tests—making it ideal for fast debugging and sanity checks.</p>
+<ul><li><strong>Tips:</strong> On 8 GPUs, ~10 epochs already reach ~99% SOTA (4B–7B models take ~6–22 hours); smaller chunk size and batch size around <code>128</code> work well.</li></ul>
+<h2>2. RoboDojo</h2>
+<p>From the RoboTwin authors—much harder, with most policies still around ~20%, combining simulation and real-world dimensions across <strong>Memory</strong>, <strong>Long-Horizon</strong>, and <strong>Precision</strong>. Compared with saturated LIBERO, RoboDojo provides far sharper discrimination.</p>
+<p>At the time of writing (Aug 31, 2026), Dexmal&#x27;s <strong>DM0.5</strong> ranked #1 with <code>24.90</code> score / <code>19.34%</code> average SR (notably <code>47.74</code> / <code>47.44%</code> on Memory vs. #2&#x27;s <code>13.37</code> / <code>12.11%</code>, while $\pi_{0.5}$ scored less than half). Architecture-wise, DM0.5 combines a 4B VLM + 680M Action Expert pretrained on ~150k hours of robot, egocentric, and 3D-reconstructed data with history context modeling, Embodiment CoT, and Trajectory Alignment. On the systems side, Vision TensorRT + FlexAttention + FP8 + Triton + CUDA Graph cut RTX 4090D latency from <code>534.04 ms</code> to <code>57.49 ms</code> (~9.29× speedup) while keeping LIBERO 2,000-episode SR intact (<code>98.45%</code> $\rightarrow$ <code>98.40%</code>).</p>
+<h2>3. RoboTwin 2.0</h2>
+<p>Impressive dual-arm ALOHA benchmark supporting Real2Sim2Real workflows with genuinely challenging tasks. The downside is <strong>massive compute cost</strong>: 50 tasks × 2 settings (clean/random) × 100 episodes = <strong>10,000 evaluation episodes</strong>, with training taking 2–3 days and hard tasks (up to 1,700 steps) taking half a day for a single task. I&#x27;d rate it 6/10 right now (would be 8/10 if not for some models mixing clean + random training data to inflate the hard random leaderboard).</p>
+<h2>4. LIBERO-Pro &amp; LIBERO-Plus</h2>
+<p>Huge advantage: <strong>zero extra training required</strong>—just run inference directly in roughly half a day. Pro requires slightly more evaluation rollouts than Plus (and had a couple minor bugs on task perturbations when I ran it), but overall very worthwhile since everyone runs LIBERO anyway.</p>
+      </div>
+      <div class="prose lang-zh">
+<p>是不是感觉具身的 bench 有点混乱呢？我感觉很少有能够直接验证模型能力的 bench，而且如果没有一个很清晰的问题，只是加上自己的创新模块，通过这些 bench 也很难验证自己的动机。这几天刷了不少 bench，这里总结一下各个 bench 的特点、需要的资源、推理训练的注意点以及部分个人吐槽。</p>
+<h2>1. LIBERO</h2>
+<p>算是老前辈了，大家都在吐槽被刷烂了（虽然还在刷 hhhh），分数大部分接近满分，单看这个很难看模型能力。但优点是实验量少、训练快（一天能做完训练+评估），结合 LIBERO-Plus 和 LIBERO-Pro 可以低成本扩展实验量，很适合检验创新点、跑通与 debug。</p>
+<ul><li><strong>Tips</strong>：8 卡训练大概 10 个 epoch 效果就很好了（4B–7B 模型约 6～22 小时），建议 chunk 小一点、batch size 128 左右。</li></ul>
+<h2>2. RoboDojo</h2>
+<p>RoboTwin 作者的另一个工作，难度比较大，大部分分数还在 20% 左右，分成了 <strong>Memory、Long-Horizon、Precision</strong> 等维度，区分度比接近饱和的 LIBERO 明显更强。</p>
+<p>截至 2026 年 8 月 31 日，原力灵机的 <strong>DM0.5</strong> 取得榜一（综合得分 24.90 / 平均成功率 19.34%，其中 Memory 维度 47.74 分 / 47.44% 成功率，而第二名仅为 13.37 分 / 12.11%，$\pi_{0.5}$ 不到其一半）。从预训练看，DM0.5 采用 4B VLM + 680M Action Expert、约 15 万小时多源数据，并加入历史上下文建模、Embodiment CoT 与 Trajectory Alignment；推理侧通过 Vision TensorRT、FlexAttention、FP8、Triton Kernel 与 CUDA Graph 在 RTX 4090D 上将延迟从 <strong>534.04 ms 降至 57.49 ms</strong>（约 9.29× 加速），在 2,000 个 LIBERO episodes 上成功率仅从 98.45% 变为 98.40%。</p>
+<h2>3. RoboTwin 2.0</h2>
+<p>很惊艳，双臂 ALOHA 任务，理论上可实现 Real2Sim2Real，部分 task 很有难度。缺点是实验量巨大：完整 50 个 task 分为 clean 和 random，训练约 2–3 天，评估 $50 \times 2 \times 100 = 10,000$ 个 episode，难的 task 步数上限 1700，单个 task 甚至能跑半天。给到 6 分（本来能给 8 分，因为现在很多模型用 clean + rand 共同训练来测 rand，把原本很难的 rand 榜刷得虚高）。</p>
+<h2>4. LIBERO-Pro / LIBERO-Plus</h2>
+<p>最大优点是成本低，不需要额外训练直接推理，大概半天就能完成。Pro 相对 Plus 推理量更大一些（跑 task 扰动时遇到过一点小 bug），总体上还是很值得做的 bench。（少部分使用了 AI 润色来准确表达）</p>
+      </div>
+    <aside class="source-box">
+      <span class="lang-en"><strong>Original Chinese Post:</strong> Directly translated from my RedNote post <a href="https://www.xiaohongshu.com/explore/6a957a2b000000000b025221" target="_blank" rel="noopener">&ldquo;具身的bench现状&rdquo;</a>. Click <strong>中文</strong> in the top bar to read the exact Chinese original.</span><span class="lang-zh"><strong>小红书原帖：</strong> 中文版保留我在小红书发布的原文 <a href="https://www.xiaohongshu.com/explore/6a957a2b000000000b025221" target="_blank" rel="noopener">《具身的bench现状》</a>，点击顶部 <strong>EN</strong> 可切换英文直译版。</span>
+    </aside>
+    </article>
+    <section class="comments-section" id="comments">
+      <div class="comments-header">
+        <h2><span class="lang-en">Comments &amp; Discussion</span><span class="lang-zh">评论区讨论</span></h2>
+        <span class="comments-count"><span class="lang-en">14 comments from RedNote</span><span class="lang-zh">来自小红书原帖 · 共 14 条</span></span>
+      </div>
+      <div class="comment-list">
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">Watson</span>
+            <span class="comment-time">2026-08-31</span>
+            <span class="comment-likes">&#9825; 10</span>
+          </div>
+          <p class="comment-body">dm0.5 软广吗[笑哭R]</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-08-31</span>
+              
+            </div>
+            <p class="comment-body">[doge]</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">Yue Chen（陈越）</span>
+            <span class="comment-time">2026-08-31</span>
+            <span class="comment-likes">&#9825; 5</span>
+          </div>
+          <p class="comment-body">感谢关注robodojo[doge]</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-08-31</span>
+              
+            </div>
+            <p class="comment-body">[派对R][派对R]</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">Eureka</span>
+            <span class="comment-time">2026-08-31</span>
+            
+          </div>
+          <p class="comment-body">robotwin评估10000 episodes 大概需要多久啊</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-08-31</span>
+              
+            </div>
+            <p class="comment-body">[捂脸R][捂脸R][捂脸R]2-3天， 16个进程，刷了会不幸</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">Purshow</span>
+            <span class="comment-time">2026-08-31</span>
+            <span class="comment-likes">&#9825; 1</span>
+          </div>
+          <p class="comment-body">为什么现在关注 robocasa365 的越来越少了呀</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-08-31</span>
+              
+            </div>
+            <p class="comment-body">可能作为主实验的少了吧[捂脸R]</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">鬼灭之刃</span>
+            <span class="comment-time">2026-08-31</span>
+            <span class="comment-likes">&#9825; 2</span>
+          </div>
+          <p class="comment-body">真强的benchmark 不多 robodojo 算一个</p>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">56427mo</span>
+            <span class="comment-time">2026-08-31</span>
+            
+          </div>
+          <p class="comment-body">具身不光bench混乱[笑哭R]各自起炉灶，乱挖坑，力大砖飞外加落地难，纯纯好水论文而已</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-08-31</span>
+              
+            </div>
+            <p class="comment-body">[扯脸H][扯脸H]赞一个</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">Aq</span>
+            <span class="comment-time">2026-08-31</span>
+            <span class="comment-likes">&#9825; 3</span>
+          </div>
+          <p class="comment-body">谁充钱了一眼可见[doge]</p>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">名字还没想好</span>
+            <span class="comment-time">2026-09-03</span>
+            
+          </div>
+          <p class="comment-body">感谢关注libero-pro[派对R]</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-09-03</span>
+              
+            </div>
+            <p class="comment-body">是作者[派对R][派对R]好多作者来光顾，我可太幸运了</p>
+          </div>
+        </div>
+        </div>
+      </div>
+      <p style="margin-top:0.9rem;font-size:0.84rem;color:var(--text-faint);">
+        <a href="https://www.xiaohongshu.com/explore/6a957a2b000000000b025221" target="_blank" rel="noopener"><span class="lang-en">View full thread or reply on RedNote &rarr;</span><span class="lang-zh">前往小红书原帖查看完整讨论或回复 &rarr;</span></a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; <span class="lang-en">Xinjiang University</span><span class="lang-zh">新疆大学</span></div>
+    <div>
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a> &middot;
+      <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener"><span class="lang-en">RedNote</span><span class="lang-zh">小红书</span></a>
+    </div>
+  </footer>
+</body>
+</html>

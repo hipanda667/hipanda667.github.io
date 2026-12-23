@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 Annual Reflection: Research Taste, AI Papers, and Personal Growth — Fangchuan Wang</title>
+  <meta name="description" content="My 2026 reflections as a sophomore on the post-AI paper boom, why problem-finding and reliability matter more than A+B ideas, training yourself like a model, and my general goal of building robots.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="site-brand" href="../index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html#about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+        <a href="../index.html#publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a>
+        <a href="../index.html#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></a>
+        <a href="../notes/index.html" class="active"><span class="lang-en">Research Notes</span><span class="lang-zh">研究笔记</span></a>
+        <a href="../cv.html"><span class="lang-en">CV</span><span class="lang-zh">简历</span></a>
+        <span class="nav-controls">
+          <button id="lang-toggle" class="lang-toggle" type="button">中文</button>
+          <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; <span class="lang-en">Back to Research Notes</span><span class="lang-zh">返回全部研究笔记</span></a></p>
+    <article>
+      <header class="article-header">
+        <div class="article-kicker"><span class="lang-en">Research Reflections</span><span class="lang-zh">科研随笔与工具</span></div>
+        <h1 class="article-title"><span class="lang-en">2026 Annual Reflection: Research Taste, AI Papers, and Personal Growth</span><span class="lang-zh">26年年度总结</span></h1>
+        <p class="article-subtitle"><span class="lang-en">Direct English translation of my original RedNote post</span><span class="lang-zh">小红书原文存档（图文整理）</span></p>
+        <div class="article-meta">
+          <span>2026-12-21</span>
+          <span>10 min read</span>
+          <span><span class="lang-en">Fangchuan Wang</span><span class="lang-zh">王方川 (33)</span></span>
+          <span>&#9825; 49</span>
+        </div>
+        <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">Annual Summary</span><span class="tag">Research Taste</span><span class="tag">AI Era</span><span class="tag">Reflection</span></div>
+      </header>
+      <div class="prose lang-en">
+<h2>Foreword</h2>
+<p>There are way too many cliché posts complaining about how bleak things are without ever saying what people should actually do—I really dislike that. Rather than selling anxiety, this note simply records my own observations and thoughts in 2026 on the wave of AI conference papers, research taste, and personal skill building. Please read this as thoughts from a sophomore rather than a PhD; discussion is always welcome.</p>
+<h2>What Should Research Look Like in the Post-AI Era?</h2>
+<p>As AI grows stronger, intelligence is gradually shifting from a labor factor into a capital factor. Setting aside omnipotent AGI for now, look at the period where humans aren&#x27;t yet replaced:</p>
+<ul><li><strong>Factor analysis:</strong> Graduate enrollment expansion, higher direct-admission ratios, and the decline of traditional software engineering mean more people entering AI research—and almost everyone can afford \$20/month for AI tools to produce a presentable submission. Many either chase existing problems with AI-suggested pre-AI methods, or package aimless &quot;A+B&quot; papers.</li><li><strong>Capital bottleneck:</strong> GPUs and real-robot platforms scale much slower. Researchers without heavy compute often crowd into zero-barrier A+B or sci-fi intuition ideas, causing massive homogeneity. If a field is an uneven circle, those shallow dents fill up immediately, whereas actually expanding the circle still requires solving <strong>real problems</strong>. Meanwhile, labs with GPUs and real robots still doing A+B papers is laughable.</li><li><strong>Conferences:</strong> A good paper solves a real problem and contributes generalizable methods or insight within one paper. Because reviewing is noisy, low-quality papers still slip in and good papers still get rejected—which is also why independent technical blogs and trust-based sharing platforms have gained influence with shorter cycles and sharper personal viewpoints.</li></ul>
+<p>Looking ahead as AI improves: (1) submission fees like ICML&#x27;s won&#x27;t stop submission growth; (2) simple AI-generated ideas will be scooped immediately; (3) the paper system won&#x27;t collapse overnight; (4) those with compute, taste, and execution will keep pushing forward.</p>
+<h2>What Should an Individual Do?</h2>
+<p><strong>Reliability &gt;&gt; Insight &gt; Engineering Ability.</strong></p>
+<p>If you don&#x27;t yet have GPUs or lab resources, seek collaboration (cold-emailing to join a group) or enter lower-capital problems. As an undergrad, ask what value you bring to a PhD or AP: proving you are <strong>reliable</strong> (consistent, solid execution and reporting) and <strong>proactive</strong> (reproducing baselines while designing small diagnostic experiments and sharing observations).</p>
+<p>Once you have baseline support, stay <strong>problem-driven</strong>: anchor every observation or method to a concrete problem (e.g., language following in VLA). Raising a great problem wins more respect than just proposing another method. Build engineering speed (including AI/tool mastery) so your iteration speed and compute/time efficiency stay high.</p>
+<p>Above all, cultivate skills AI cannot easily replace:</p>
+<ol><li><strong>Problem discovery:</strong> Accumulating diagnostic tools to uncover real issues and formulate solutions. (Pure environment-setup tricks are increasingly automated—just keep a personal notebook for engineering pitfalls.)</li><li><strong>Writing and figure-making expression:</strong> Still not solved well without strong context, and sharpening expression feeds directly back into analytical thinking.</li></ol>
+<h2>Training Yourself in the AI Wave</h2>
+<p>Human learning works just like model training—the world is a scene we continuously explain and predict. Cognition is essentially an evaluation of your internal world model. What separates humans from AI is <strong>agency</strong>: humans continuously take in real-world input and force themselves to roll out in reality.</p>
+<p>Three principles I&#x27;ve distilled:</p>
+<ol><li><strong>Maintain high-quality, large-scale input:</strong> Thinking without input turns into empty daydreaming.</li><li><strong>Define a general goal:</strong> Only with a general goal can you design your own loss function.</li><li><strong>Practice outweighs everything else:</strong> Without testing ideas in reality, you never get gradients for which direction to improve.</li></ol>
+<h2>My 2026 in Review</h2>
+<p>2026 was technically a year of failure in terms of published output—as a freshman I went through a full NeurIPS / AAAI / ICLR submission cycle with essentially zero accepted papers so far, and my first-author work still had time-crunch rough edges. Between March and October I wasted too much time on low-leverage engineering detours instead of focusing earlier on math, RL, English, and fast reproducible diagnostics.</p>
+<p>Yet it was also my fastest year of growth: learning collaboration, academic communication, research craft, and running RedNote—a huge leap coming from a family where everyone works in stable public-sector jobs. Even though I sometimes feel insecure about my undergraduate background and cold winters far from major research hubs, I genuinely feel fortunate: I have a completely supportive family, access to compute, ideas, time to test them, and good health.</p>
+<p>Remember my general goal? <strong>My general goal is to build robots.</strong> One year after setting that goal in senior year of high school, I am already writing papers as a researcher—with seven more years ahead and so much more to build.</p>
+      </div>
+      <div class="prose lang-zh">
+<h2>写在前面</h2>
+<p>各类诉说现状、陈词滥调讲惨状的帖子太多了，但是偏偏都不讲大家应该怎么做，很讨厌这一点。就不贩卖焦虑了，本篇仅为自己的一些观察思考。本篇记录了我在 2026 年关于当下 AI 顶会 Paper 浪潮，以及关于个人在科研 taste、能力培养的思考。请把我当成一个大二的学生，而不是 PhD。我没有冯骥那样的文采，如果考虑因素不足欢迎讨论。</p>
+<h2>后 AI 时代，科研应该怎么样？</h2>
+<p>随着 AI 出现和逐渐强大，智力逐渐从人身上剥离出来，从一种劳动力因素变成了资本因素。我们先不考虑那种绝对无敌 AGI，先看人类还没有完全被淘汰的时间。</p>
+<p><strong>要素分析</strong>：首先，研究生扩招、本科保研的比例上升，加上传统软件工程没落，导致很多人都会选择去做 AI 科研，总体的人数是一定会上升的，整个池子里面投入到的总时间会增加。而这些绝大部分人都是会支付起每月 20 刀的 AI 费用的，每个人都是有能力去产出一篇像样的投稿的。这些人会无时不刻地盯着当前每个领域所发现的一些问题，用一些 AI 推荐的前 AI 时代方法去解决这些问题，或者干脆不发现问题，直接是 A+B 式的无的放矢，通过包装来产出文章。</p>
+<p>但是，显卡、真机平台等相对重资本因素增长相对缓慢。这意味着只能做一些大家都会去做、没有门槛的工作，比如 A+B 类以及靠直觉和科幻点子来产出 idea，所以可以看见有很多同质类的工作。如果把整个领域比作一个凹凸不平的圆形，那些坑坑洼洼的地方会很快被占领，而真正让圆形凸起某部分、增长整个范围的，还是需要解决真正的问题。至于那些有卡和真机的人，能够将资本人力聚集，却仍然选择做 A+B 类的就可笑了。</p>
+<p><strong>会议制度</strong>：好论文是在单个篇幅内，能够解决问题、提供给这个领域一些贡献和通用方法/insight 的。受限于审稿难度，低质量工作还是会被接受，真正好的文章也有概率被拒绝。大粉理论正是靠这个增长起来的——通过个人信任背书和平台推送机制，以及对这个领域真的有用的 insight 和发现来增强影响，周期更短、更需要个人观点和真正贡献。</p>
+<p>综上，随着 AI 增长，未来会发生什么？</p>
+<ol><li>ICML 的收费阻止不了论文数量暴涨，正是这些能够大量投稿的人拥有资本；</li><li>简单的 AI 直出 idea 会快速扩充，做慢的就不用做了，会有人做；</li><li>短时间内论文制度还是不会崩塌的，它仍然有效，除非越来越极端；</li><li>那些有卡有资本、有能力的人会继续高歌猛进，做出一些文章（这在哪个时代都会有的）。</li></ol>
+<h2>对于个人而言，我们应该怎么做？</h2>
+<p><strong>靠谱 &gt;&gt; insight &gt; 工程能力。</strong></p>
+<p>如果你还是没有卡没有资源（比如单卡 32G 到两卡 80G），一个方法是去寻求合作，通过套磁进组来获取资源，或者切入一些低资本要求的领域。作为本科生，在套磁时需要考虑两点：证明你能干活、能够给出稳定靠谱的汇报工作（提供稳定性）；另一个是需要大胆主动去尝试，复现 baseline 的同时自己设计一些小的实验、发现不同现象，然后大胆思考分享。</p>
+<p>如果你有了基本的保障，持续保持思考，选择以<strong>问题驱动</strong>为核心的思路去做科研——锚定一个具体的问题（比如 VLA 的 language following 问题）来设计方法或分析现象。提出一个好的问题买账的人要多于一个好的方法。同时积累工程能力（使用 AI 与工具），这决定了你手快不快以及时间和算力的利用效率。</p>
+<p>最关键的是沉淀那些 AI 真正取代不了的能力：</p>
+<ol><li><strong>自己发现问题的能力</strong>：学习如何发现问题、广泛积累发现问题的工具，以及发现问题后给出解决方法。（配环境、下模型等工程 trick 会逐渐被 AI 取代，用小本本记下来即可，无需单独死学。）</li><li><strong>绘图写作的表达能力</strong>：这一能力在 AI 没有很好的上下文时还是解决不了的，而且会反哺分析能力。</li></ol>
+<h2>人在 AI 时代浪潮前的能力培养</h2>
+<p>反向传播需要写 loss 函数。首先，人学习和模型训练完全一样，世界本身就是一个我们需要去解释、预测的场景。知识性认识本质上就是一个模型；认知本质上就是对人脑中模型的评价。人和 AI 的区别就在于<strong>人的主观能动性</strong>——人会无时不刻地在输入，然后强迫自己去 rollout。</p>
+<p>总结三点训练自己的原则：</p>
+<ol><li><strong>输入非常重要</strong>：没有输入的思考只会滑向空想，高质量大规模的输入是做预训练的前提；</li><li><strong>找到一个自己的 general 目标</strong>：有目标之后才可以设计自己的 loss 函数；</li><li><strong>实践大于一切</strong>：如果只有思考而没有实践就永远得不到验证，不知道怎么让梯度下降。</li></ol>
+<h2>26 年我的想法</h2>
+<p>26 年绝对是我失败的一年。有幸的是，在大一我就经历了 NeurIPS、AAAI、ICLR 这一整年的周期投稿，但不幸的是产出基本上为零。唯一一篇自己物理一作的工作，还因为时间安排没能有很多打磨在因果逻辑上有硬伤，CVPR 结果还是未知。3 月到 10 月我浪费了相当部分的时间在一些无意义的实验和工程问题上，更应该把更多时间拿来学习对算法设计有用的数学、RL、英语等，同时快速积累工具、多实践复现来反哺品味和判断。</p>
+<p>不过还是学到了很多，甚至可能是成长最快的一年。我见过了很多合作、人际交往，对整个学术圈有了一定认识，学习了怎么说话、如何做科研、经营小红书等。这对我一个出身以考公/体制内为主的家庭、刚满 18 岁的小孩冲击力是很大的。虽然有时也会因为学校背景和寒冷环境产生遗憾甚至自卑，但目前我是最幸福的，无可否认——我有一个完全支持我的家庭，在我向爸妈倾诉方向危机、要不要考公时，爸妈会喊我回家过年吃大鹅；我有卡、有想法、有支持我实践的时间，还有一个相对健康的身体。</p>
+<p>今天午睡梦见自己美美申请到了港大的直博，明年就致力于实现这个梦吧。还记得我讲的 general goal 吗？<strong>我的 general goal 是实现 robot。</strong> 从高三立下这个目标，一年过去后我居然真的可以作为 researcher 开始发论文了。未来七年还有好多好多要做的事情，生活在这个时代真的非常幸福，诸位共勉。</p>
+      </div>
+    <aside class="source-box">
+      <span class="lang-en"><strong>Original Chinese Post:</strong> Directly translated from my RedNote post <a href="https://www.xiaohongshu.com/explore/6b280ed9000000001b02903d" target="_blank" rel="noopener">&ldquo;26年年度总结&rdquo;</a>. Click <strong>中文</strong> in the top bar to read the exact Chinese original.</span><span class="lang-zh"><strong>小红书原帖：</strong> 中文版保留我在小红书发布的原文 <a href="https://www.xiaohongshu.com/explore/6b280ed9000000001b02903d" target="_blank" rel="noopener">《26年年度总结》</a>，点击顶部 <strong>EN</strong> 可切换英文直译版。</span>
+    </aside>
+    </article>
+    <section class="comments-section" id="comments">
+      <div class="comments-header">
+        <h2><span class="lang-en">Comments &amp; Discussion</span><span class="lang-zh">评论区讨论</span></h2>
+        <span class="comments-count"><span class="lang-en">15 comments from RedNote</span><span class="lang-zh">来自小红书原帖 · 共 15 条</span></span>
+      </div>
+      <div class="comment-list">
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">中关村第一五条悟</span>
+            <span class="comment-time">2026-12-20</span>
+            
+          </div>
+          <p class="comment-body">有一个想交流的问题是，怎么看待本质上 AI 对人的取代呢？如果人在工作中的比重不断降低，随之而来工作的门槛也会降低，那整个供需市场就会变得很诡异，现在有些学长已经说“人贱卡贵”了</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-12-20</span>
+              
+            </div>
+            <p class="comment-body">可能要看ai对人取代的程度。如果还只是像现在这样，部分工作还是有门槛，像是偏硬件，以及很吃个人经验的工作，ai取代程度越高这部分经验门槛可能越低，到最后谁都可以来做了。最后如果ai非常强的话，可能就是马太效应吧，和能力关系挂钩的越来越少，取而代之的是资本，有钱有积累的人越强。可能类似现在的基模，有过预训练经验才能进去</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">中关村第一五条悟</span>
+            <span class="comment-time">2026-12-20</span>
+            
+          </div>
+          <p class="comment-body">年少有为啊，自愧不如了[哭惹R][哭惹R][哭惹R]</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">中关村第一五条悟</span><span class="comment-time"></span>
+              <span class="comment-time">2026-12-20</span>
+              <span class="comment-likes">&#9825; 1</span>
+            </div>
+            <p class="comment-body">其实很羡慕博主这种坚定的能力，像我还有我们学校一些人，可能会因为选择太多，反而没有办法推进一个。我这学期就在好几个组里徘徊，途中又时不时被一些大结果吸引走注意力，哎卧槽基模怎么这么坏</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">AI椰青</span>
+            <span class="comment-time">2026-12-20</span>
+            <span class="comment-likes">&#9825; 1</span>
+          </div>
+          <p class="comment-body">已经很好了，明年会更好的，未来在年轻人！</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-12-20</span>
+              
+            </div>
+            <p class="comment-body">喔噢[赞R]</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">Andrew_</span>
+            <span class="comment-time">2026-12-20</span>
+            
+          </div>
+          <p class="comment-body">nice！</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-12-20</span>
+              
+            </div>
+            <p class="comment-body">[飞吻R]</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">momo</span>
+            <span class="comment-time">2026-12-21</span>
+            
+          </div>
+          <p class="comment-body">加油 27年会好起来的!</p>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span>
+            <span class="comment-time">2026-12-20</span>
+            
+          </div>
+          <p class="comment-body">我靠ip居然是美国</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">池续</span><span class="comment-time"></span>
+              <span class="comment-time">2026-12-20</span>
+              
+            </div>
+            <p class="comment-body">[doge]</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">↪小满的慢时光</span>
+            <span class="comment-time">2026-12-21</span>
+            
+          </div>
+          <p class="comment-body">好有人味的一篇</p>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">whynot</span>
+            <span class="comment-time">2026-12-20</span>
+            
+          </div>
+          <p class="comment-body">共勉！</p>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">海肠海肠</span>
+            <span class="comment-time">2026-12-21</span>
+            
+          </div>
+          <p class="comment-body">才大二，未来可期[举手R]</p>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">Joshua_Ren</span>
+            <span class="comment-time">2026-12-20</span>
+            <span class="comment-likes">&#9825; 1</span>
+          </div>
+          <p class="comment-body">写得很有灵气啊，加油加油~</p>
+        </div>
+      </div>
+      <p style="margin-top:0.9rem;font-size:0.84rem;color:var(--text-faint);">
+        <a href="https://www.xiaohongshu.com/explore/6b280ed9000000001b02903d" target="_blank" rel="noopener"><span class="lang-en">View full thread or reply on RedNote &rarr;</span><span class="lang-zh">前往小红书原帖查看完整讨论或回复 &rarr;</span></a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; <span class="lang-en">Xinjiang University</span><span class="lang-zh">新疆大学</span></div>
+    <div>
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a> &middot;
+      <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener"><span class="lang-en">RedNote</span><span class="lang-zh">小红书</span></a>
+    </div>
+  </footer>
+</body>
+</html>

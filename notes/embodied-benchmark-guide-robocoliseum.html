@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Embodied Benchmark Field Guide (1): RoboColiseum — Fangchuan Wang</title>
+  <meta name="description" content="Practical engineering notes on running RoboColiseum: hosted evaluation servers, official agent skills, WebSocket heartbeat timeout fixes (10s to 45s), dataset size (~200GB), and pros/cons.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="site-brand" href="../index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html#about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+        <a href="../index.html#publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a>
+        <a href="../index.html#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></a>
+        <a href="../notes/index.html" class="active"><span class="lang-en">Research Notes</span><span class="lang-zh">研究笔记</span></a>
+        <a href="../cv.html"><span class="lang-en">CV</span><span class="lang-zh">简历</span></a>
+        <span class="nav-controls">
+          <button id="lang-toggle" class="lang-toggle" type="button">中文</button>
+          <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; <span class="lang-en">Back to Research Notes</span><span class="lang-zh">返回全部研究笔记</span></a></p>
+    <article>
+      <header class="article-header">
+        <div class="article-kicker"><span class="lang-en">Benchmarks &amp; Real-Robot Systems</span><span class="lang-zh">基准与真机系统</span></div>
+        <h1 class="article-title"><span class="lang-en">Embodied Benchmark Field Guide (1): RoboColiseum</span><span class="lang-zh">具身bench食用指南（1）</span></h1>
+        <p class="article-subtitle"><span class="lang-en">Direct English translation of my original RedNote post</span><span class="lang-zh">小红书原文存档（图文整理）</span></p>
+        <div class="article-meta">
+          <span>2026-11-18</span>
+          <span>4 min read</span>
+          <span><span class="lang-en">Fangchuan Wang</span><span class="lang-zh">王方川 (33)</span></span>
+          <span>&#9825; 21</span>
+        </div>
+        <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">RoboColiseum</span><span class="tag">Benchmarks</span><span class="tag">Sim2Real</span><span class="tag">Engineering</span></div>
+      </header>
+      <div class="prose lang-en">
+<p>Even though routine coding, training, and evaluation engineering has been dramatically compressed by coding agents—letting even a freshman spin up benchmarks quickly—having run a benchmark once still makes subsequent iterations far smoother. This series collects my practical setup workflows and little tricks.</p>
+<h2>Featured Benchmark: RoboColiseum</h2>
+<p>Its main selling point is <strong>high visual and physical fidelity</strong>—simulation and real-robot videos look remarkably close, with strong Sim2Real / Real2Sim consistency.</p>
+<p>Compared with older benchmarks, the biggest difference is <strong>officially hosted simulation</strong>: the organizers provide a public endpoint, and you spin up your own policy server for remote evaluation (local evaluation is also supported if you aren&#x27;t submitting to the leaderboard—which right now is full of Claude agents, haha).</p>
+<p>Another thoughtful touch is the official end-to-end <strong>agent skill</strong> covering environment setup, checkpoint verification, secure login, job submission, and even dataset download, letting you focus mainly on model training and method innovation.</p>
+<h2>Practical Pitfalls to Watch Out For</h2>
+<ol><li><strong>Register on the website first:</strong> Submit your team name and model name and wait for approval before running evaluation submissions.</li><li><strong>CLI login first:</strong> Authenticate in the CLI with your email and password; afterward, agent workflows can handle the rest.</li><li><strong>WebSocket permissions:</strong> The returned public address starts with <code>ws://</code>, which tools like Codex may block by default—make sure network permissions are opened.</li><li><strong>WebSocket heartbeat disconnects:</strong> After submitting a job, unstable networks can cause repeated heartbeat timeouts; increasing the heartbeat wait window from <code>10s</code> to <code>45s</code> helps significantly.</li></ol>
+<h2>Benchmark Overview &amp; Verdict</h2>
+<p>The base evaluation covers four categories—<strong>Instruction Following</strong>, <strong>Robustness</strong>, <strong>Spatial Reasoning</strong>, and <strong>General Manipulation</strong> (roughly 8–10 tasks each). The first two share a compact training split (~26 GB), whereas adding the latter two pushes total dataset size past <strong>200+ GB</strong>. A newer <strong>Season II</strong> track also adds <em>Fine Manipulation</em>, <em>Cross-Embodiment</em>, <em>Whole-Body Coordination</em>, and <em>Dexterous Manipulation</em>.</p>
+<p><strong>Pros &amp; Cons:</strong> Compared with older benchmarks, RoboColiseum is much fairer because participants cannot locally tweak contact or success thresholds (unlike modifying judge bounds in LIBERO). On the downside, evaluation runs take longer, live rollout progress isn&#x27;t directly visible (simulation videos only become downloadable after completion), and the 200+ GB dataset is heavy—better suited for medium-to-large research groups.</p>
+      </div>
+      <div class="prose lang-zh">
+<p>工程能力（即 coding、训练、推理等）目前虽然说已经被 Agent 全面取代掉了，成本压缩得很低，任何一个大一都可以在刷过一个 bench 后进行其他实验；但还是感觉刷过一次的人，后面再刷的效率肯定不一样。所以会陆续整理一些个人的经验总结和习惯流程，有小 trick 也会写出来。</p>
+<h2>本篇介绍：RoboColiseum</h2>
+<p>主要的卖点是高保真，仿真和真机看起来差不多，Sim2Real / Real2Sim 很一致。和之前古老 bench 相比，最大的区别是有<strong>官方托管仿真环境</strong>——官方给公网地址，我们来提供 policy server，把模型挂起来然后远程推理（不打榜也可以本地；这个榜目前全是 Claude 笑死）。</p>
+<p>除此之外，一个很考虑评测体验的是，官方给了专门的全流程 skill，甚至包含了下载数据集，基本上需要管的只有自己模型训练和创新就好了，配置环境连接平台都可以交给 agent。</p>
+<h2>需要注意的点</h2>
+<ol><li>模型在评估之前，需要先在官网注册账号，提供 team 名称、模型名称等，等待审核过了之后才可以提交；</li><li>在 CLI 里面需要先登录（提供邮箱和密码），之后就可以全部用 agent 执行了；</li><li>返回的公网地址是 <code>ws</code> 开头的，Codex 看见会拒绝连接，这里需要打开全部权限；</li><li>提交 job 之后可能会出现 WebSocket 多次因为心跳超时断开连不上的情况，可以把心跳等待时间从 <strong>10s 调整到 45s</strong>（网络不稳定导致）。</li></ol>
+<h2>Bench 介绍与评价</h2>
+<p>基础测试有四类：<strong>Instruction Following、Robustness、Spatial Reasoning、General Manipulation</strong>，每类大概 8～10 个 task。前两者共用一个数据集训练（约 26G，相对友好），后两者单独训练，加起来有 <strong>200 多 G</strong>。最近还更新了 <strong>Season II</strong> 赛道，包含四个子方向：Fine Manipulation（精细操作）、Cross-Embodiment（跨机器人形态迁移）、Whole-Body Coordination（全身协调控制）、Dexterous Manipulation（灵巧操作）。</p>
+<p>和之前的 bench 相比相对公平了一些，没办法自己修改仿真或接触判断设置（比如在 LIBERO 里改判断界限）；但缺点是耗时较长、看不见实时机械臂推理进度、仿真视频必须成功结束后才可下载，同时 200 多 G 的数据集不太适合小规模专门去测，建议稍微大一些的组来测～</p>
+      </div>
+    <aside class="source-box">
+      <span class="lang-en"><strong>Original Chinese Post:</strong> Directly translated from my RedNote post <a href="https://www.xiaohongshu.com/explore/6afdc9df000000002a02792c" target="_blank" rel="noopener">&ldquo;具身bench食用指南（1）&rdquo;</a>. Click <strong>中文</strong> in the top bar to read the exact Chinese original.</span><span class="lang-zh"><strong>小红书原帖：</strong> 中文版保留我在小红书发布的原文 <a href="https://www.xiaohongshu.com/explore/6afdc9df000000002a02792c" target="_blank" rel="noopener">《具身bench食用指南（1）》</a>，点击顶部 <strong>EN</strong> 可切换英文直译版。</span>
+    </aside>
+    </article>
+    <section class="comments-section" id="comments">
+      <div class="comments-header">
+        <h2><span class="lang-en">Comments &amp; Discussion</span><span class="lang-zh">评论区讨论</span></h2>
+        <span class="comments-count"><span class="lang-en">2 comments from RedNote</span><span class="lang-zh">来自小红书原帖 · 共 2 条</span></span>
+      </div>
+      <div class="comment-list">
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">xxx</span>
+            <span class="comment-time">2026-11-18</span>
+            <span class="comment-likes">&#9825; 1</span>
+          </div>
+          <p class="comment-body">是提供一个server就能刷吗[笑哭了R]</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-11-18</span>
+              <span class="comment-likes">&#9825; 2</span>
+            </div>
+            <p class="comment-body">🫡对</p>
+          </div>
+        </div>
+        </div>
+      </div>
+      <p style="margin-top:0.9rem;font-size:0.84rem;color:var(--text-faint);">
+        <a href="https://www.xiaohongshu.com/explore/6afdc9df000000002a02792c" target="_blank" rel="noopener"><span class="lang-en">View full thread or reply on RedNote &rarr;</span><span class="lang-zh">前往小红书原帖查看完整讨论或回复 &rarr;</span></a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; <span class="lang-en">Xinjiang University</span><span class="lang-zh">新疆大学</span></div>
+    <div>
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a> &middot;
+      <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener"><span class="lang-en">RedNote</span><span class="lang-zh">小红书</span></a>
+    </div>
+  </footer>
+</body>
+</html>

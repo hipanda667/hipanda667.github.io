@@ -1,27 +1,56 @@
-// Minimal academic homepage interactions: theme toggle, BibTeX drawer, and note topic filter
+// Minimal academic homepage interactions: theme toggle, EN/ZH language toggle, BibTeX drawer, and note topic filter
 (function () {
   const root = document.documentElement;
-  const saved = localStorage.getItem("theme");
-  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const initial = saved || (prefersDark ? "dark" : "light");
-  root.setAttribute("data-theme", initial);
 
-  function updateToggleLabel(btn) {
+  // Theme init
+  const savedTheme = localStorage.getItem("theme");
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  root.setAttribute("data-theme", savedTheme || (prefersDark ? "dark" : "light"));
+
+  // Language init (supports ?lang=zh / ?lang=en override or localStorage; defaults to 'en')
+  const params = new URLSearchParams(window.location.search);
+  const urlLang = params.get("lang");
+  const savedLang = localStorage.getItem("lang");
+  const initialLang = (urlLang === "zh" || urlLang === "en") ? urlLang : (savedLang || "en");
+  root.setAttribute("data-lang", initialLang);
+
+  function updateThemeLabel(btn) {
     if (!btn) return;
     const isDark = root.getAttribute("data-theme") === "dark";
-    btn.textContent = isDark ? "Light" : "Dark";
+    const isZh = root.getAttribute("data-lang") === "zh";
+    btn.textContent = isDark ? (isZh ? "浅色" : "Light") : (isZh ? "深色" : "Dark");
     btn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
   }
 
+  function updateLangLabel(btn) {
+    if (!btn) return;
+    const isZh = root.getAttribute("data-lang") === "zh";
+    btn.textContent = isZh ? "EN" : "中文";
+    btn.setAttribute("aria-label", isZh ? "Switch to English" : "切换到中文");
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
-    const toggleBtn = document.getElementById("theme-toggle");
-    updateToggleLabel(toggleBtn);
-    if (toggleBtn) {
-      toggleBtn.addEventListener("click", function () {
+    const themeBtn = document.getElementById("theme-toggle");
+    const langBtn = document.getElementById("lang-toggle");
+    updateThemeLabel(themeBtn);
+    updateLangLabel(langBtn);
+
+    if (themeBtn) {
+      themeBtn.addEventListener("click", function () {
         const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
         root.setAttribute("data-theme", next);
         localStorage.setItem("theme", next);
-        updateToggleLabel(toggleBtn);
+        updateThemeLabel(themeBtn);
+      });
+    }
+
+    if (langBtn) {
+      langBtn.addEventListener("click", function () {
+        const next = root.getAttribute("data-lang") === "zh" ? "en" : "zh";
+        root.setAttribute("data-lang", next);
+        localStorage.setItem("lang", next);
+        updateLangLabel(langBtn);
+        updateThemeLabel(themeBtn);
       });
     }
 

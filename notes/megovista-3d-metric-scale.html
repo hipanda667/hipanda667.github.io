@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Does 3D Information Really Carry Physical Meaning? Notes on MEgoVista — Fangchuan Wang</title>
+  <meta name="description" content="Reading MEgoVista (arXiv:2609.16684): why monocular 3D hand reconstruction confuses &#x27;looking right&#x27; with true metric scale, and why robots live in centimeters, Newtons, and seconds.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="site-brand" href="../index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html#about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+        <a href="../index.html#publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a>
+        <a href="../index.html#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></a>
+        <a href="../notes/index.html" class="active"><span class="lang-en">Research Notes</span><span class="lang-zh">研究笔记</span></a>
+        <a href="../cv.html"><span class="lang-en">CV</span><span class="lang-zh">简历</span></a>
+        <span class="nav-controls">
+          <button id="lang-toggle" class="lang-toggle" type="button">中文</button>
+          <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; <span class="lang-en">Back to Research Notes</span><span class="lang-zh">返回全部研究笔记</span></a></p>
+    <article>
+      <header class="article-header">
+        <div class="article-kicker"><span class="lang-en">Interpretability &amp; Representations</span><span class="lang-zh">可解释性与表征</span></div>
+        <h1 class="article-title"><span class="lang-en">Does 3D Information Really Carry Physical Meaning? Notes on MEgoVista</span><span class="lang-zh">3D信息真的带有物理意义吗？</span></h1>
+        <p class="article-subtitle"><span class="lang-en">Direct English translation of my original RedNote post</span><span class="lang-zh">小红书原文存档（图文整理）</span></p>
+        <div class="article-meta">
+          <span>2026-10-13</span>
+          <span>5 min read</span>
+          <span><span class="lang-en">Fangchuan Wang</span><span class="lang-zh">王方川 (33)</span></span>
+          <span>&#9825; 26</span>
+        </div>
+        <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">3D</span><span class="tag">Metric Scale</span><span class="tag">MEgoVista</span><span class="tag">Hand Reconstruction</span><span class="tag">Physical Grounding</span></div>
+      </header>
+      <div class="prose lang-en">
+<p>In embodied AI—whether quadrupeds, robot arms, dexterous hands, or humanoids—whenever a model enters the real physical world to execute actions, one shared question is unavoidable: <strong>does the model actually understand physical meaning?</strong> More concretely, how is spatial motion recovered from vision anchored to true <strong>metric scale</strong>?</p>
+<p>Even when a VLA outputs absolute joint angles, fitting those numbers doesn&#x27;t automatically mean the model has formed an explicit, transferable representation of physical scale. If a humanoid is told to walk forward $N$ steps, it often has no real concept of a discrete step. If an object moves from $z = 0.7$ to $z = 0.9$, that $0.2$ only equals 20 cm if the coordinate frame itself is anchored to reality—not guessed by a network.</p>
+<p>Consider training a dexterous hand from first-person human videos by extracting 3D/4D hand poses. Existing monocular hand reconstruction models (MANO, HaWoR, Dyn-HaMR) are already strong at mapping single-camera hands into &quot;world-space&quot; trajectories—yet <strong>is that world-space actually the real world&#x27;s metric space?</strong> From a single 2D image, there is no unique depth answer: a larger hand farther away projects nearly identically to a smaller hand closer up. In 3D hand reconstruction, <em>&quot;looking right&quot;</em> and <em>&quot;being metric-accurate&quot;</em> are two different things—a few centimeters of wrist depth drift barely matters in CV, but directly becomes robot end-effector error upon retargeting.</p>
+<h2>How MEgoVista (<code>arXiv:2609.16684</code>) Tackles Metric Scale</h2>
+<p>How do you turn that <code>&quot;0.2&quot;</code> in video into a real measurable physical distance? MEgoVista takes a refreshingly direct approach: if monocular depth is prone to guessing wrong, <strong>mount multiple calibrated cameras and compute distance directly from a known physical baseline</strong>.</p>
+<p>MEgoVista uses a head-mounted <strong>MEgo View</strong> rig built around three fisheye cameras, where the center camera forms calibrated stereo pairs with the left and right cameras. Depth no longer comes purely from a neural prior (<em>&quot;this hand looks roughly 40 cm away&quot;</em>), but from real geometric measurement (<em>&quot;given stereo disparity and known camera baseline, the hand must be here&quot;</em>): the former is <strong>prior</strong>, the latter is <strong>measurement</strong>.</p>
+<p>Second, single-frame MANO regressors often look fine per frame yet jitter across video, drift in wrist depth, or emit anatomically impossible poses. MEgoVista therefore optimizes the <strong>entire sequence jointly</strong> under five constraints: 2D reprojection, stereo metric depth, pose prior, temporal smoothness, and anatomical limits—so the resulting trajectory matches pixels, stereo depth, smooth motion, and real human finger kinematics simultaneously.</p>
+<h2>Closing Thought on &quot;Physics&quot; in Embodied Data</h2>
+<p>Once model expressivity becomes sufficient and policies step beyond narrow in-distribution behavior cloning, grounding physical quantities—scale, coordinate frames, contact, force—becomes unavoidable. If we truly want to turn human video into robot training data, we have to face this head-on: <strong>a robot does not live in normalized coordinates or reprojection error; it lives in a physical world measured in centimeters, Newtons, and seconds.</strong></p>
+      </div>
+      <div class="prose lang-zh">
+<p>在具身里面，无论是机器狗、机械臂、灵巧手还是人形，只要模型最后真要进入真实物理世界执行动作，就绕不开一个共同的问题：<strong>模型真的能理解物理意义吗？</strong> 也可以说，从视觉中恢复出来的空间运动，怎么被锚定到真实 <strong>metric scale</strong>？</p>
+<p>对于 VLA，模型输出是绝对关节角，那模型就知道这个时候电机转动的角度在真实场景中转动了多少吗？模型能够拟合这些数值，却未必形成显式、可迁移的物理尺度表征。对象从 $z=0.7$ 移动到 $z=0.9$，看起来移动了 0.2，但前提是这个坐标系本身得和现实世界对齐；如果 scale 只是模型估出来的，这个 0.2 并不天然意味着现实里 20 cm。</p>
+<p>我们训练一个灵巧手，使用 Human Video 提取 3D/4D 位姿。现有的 Hand Reconstruction（MANO、HaWoR、Dyn-HaMR）已经做得很强，能够把单目视频里的手提取到 world-space 的 trajectory，但这个 world-space 到底是不是现实世界里的 world-space？一只更大的手放得远一点，和一只更小的手放得近一点，投影到图片上几乎完全一样。所以 3D hand reconstruction 里面“看起来对”和“真对”其实是两件事：对于 CV 任务几厘米可能没什么，但如果下一步要 retarget 到 robot end-effector，这几厘米就会直接变成机器人动作误差。</p>
+<h2>MEgoVista（<code>2609.16684</code>）的做法</h2>
+<p>视频里手移动的这“0.2”，怎么变成现实世界里真正可以测量的距离？它有个很暴力的做法 hhhh：单目深度不是容易猜歪吗，那我干脆多放几个相机，拿真实 baseline 直接把距离算出来。</p>
+<p>MEgoVista 用的是头戴式 <strong>MEgo View</strong> 设备，核心是三个 fisheye camera，中间相机分别和左右两个相机构成 stereo pair，相机之间的 baseline 是提前标定好的。单目网络给你的更像是“我觉得这个手大概离我 40cm”，而 stereo 给的是“根据两个相机看到的位置差以及已知间距，这只手应该在这里”——<strong>前者的 scale 是 prior，后者的 scale 来自 measurement</strong>。</p>
+<p>此外，单帧 MANO regressor 很容易每帧单独看都合理、连成视频后手一直在抖、wrist 在 depth 方向飘。所以 MEgoVista 把整段 sequence 一起拿出来优化，同时加入 <strong>2D reprojection、stereo metric depth、pose prior、temporal smoothness 和 anatomical constraints</strong>——投影回视频得对、深度得和 stereo 测量对上、前后运动不能乱跳，同时手指也得是人真能弯出来的。</p>
+<h2>关于具身数据的“物理”</h2>
+<p>模型只要开始离开固定数据分布，尺度、坐标系、接触、力这些物理量怎么 grounding 就会越来越明显。如果未来真的想把人类视频变成机器人数据，我们迟早都得面对这个问题：<strong>机器人最终不是活在归一化坐标里，也不是活在 reprojection error 里，它活在一个以厘米、牛顿、秒为单位的物理世界里。</strong></p>
+      </div>
+    <aside class="source-box">
+      <span class="lang-en"><strong>Original Chinese Post:</strong> Directly translated from my RedNote post <a href="https://www.xiaohongshu.com/explore/6acd1add000000001303e517" target="_blank" rel="noopener">&ldquo;3D信息真的带有物理意义吗？&rdquo;</a>. Click <strong>中文</strong> in the top bar to read the exact Chinese original.</span><span class="lang-zh"><strong>小红书原帖：</strong> 中文版保留我在小红书发布的原文 <a href="https://www.xiaohongshu.com/explore/6acd1add000000001303e517" target="_blank" rel="noopener">《3D信息真的带有物理意义吗？》</a>，点击顶部 <strong>EN</strong> 可切换英文直译版。</span>
+    </aside>
+    </article>
+    <section class="comments-section" id="comments">
+      <div class="comments-header">
+        <h2><span class="lang-en">Comments &amp; Discussion</span><span class="lang-zh">评论区讨论</span></h2>
+        <span class="comments-count"><span class="lang-en">2 comments from RedNote</span><span class="lang-zh">来自小红书原帖 · 共 2 条</span></span>
+      </div>
+      <div class="comment-list">
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">葱</span>
+            <span class="comment-time">2026-10-12</span>
+            <span class="comment-likes">&#9825; 4</span>
+          </div>
+          <p class="comment-body">不能，说实话，也没有必要，因为人类也没有真实的理解过物理。可以逼近，但从未到达。[doge]</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-10-12</span>
+              
+            </div>
+            <p class="comment-body">[赞R]牛精辟</p>
+          </div>
+        </div>
+        </div>
+      </div>
+      <p style="margin-top:0.9rem;font-size:0.84rem;color:var(--text-faint);">
+        <a href="https://www.xiaohongshu.com/explore/6acd1add000000001303e517" target="_blank" rel="noopener"><span class="lang-en">View full thread or reply on RedNote &rarr;</span><span class="lang-zh">前往小红书原帖查看完整讨论或回复 &rarr;</span></a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; <span class="lang-en">Xinjiang University</span><span class="lang-zh">新疆大学</span></div>
+    <div>
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a> &middot;
+      <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener"><span class="lang-en">RedNote</span><span class="lang-zh">小红书</span></a>
+    </div>
+  </footer>
+</body>
+</html>

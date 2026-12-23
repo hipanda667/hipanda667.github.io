@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compositional Generalization in Vision-Language-Action Models — Fangchuan Wang</title>
+  <meta name="description" content="Why compositional generalization remains unsolved in both LLMs and VLAs, separating atomic skill mastery from reliable skill composition across SkillNet, ATOM-Bench, AtomicVLA, and SkillMemo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="site-brand" href="../index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html#about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+        <a href="../index.html#publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a>
+        <a href="../index.html#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></a>
+        <a href="../notes/index.html" class="active"><span class="lang-en">Research Notes</span><span class="lang-zh">研究笔记</span></a>
+        <a href="../cv.html"><span class="lang-en">CV</span><span class="lang-zh">简历</span></a>
+        <span class="nav-controls">
+          <button id="lang-toggle" class="lang-toggle" type="button">中文</button>
+          <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; <span class="lang-en">Back to Research Notes</span><span class="lang-zh">返回全部研究笔记</span></a></p>
+    <article>
+      <header class="article-header">
+        <div class="article-kicker"><span class="lang-en">World-Action Models</span><span class="lang-zh">世界动作模型 (WAM)</span></div>
+        <h1 class="article-title"><span class="lang-en">Compositional Generalization in Vision-Language-Action Models</span><span class="lang-zh">VLA中的组合泛化能力</span></h1>
+        <p class="article-subtitle"><span class="lang-en">Direct English translation of my original RedNote post</span><span class="lang-zh">小红书原文存档（图文整理）</span></p>
+        <div class="article-meta">
+          <span>2026-09-28</span>
+          <span>5 min read</span>
+          <span><span class="lang-en">Fangchuan Wang</span><span class="lang-zh">王方川 (33)</span></span>
+          <span>&#9825; 56</span>
+        </div>
+        <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">VLA</span><span class="tag">Compositional Generalization</span><span class="tag">Atomic Skills</span><span class="tag">ATOM-Bench</span></div>
+      </header>
+      <div class="prose lang-en">
+<p>Generalization is one of the central problems in robotics. While most current efforts bet on large-scale pretraining, another long-standing direction tries to solve it via <strong>compositional generalization</strong> (including atomic skills): solving unseen tasks by recombining already-familiar basic skills—like grasping and moving—in new orders, with new objects, or in completely new scenes.</p>
+<p>Has compositional generalization actually delivered generalization yet? The honest answer is probably <strong>not yet</strong>.</p>
+<h2>First, Look at LLMs and In-Distribution Capability</h2>
+<p>It isn&#x27;t just robot VLAs/WAMs—LLMs themselves still struggle with true compositional generalization. Modern post-training increasingly looks like brute-force scaling: curating ever more environments and longer training horizons precisely because frontier Transformers still perform poorly on genuine out-of-distribution composition (<em>&quot;Language model harnesses are compositional generalizers&quot;</em>, Alex L. Zhang).</p>
+<p>Human tasks naturally decompose into simpler subtasks that are well within current model abilities, yet humans innovate by composing them while models struggle to compose $A + B$ reliably outside training coverage. The same holds for robot arms: before asking about compositional generalization in VLA/WAM, we first have to check in-distribution reliability—if a policy doesn&#x27;t even work reliably on seen skills, composing them is premature.</p>
+<h2>How VLA Approaches Compositional Generalization</h2>
+<p>Works like <strong>ICML SkillNet</strong>, <strong>CoRL ATOM-Bench (<code>arXiv:2606.16826</code>)</strong>, <strong>AtomicVLA (<code>arXiv:2603.07648</code>)</strong>, and <strong>SkillMemo (<code>arXiv:2608.05970</code>)</strong> break the problem into two parts:</p>
+<ol><li><strong>Mastering atomic sub-skills:</strong> Slicing long-horizon trajectories into distinct stages with dedicated prompts, or strengthening sub-skills via skill experts (<code>AtomicVLA</code>) and shared reusable skill representations (<code>SkillMemo</code>) without rigid hand-crafted subgoals. Ideally, a sub-skill like &quot;grasp&quot; should also generalize across novel object shapes and materials (similar to open-vocabulary perception). With enough data, benchmarks like ATOM-Bench show atomic skills <em>can</em> be learned—yet no policy trained solely on atomic skills can reliably compose arbitrary long-horizon tasks on its own yet.</li><li><strong>How to compose them:</strong> Historically this evolved from wrapping callable sub-actions, to VLM task decomposition (2022) and <em>Code as Policies</em>, to <em>SayCan</em> (LLM proposes &quot;what next&quot; while value functions check affordance), to end-to-end VLAs trying to compose implicitly, and recently back toward high-level agentic planners (like GPT6-Astra) invoking low-level skills.</li></ol>
+<h2>Closing Thought</h2>
+<p>Maybe the reason current VLAs/WAMs feel so fragile is exactly this lack of compositional generalization. Achieving a true &quot;GPT-3 moment&quot; for VLA might actually hinge on solving how foundation models themselves achieve genuine $A + B$ compositional generalization. <em>(Written without GPT polishing.)</em></p>
+      </div>
+      <div class="prose lang-zh">
+<p>robot 中一个很重要的问题是泛化问题，目前大部分都可能是希望预训练来实现，不过一直以来也有一个方向想解决这个问题，便是<strong>组合泛化</strong>（之前比较火的原子技能也是这一范畴）。所谓组合泛化，就是通过组合已经熟悉的能力，解决从未见过的问题——通过学习一些基础的能力/skill（比如抓取、移动等），在改变顺序、操作对象甚至是完全新的场景下组合起来完成任务。那么，组合泛化到底有没有实现泛化？答案可能是<strong>还没有</strong>。</p>
+<h2>在实现组合泛化之前，先看 LLM 与分布内能力</h2>
+<p>不只是 robot 的 VLA/WAM，LLM 在组合泛化上同样欠缺。现代的 post-training 越来越像一种暴力扩展范式：不断策划更多环境并拉长训练时间，很大程度上是因为前沿 Transformer 在组合泛化（compositional generalization）方面仍然表现不佳（参考 <em>Language model harnesses are compositional generalizers</em> | Alex L. Zhang）。人类真正关心的任务几乎总能自然分解为若干子任务，人类可以进行组合创新，而 LLM 往往做不到真正的 $A+B$ 组合。</p>
+<p>机械臂操作也是如此。在考虑 VLA/WAM 的组合泛化之前，有必要先看看它在分布内的能力怎么样——如果训练过的数据都还做不到很 work，就不用谈如何组合起来了。</p>
+<h2>VLA 中的组合泛化实现</h2>
+<p>参考 ICML SkillNet、CoRL <strong>ATOM-Bench（<code>2606.16826</code>）</strong>、<strong>AtomicVLA（<code>2603.07648</code>）</strong>、<strong>SkillMemo（<code>2608.05970</code>）</strong> 等工作，组合泛化要解决两个问题：</p>
+<ol><li><strong>模型本身掌握子能力</strong>：通过切分长阶段数据为独立子任务，或者通过 skill 专家（AtomicVLA）与共享表征（SkillMemo）学习通用操作结构。只要 data 够了，原子子能力是能学会的（ATOM-Bench 有证明），但目前还没看见只训练原子 skill 就能自主、可靠组合任意长任务的 policy。</li><li><strong>子能力如何组合</strong>：从早期 VLM 分割、Code as Policies 代码重组、SayCan（语言模型判断“下一步做什么”+ 价值函数判断“当前能不能做”），到端到端 VLA 内部自己组合，以及近期 Agent / GPT6-Astra 通过高层规划来调用底层技能。</li></ol>
+<h2>结语</h2>
+<p>所以，VLA/WAM 现在这么脆的问题，是不是因为没有组合泛化呢？如果要实现真正的 VLA 的 GPT-3 时刻，反而可能需要解决的问题是 LLM 如何实现组合泛化——让 LLM 实现了 $A+B$ 的创新，VLA 可能也就能够实现分布外的泛化。（本篇没有 GPT 润色）</p>
+      </div>
+    <aside class="source-box">
+      <span class="lang-en"><strong>Original Chinese Post:</strong> Directly translated from my RedNote post <a href="https://www.xiaohongshu.com/explore/6aba89e7000000001a0297e2" target="_blank" rel="noopener">&ldquo;VLA中的组合泛化能力&rdquo;</a>. Click <strong>中文</strong> in the top bar to read the exact Chinese original.</span><span class="lang-zh"><strong>小红书原帖：</strong> 中文版保留我在小红书发布的原文 <a href="https://www.xiaohongshu.com/explore/6aba89e7000000001a0297e2" target="_blank" rel="noopener">《VLA中的组合泛化能力》</a>，点击顶部 <strong>EN</strong> 可切换英文直译版。</span>
+    </aside>
+    </article>
+    <section class="comments-section" id="comments">
+      <div class="comments-header">
+        <h2><span class="lang-en">Comments &amp; Discussion</span><span class="lang-zh">评论区讨论</span></h2>
+        <span class="comments-count"><span class="lang-en">7 comments from RedNote</span><span class="lang-zh">来自小红书原帖 · 共 7 条</span></span>
+      </div>
+      <div class="comment-list">
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">随便叫一个</span>
+            <span class="comment-time">2026-09-28</span>
+            <span class="comment-likes">&#9825; 2</span>
+          </div>
+          <p class="comment-body">vlm 模型自己是能够在语言和视觉上进行组合泛化的，但奈何 vla 没有[笑哭R]，vla 既没有技能上的组合泛化，也没视觉和语言上的组合泛化</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-09-28</span>
+              
+            </div>
+            <p class="comment-body">[暗中观察R][暗中观察R]每次看见vla都感觉有好多问题</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">who knows</span>
+            <span class="comment-time">2026-10-01</span>
+            
+          </div>
+          <p class="comment-body">数据里是打开盒子-&gt;把盒子东西拿出来-&gt;关上盒子，测试时打开盒子-&gt;把东西放进盒子里-&gt;关上盒子，都是只有一条指令没有subgoal，这算组合泛化吗[笑哭R]</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">别人家的熊猫</span><span class="comment-time"></span>
+              <span class="comment-time">2026-10-12</span>
+              
+            </div>
+            <p class="comment-body">应该不算吧</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">随便叫一个</span>
+            <span class="comment-time">2026-09-28</span>
+            <span class="comment-likes">&#9825; 1</span>
+          </div>
+          <p class="comment-body">pi05 也指出过泛化的层级，一个是场景泛化，更高级是技能的组合泛化，在高级就是语义的组合泛化了</p>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">愚蠢小熊猫</span>
+            <span class="comment-time">2026-10-01</span>
+            
+          </div>
+          <p class="comment-body">vlm 的组合泛化能力 具体体现在哪些任务上</p>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">别人家的熊猫</span>
+            <span class="comment-time">2026-09-28</span>
+            
+          </div>
+          <p class="comment-body">写这么多字干嘛</p>
+        </div>
+      </div>
+      <p style="margin-top:0.9rem;font-size:0.84rem;color:var(--text-faint);">
+        <a href="https://www.xiaohongshu.com/explore/6aba89e7000000001a0297e2" target="_blank" rel="noopener"><span class="lang-en">View full thread or reply on RedNote &rarr;</span><span class="lang-zh">前往小红书原帖查看完整讨论或回复 &rarr;</span></a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; <span class="lang-en">Xinjiang University</span><span class="lang-zh">新疆大学</span></div>
+    <div>
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a> &middot;
+      <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener"><span class="lang-en">RedNote</span><span class="lang-zh">小红书</span></a>
+    </div>
+  </footer>
+</body>
+</html>

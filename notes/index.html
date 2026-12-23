@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Research Notes — Fangchuan Wang</title>
-  <meta name="description" content="Research notes on VLA, World-Action Models, mechanistic interpretability, and real-robot deployment.">
+  <meta name="description" content="Bilingual research notes on VLA, World-Action Models, mechanistic interpretability, and real-robot deployment.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -16,116 +16,272 @@
     <div class="nav-inner">
       <a class="site-brand" href="../index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="../index.html#about">About</a>
-        <a href="../index.html#publications">Publications</a>
-        <a href="../index.html#projects">Projects</a>
-        <a href="../notes/index.html" class="active">Research Notes</a>
-        <a href="../cv.html">CV</a>
-        <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        <a href="../index.html#about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+        <a href="../index.html#publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a>
+        <a href="../index.html#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></a>
+        <a href="../notes/index.html" class="active"><span class="lang-en">Research Notes</span><span class="lang-zh">研究笔记</span></a>
+        <a href="../cv.html"><span class="lang-en">CV</span><span class="lang-zh">简历</span></a>
+        <span class="nav-controls">
+          <button id="lang-toggle" class="lang-toggle" type="button">中文</button>
+          <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        </span>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <section class="article-header" style="margin-bottom:1.5rem;">
-      <div class="article-kicker">Research Notes &amp; Deep Dives</div>
-      <h1 class="article-title">Embodied AI, VLA/WAM &amp; Interpretability Notes</h1>
-      <p class="article-subtitle">English direct translations of my Chinese embodied AI, VLA/WAM, interpretability, and real-robot notes originally published on <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener">RedNote</a>.</p>
+      <div class="article-kicker"><span class="lang-en">Research Notes &amp; RedNote Archive</span><span class="lang-zh">研究笔记与小红书原文归档</span></div>
+      <h1 class="article-title"><span class="lang-en">Embodied AI, VLA/WAM &amp; Interpretability Notes</span><span class="lang-zh">具身智能、VLA/WAM 与可解释性笔记</span></h1>
+      <p class="article-subtitle"><span class="lang-en">Direct English translations and original Chinese texts of my recent non-promotional notes from <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener">RedNote</a>, including archived reader discussions.</span><span class="lang-zh">收录我近期在 <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener">小红书</a> 发布的 20 篇非广告原创技术笔记（中文版保留原文，英文版为忠实直译，文末附原帖评论区讨论）。</span></p>
     </section>
 
     <div class="filter-bar" role="tablist" aria-label="Filter notes by topic">
-        <button class="filter-btn active" type="button" data-filter="all">All (8)</button>
-        <button class="filter-btn" type="button" data-filter="interpretability">Interpretability &amp; Representations</button>
-        <button class="filter-btn" type="button" data-filter="wam">World-Action Models</button>
-        <button class="filter-btn" type="button" data-filter="systems">Benchmarks &amp; Real-Robot Systems</button>
+        <button class="filter-btn active" type="button" data-filter="all"><span class="lang-en">All (20)</span><span class="lang-zh">全部 (20)</span></button>
+        <button class="filter-btn" type="button" data-filter="interpretability"><span class="lang-en">Interpretability &amp; Representations</span><span class="lang-zh">可解释性与表征</span></button>
+        <button class="filter-btn" type="button" data-filter="wam"><span class="lang-en">World-Action Models</span><span class="lang-zh">世界动作模型 (WAM)</span></button>
+        <button class="filter-btn" type="button" data-filter="systems"><span class="lang-en">Benchmarks &amp; Real-Robot Systems</span><span class="lang-zh">基准与真机系统</span></button>
+        <button class="filter-btn" type="button" data-filter="reflections"><span class="lang-en">Research Reflections</span><span class="lang-zh">科研随笔与工具</span></button>
     </div>
 
     <section>
+      <article class="note-row" data-category="systems">
+        <div class="note-date">2026-12-22</div>
+        <div>
+          <a class="note-title" href="gpt-ada-robo-coliseum.html"><span class="lang-en">Didn&#x27;t Expect GPT-Ada to Benchmark on Robo-Coliseum</span><span class="lang-zh">没想到GPT-Ada刷的这个bench</span></a>
+          <p class="note-excerpt"><span class="lang-en">Looking calmly at GPT-Ada&#x27;s Robo-Coliseum evaluation: how the Open-RUA harness changes scores by 14 points (83.1 vs 69.1), and why OpenAI targeted generality and OOD.</span><span class="lang-zh">冷静拆解 GPT-Ada 在 Robo-Coliseum 上的评测细节：内部框架 83.1 vs Open-RUA 69.1 的 14 分差异，以及为什么选这个高保真 Sim2Real 基准。</span></p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;"><span class="lang-en">Benchmarks &amp; Real-Robot Systems</span><span class="lang-zh">基准与真机系统</span></span>
+            <span class="tag">GPT-Ada</span><span class="tag">Robo-Coliseum</span><span class="tag">Open-RUA</span><span class="tag">Benchmarks</span>
+            <span class="tag"><span class="lang-en">1 comments</span><span class="lang-zh">1 条评论</span></span>
+          </div>
+        </div>
+      </article>
+      <article class="note-row" data-category="reflections">
+        <div class="note-date">2026-12-21</div>
+        <div>
+          <a class="note-title" href="annual-summary-2026.html"><span class="lang-en">2026 Annual Reflection: Research Taste, AI Papers, and Personal Growth</span><span class="lang-zh">26年年度总结</span></a>
+          <p class="note-excerpt"><span class="lang-en">My 2026 reflections as a sophomore on the post-AI paper boom, why problem-finding and reliability matter more than A+B ideas, training yourself like a model, and my general goal of building robots.</span><span class="lang-zh">记录 2026 年作为大二学生对后 AI 时代顶会论文浪潮、个人科研 taste、能力培养方法论以及这一年成长与遗憾的真实复盘。</span></p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;"><span class="lang-en">Research Reflections</span><span class="lang-zh">科研随笔与工具</span></span>
+            <span class="tag">Annual Summary</span><span class="tag">Research Taste</span><span class="tag">AI Era</span><span class="tag">Reflection</span>
+            <span class="tag"><span class="lang-en">15 comments</span><span class="lang-zh">15 条评论</span></span>
+          </div>
+        </div>
+      </article>
       <article class="note-row" data-category="wam">
         <div class="note-date">2026-12-17</div>
         <div>
-          <a class="note-title" href="swam-preserving-video-language-priors.html">The Role of Language in Pretraining: Notes on SWAM</a>
-          <p class="note-excerpt">Sharing a very interesting paper (SWAM) examining how much pretrained video-language capability survives action training, from both data-side caption richness and model-side architecture decoupling.</p>
+          <a class="note-title" href="swam-preserving-video-language-priors.html"><span class="lang-en">The Role of Language in Pretraining: Notes on SWAM</span><span class="lang-zh">Language在预训练中的作用</span></a>
+          <p class="note-excerpt"><span class="lang-en">Sharing a very interesting paper (SWAM) examining how much pretrained video-language capability survives action training, from both data-side caption richness and model-side architecture decoupling.</span><span class="lang-zh">上海交大、上海创智学院与穹彻智能推出的 SWAM：从数据侧语言描述丰富度与模型侧去掉动作分支文本通路两方面，研究如何保住视频预训练先验。</span></p>
           <div class="tag-list">
-            <span class="tag" style="color:var(--accent);font-weight:550;">World-Action Models</span>
-            <span class="tag">WAM</span><span class="tag">SWAM</span><span class="tag">Video Pretraining</span><span class="tag">Language Grounding</span><span class="tag">OOD Generalization</span>
+            <span class="tag" style="color:var(--accent);font-weight:550;"><span class="lang-en">World-Action Models</span><span class="lang-zh">世界动作模型 (WAM)</span></span>
+            <span class="tag">WAM</span><span class="tag">SWAM</span><span class="tag">Language</span><span class="tag">Pretraining</span>
+            <span class="tag"><span class="lang-en">4 comments</span><span class="lang-zh">4 条评论</span></span>
+          </div>
+        </div>
+      </article>
+      <article class="note-row" data-category="systems">
+        <div class="note-date">2026-12-12</div>
+        <div>
+          <a class="note-title" href="vla-data-quality-observation-mismatch.html"><span class="lang-en">Can VLAs Zero-Shot RUA? Real-Robot Data Quality Lessons (arXiv:2611.22388)</span><span class="lang-zh">能不能让VLA立刻的zero shot过RUA啊啊啊</span></a>
+          <p class="note-excerpt"><span class="lang-en">Reading Section 4 of arXiv:2611.22388 on real-robot data quality: expert-learner observation mismatch (53% vs 100%), trajectory redundancy in flow-matching imitation, and why representation matters.</span><span class="lang-zh">精读 2611.22388 第四章真机数据质量问题：专家-学习者观测失配（53% vs 100%）、停顿与纠偏冗余轨迹对 Flow Matching 动作块分歧的影响。</span></p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;"><span class="lang-en">Benchmarks &amp; Real-Robot Systems</span><span class="lang-zh">基准与真机系统</span></span>
+            <span class="tag">Data Quality</span><span class="tag">VLA</span><span class="tag">Real-Robot</span><span class="tag">Observation Mismatch</span>
+            <span class="tag"><span class="lang-en">13 comments</span><span class="lang-zh">13 条评论</span></span>
           </div>
         </div>
       </article>
       <article class="note-row" data-category="interpretability">
         <div class="note-date">2026-12-03</div>
         <div>
-          <a class="note-title" href="vla-interpretability-methods.html">Interpretability Analysis Methods for VLA</a>
-          <p class="note-excerpt">A walkthrough of common representation analysis methods used in VLA interpretability—PCA, Linear Probe, CKA, and t-SNE—covering how they work, when to use them, and what they can and cannot show.</p>
+          <a class="note-title" href="vla-interpretability-methods.html"><span class="lang-en">Interpretability Analysis Methods for VLA</span><span class="lang-zh">VLA的可解释性分析方法</span></a>
+          <p class="note-excerpt"><span class="lang-en">A walkthrough of common representation analysis methods used in VLA interpretability—PCA, Linear Probe, CKA, and t-SNE—covering how they work, when to use them, and what they can and cannot show.</span><span class="lang-zh">总结 VLA 可解释性中常用的表征分析方法：PCA、Linear Probe（含 RelayWAM 深度探测）、CKA（线性与 RBF）以及 t-SNE 与轮廓系数。</span></p>
           <div class="tag-list">
-            <span class="tag" style="color:var(--accent);font-weight:550;">Interpretability &amp; Representations</span>
-            <span class="tag">VLA</span><span class="tag">Interpretability</span><span class="tag">PCA</span><span class="tag">Linear Probe</span><span class="tag">CKA</span><span class="tag">t-SNE</span>
+            <span class="tag" style="color:var(--accent);font-weight:550;"><span class="lang-en">Interpretability &amp; Representations</span><span class="lang-zh">可解释性与表征</span></span>
+            <span class="tag">VLA</span><span class="tag">Interpretability</span><span class="tag">PCA</span><span class="tag">Linear Probe</span>
+            
+          </div>
+        </div>
+      </article>
+      <article class="note-row" data-category="reflections">
+        <div class="note-date">2026-11-28</div>
+        <div>
+          <a class="note-title" href="scientific-figures-without-ai-look.html"><span class="lang-en">Are Your Paper Figures Still Straight Out of Codex? How to Avoid the &#x27;AI Look&#x27;</span><span class="lang-zh">你的图还是用codex直出吗！</span></a>
+          <p class="note-excerpt"><span class="lang-en">Why Codex/LLM-generated academic diagrams immediately look &#x27;AI-made&#x27;, diagnosed through three visual principles: structural homogeneity, information-density imbalance, and flat macaron value hierarchy.</span><span class="lang-zh">系统总结为什么很多论文主图一眼“AI 味”（Codex 直出感）：结构均质化、信息密度失衡与高明度低饱和马卡龙配色缺乏灰度层级，以及如何拉出视觉重点。</span></p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;"><span class="lang-en">Research Reflections</span><span class="lang-zh">科研随笔与工具</span></span>
+            <span class="tag">Paper Figures</span><span class="tag">Visualization</span><span class="tag">Color Theory</span><span class="tag">Academic Writing</span>
+            <span class="tag"><span class="lang-en">15 comments</span><span class="lang-zh">15 条评论</span></span>
+          </div>
+        </div>
+      </article>
+      <article class="note-row" data-category="systems">
+        <div class="note-date">2026-11-18</div>
+        <div>
+          <a class="note-title" href="embodied-benchmark-guide-robocoliseum.html"><span class="lang-en">Embodied Benchmark Field Guide (1): RoboColiseum</span><span class="lang-zh">具身bench食用指南（1）</span></a>
+          <p class="note-excerpt"><span class="lang-en">Practical engineering notes on running RoboColiseum: hosted evaluation servers, official agent skills, WebSocket heartbeat timeout fixes (10s to 45s), dataset size (~200GB), and pros/cons.</span><span class="lang-zh">实战总结 RoboColiseum 评测流程与踩坑经验：官方托管仿真与全流程 Skill、WebSocket 心跳超时（10s 改 45s）、200G+ 数据集构成与优缺点。</span></p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;"><span class="lang-en">Benchmarks &amp; Real-Robot Systems</span><span class="lang-zh">基准与真机系统</span></span>
+            <span class="tag">RoboColiseum</span><span class="tag">Benchmarks</span><span class="tag">Sim2Real</span><span class="tag">Engineering</span>
+            <span class="tag"><span class="lang-en">2 comments</span><span class="lang-zh">2 条评论</span></span>
           </div>
         </div>
       </article>
       <article class="note-row" data-category="wam">
         <div class="note-date">2026-11-11</div>
         <div>
-          <a class="note-title" href="wam-pretraining-vs-agents.html">Notes on WAM Pretraining (1): Does It Still Matter When Agents Dominate?</a>
-          <p class="note-excerpt">With Fable 5.2 and GPT6-Astra demonstrating strong zero-shot demos while Motubrain 2.0 livestreams 500k-hour WAM pretraining, what concrete capabilities does WAM pretraining actually provide?</p>
+          <a class="note-title" href="wam-pretraining-vs-agents.html"><span class="lang-en">Notes on WAM Pretraining (1): Does It Still Matter When Agents Dominate?</span><span class="lang-zh">关于WAM的预训练（1）</span></a>
+          <p class="note-excerpt"><span class="lang-en">With Fable 5.2 and GPT6-Astra demonstrating strong zero-shot demos while Motubrain 2.0 livestreams 500k-hour WAM pretraining, what concrete capabilities does WAM pretraining actually provide?</span><span class="lang-zh">在 Fable 5.2 与 Astra 强势表现下，结合 Motubrain 2.0 预训练直播及 GR00T 2、GE-Act 2.0 等工作，梳理 WAM 预训练到底带来了哪 7 点能力。</span></p>
           <div class="tag-list">
-            <span class="tag" style="color:var(--accent);font-weight:550;">World-Action Models</span>
-            <span class="tag">WAM</span><span class="tag">Pretraining</span><span class="tag">Embodied Agents</span><span class="tag">Scaling</span><span class="tag">Real-Robot</span>
+            <span class="tag" style="color:var(--accent);font-weight:550;"><span class="lang-en">World-Action Models</span><span class="lang-zh">世界动作模型 (WAM)</span></span>
+            <span class="tag">WAM</span><span class="tag">Pretraining</span><span class="tag">Embodied Agents</span><span class="tag">Scaling</span>
+            <span class="tag"><span class="lang-en">10 comments</span><span class="lang-zh">10 条评论</span></span>
+          </div>
+        </div>
+      </article>
+      <article class="note-row" data-category="wam">
+        <div class="note-date">2026-10-31</div>
+        <div>
+          <a class="note-title" href="agibot-cel-collective-experience.html"><span class="lang-en">AgiBot CEL: Continual Evolution from Success and Failure</span><span class="lang-zh">智元CEL: 从成功和失败中持续进化</span></a>
+          <p class="note-excerpt"><span class="lang-en">Notes on Collective Experience Learning (CEL, arXiv:2610.25736): scaling VLA post-training across up to 96 real robots using Failure-guided Experience Retrieval Fine-Tuning (FERT).</span><span class="lang-zh">清华大学、智元机器人与无问芯穹联合提出 Collective Experience Learning（CEL）群体经验学习范式（arXiv:2610.25736）的阅读笔记。</span></p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;"><span class="lang-en">World-Action Models</span><span class="lang-zh">世界动作模型 (WAM)</span></span>
+            <span class="tag">CEL</span><span class="tag">VLA</span><span class="tag">Fleet Learning</span><span class="tag">DAgger</span>
+            
+          </div>
+        </div>
+      </article>
+      <article class="note-row" data-category="systems">
+        <div class="note-date">2026-10-30</div>
+        <div>
+          <a class="note-title" href="robodojo-leaderboard-shift.html"><span class="lang-en">Wait—RoboDojo Has a New #1 Already?</span><span class="lang-zh">不是😨，robodojo又换第一了...</span></a>
+          <p class="note-excerpt"><span class="lang-en">Reflections on Q0-Preview jumping to 78.20 on RoboDojo Open tasks versus pure VLA/WAM policies at 24.09, and the growing split between agentic/RSI rollouts and end-to-end policies.</span><span class="lang-zh">从 Q0-Preview 冲上 RoboDojo Open 类 78.20 分（纯 VLA/WAM 仅 24.09）看具身智能两条路线的分化：Agent/RSI 与纯策略模型。</span></p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;"><span class="lang-en">Benchmarks &amp; Real-Robot Systems</span><span class="lang-zh">基准与真机系统</span></span>
+            <span class="tag">RoboDojo</span><span class="tag">Benchmarks</span><span class="tag">Agent</span><span class="tag">VLA</span>
+            <span class="tag"><span class="lang-en">7 comments</span><span class="lang-zh">7 条评论</span></span>
           </div>
         </div>
       </article>
       <article class="note-row" data-category="interpretability">
         <div class="note-date">2026-10-25</div>
         <div>
-          <a class="note-title" href="kmeans-pca-vla-action-subspace.html">K-Means + PCA Analysis Works Surprisingly Well on VLA</a>
-          <p class="note-excerpt">Applying K-Means + PCA visualization separately to VLA video layers and action layers across four LIBERO-Goal tasks reveals clear task separation in video layers but overlapping cross-task activations in the action head.</p>
+          <a class="note-title" href="kmeans-pca-vla-action-subspace.html"><span class="lang-en">K-Means + PCA Analysis Works Surprisingly Well on VLA</span><span class="lang-zh">K-means+pca的分析对vla好有效！</span></a>
+          <p class="note-excerpt"><span class="lang-en">Applying K-Means + PCA visualization separately to VLA video layers and action layers across four LIBERO-Goal tasks reveals clear task separation in video layers but overlapping cross-task activations in the action head.</span><span class="lang-zh">模仿 K-means + PCA 可视化方法对 VLA 的 video 层与 action 层做对比分析，发现 video 层按任务清晰分离，而 action 头呈现跨任务重叠的激活空间。</span></p>
           <div class="tag-list">
-            <span class="tag" style="color:var(--accent);font-weight:550;">Interpretability &amp; Representations</span>
-            <span class="tag">VLA</span><span class="tag">Action Subspace</span><span class="tag">K-Means</span><span class="tag">PCA</span><span class="tag">LIBERO-Goal</span>
+            <span class="tag" style="color:var(--accent);font-weight:550;"><span class="lang-en">Interpretability &amp; Representations</span><span class="lang-zh">可解释性与表征</span></span>
+            <span class="tag">VLA</span><span class="tag">Action Subspace</span><span class="tag">K-Means</span><span class="tag">PCA</span>
+            <span class="tag"><span class="lang-en">13 comments</span><span class="lang-zh">13 条评论</span></span>
+          </div>
+        </div>
+      </article>
+      <article class="note-row" data-category="wam">
+        <div class="note-date">2026-10-21</div>
+        <div>
+          <a class="note-title" href="worldoracle-action-alignment-vs-physics.html"><span class="lang-en">Does Action Alignment Equal Physical Understanding? Notes on WorldOracle</span><span class="lang-zh">动作对齐等于物理理解吗？</span></a>
+          <p class="note-excerpt"><span class="lang-en">Reading WorldOracle (arXiv:2610.18826): why action-conditioned world models achieve high arm-trajectory alignment (89.4) yet fail at object motion (45.4) and physical state correctness (60.26).</span><span class="lang-zh">精读 WorldOracle（arXiv:2610.18826）：为什么动作条件世界模型能把机械臂轨迹对齐到 89.4，却对被操作物体对齐仅 45.4、物理状态正确性仅 60.26。</span></p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;"><span class="lang-en">World-Action Models</span><span class="lang-zh">世界动作模型 (WAM)</span></span>
+            <span class="tag">ACWM</span><span class="tag">WorldOracle</span><span class="tag">Physical Understanding</span><span class="tag">World Models</span>
+            
+          </div>
+        </div>
+      </article>
+      <article class="note-row" data-category="interpretability">
+        <div class="note-date">2026-10-13</div>
+        <div>
+          <a class="note-title" href="megovista-3d-metric-scale.html"><span class="lang-en">Does 3D Information Really Carry Physical Meaning? Notes on MEgoVista</span><span class="lang-zh">3D信息真的带有物理意义吗？</span></a>
+          <p class="note-excerpt"><span class="lang-en">Reading MEgoVista (arXiv:2609.16684): why monocular 3D hand reconstruction confuses &#x27;looking right&#x27; with true metric scale, and why robots live in centimeters, Newtons, and seconds.</span><span class="lang-zh">从 MEgoVista（arXiv:2609.16684）探讨具身数据的物理尺度对齐：单目估计的先验尺度 vs 标定多目立体测量的真实 metric scale。</span></p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;"><span class="lang-en">Interpretability &amp; Representations</span><span class="lang-zh">可解释性与表征</span></span>
+            <span class="tag">3D</span><span class="tag">Metric Scale</span><span class="tag">MEgoVista</span><span class="tag">Hand Reconstruction</span>
+            <span class="tag"><span class="lang-en">2 comments</span><span class="lang-zh">2 条评论</span></span>
+          </div>
+        </div>
+      </article>
+      <article class="note-row" data-category="reflections">
+        <div class="note-date">2026-09-30</div>
+        <div>
+          <a class="note-title" href="shanghai-internship-checkpoint.html"><span class="lang-en">Missing That One-Month Research Internship in Shanghai</span><span class="lang-zh">突然好怀念上海实习的一个月</span></a>
+          <p class="note-excerpt"><span class="lang-en">A personal checkpoint looking back on a month of on-site embodied AI internship in Shanghai—tinkering with robot arms, discussing methods late into the night, and treasuring moments of pure curiosity.</span><span class="lang-zh">记录上海线下具身实习一个月的珍贵回忆：每天玩机械臂、跑实验、和师兄讨论方法到晚上十点，给自己留一个生活的 checkpoint。</span></p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;"><span class="lang-en">Research Reflections</span><span class="lang-zh">科研随笔与工具</span></span>
+            <span class="tag">Internship</span><span class="tag">Shanghai</span><span class="tag">SJTU</span><span class="tag">Personal Note</span>
+            <span class="tag"><span class="lang-en">8 comments</span><span class="lang-zh">8 条评论</span></span>
+          </div>
+        </div>
+      </article>
+      <article class="note-row" data-category="wam">
+        <div class="note-date">2026-09-28</div>
+        <div>
+          <a class="note-title" href="vla-compositional-generalization.html"><span class="lang-en">Compositional Generalization in Vision-Language-Action Models</span><span class="lang-zh">VLA中的组合泛化能力</span></a>
+          <p class="note-excerpt"><span class="lang-en">Why compositional generalization remains unsolved in both LLMs and VLAs, separating atomic skill mastery from reliable skill composition across SkillNet, ATOM-Bench, AtomicVLA, and SkillMemo.</span><span class="lang-zh">梳理 VLA 组合泛化的两个核心问题（掌握子技能 vs 可靠组合子技能），结合 LLM 组合泛化瓶颈与 ATOM-Bench、AtomicVLA、SkillMemo 等工作展开讨论。</span></p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;"><span class="lang-en">World-Action Models</span><span class="lang-zh">世界动作模型 (WAM)</span></span>
+            <span class="tag">VLA</span><span class="tag">Compositional Generalization</span><span class="tag">Atomic Skills</span><span class="tag">ATOM-Bench</span>
+            <span class="tag"><span class="lang-en">7 comments</span><span class="lang-zh">7 条评论</span></span>
+          </div>
+        </div>
+      </article>
+      <article class="note-row" data-category="systems">
+        <div class="note-date">2026-09-15</div>
+        <div>
+          <a class="note-title" href="robocoliseum-vla-evaluation.html"><span class="lang-en">What Kind of Evaluation Truly Validates VLA Capabilities?</span><span class="lang-zh">什么评估才能验证VLA的能力？</span></a>
+          <p class="note-excerpt"><span class="lang-en">Why the embodied AI community relies on benchmarks despite the Sim2Real gap, and how RoboColiseum explicitly targets 89.5% Sim-to-Real ranking correlation across four diagnostic axes.</span><span class="lang-zh">从 Sim2Real 鸿沟谈到 RoboColiseum：把仿真与真机对齐（89.5% 相关性）本身作为基准设计核心，并拆解四维能力诊断。</span></p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;"><span class="lang-en">Benchmarks &amp; Real-Robot Systems</span><span class="lang-zh">基准与真机系统</span></span>
+            <span class="tag">RoboColiseum</span><span class="tag">Sim2Real</span><span class="tag">Benchmarks</span><span class="tag">VLA</span>
+            
+          </div>
+        </div>
+      </article>
+      <article class="note-row" data-category="wam">
+        <div class="note-date">2026-09-10</div>
+        <div>
+          <a class="note-title" href="ge-act2-wam-data-scaling.html"><span class="lang-en">Can WAMs Grow Stronger with Data Scale? Notes on GE-Act 2.0</span><span class="lang-zh">WAM能随着数据增长而变强吗？</span></a>
+          <p class="note-excerpt"><span class="lang-en">Reading GE-Act 2.0 (arXiv:2609.05588): scaling WAM pretraining from 300h (17.1%) to 30k hours (44.1%) without fine-tuning, SVP + COAE architecture, and why success rate is a coarse thresholded readout.</span><span class="lang-zh">精读智元 GE-Act 2.0（arXiv:2609.05588）：不微调零样本评测从 300h（17.1%）到 3 万小时（44.1%）的规模涌现、SVP 与面向控制的 COAE 设计，以及为什么不能只看粗糙的成功率指标。</span></p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;"><span class="lang-en">World-Action Models</span><span class="lang-zh">世界动作模型 (WAM)</span></span>
+            <span class="tag">WAM</span><span class="tag">GE-Act 2.0</span><span class="tag">Emergence</span><span class="tag">Scaling</span>
+            <span class="tag"><span class="lang-en">2 comments</span><span class="lang-zh">2 条评论</span></span>
+          </div>
+        </div>
+      </article>
+      <article class="note-row" data-category="systems">
+        <div class="note-date">2026-08-31</div>
+        <div>
+          <a class="note-title" href="embodied-benchmark-landscape.html"><span class="lang-en">The Current Landscape of Embodied AI Benchmarks</span><span class="lang-zh">具身的bench现状</span></a>
+          <p class="note-excerpt"><span class="lang-en">Field summary of four major embodied benchmarks I recently ran—LIBERO, RoboDojo (with DM0.5 notes), RoboTwin 2.0, and LIBERO-Pro/Plus—covering compute cost, evaluation pitfalls, and practical tips.</span><span class="lang-zh">结合亲身刷榜经历总结当前四大具身基准的特点、训练推理成本与踩坑点：LIBERO、RoboDojo（含 DM0.5 榜一解析）、RoboTwin 2.0 与 LIBERO-Pro/Plus。</span></p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;"><span class="lang-en">Benchmarks &amp; Real-Robot Systems</span><span class="lang-zh">基准与真机系统</span></span>
+            <span class="tag">Benchmarks</span><span class="tag">LIBERO</span><span class="tag">RoboDojo</span><span class="tag">RoboTwin 2.0</span>
+            <span class="tag"><span class="lang-en">14 comments</span><span class="lang-zh">14 条评论</span></span>
           </div>
         </div>
       </article>
       <article class="note-row" data-category="systems">
         <div class="note-date">2026-08-18</div>
         <div>
-          <a class="note-title" href="real-robot-vla-deployment-checklist.html">Real-Robot VLA Deployment Experience</a>
-          <p class="note-excerpt">Hands-on notes from deploying VLA policies on Piper robotic arms—covering the three-machine setup (training, inference, robot control), data collection, normalization checks, async inference, and debugging.</p>
+          <a class="note-title" href="real-robot-vla-deployment-checklist.html"><span class="lang-en">Real-Robot VLA Deployment Experience</span><span class="lang-zh">VLA的真机部署经验</span></a>
+          <p class="note-excerpt"><span class="lang-en">Hands-on notes from deploying VLA policies on Piper robotic arms—covering the three-machine setup (training, inference, robot control), data collection, normalization checks, async inference, and debugging.</span><span class="lang-zh">基于 Piper 机械臂总结的 VLA 真机部署全流程：训练机/推理机/操作机三端划分、CAN 与相机检查、数据清洗与 norm_stats、异步推理/RTC 与安全调试。</span></p>
           <div class="tag-list">
-            <span class="tag" style="color:var(--accent);font-weight:550;">Benchmarks &amp; Real-Robot Systems</span>
-            <span class="tag">Real-Robot</span><span class="tag">Piper</span><span class="tag">ROS</span><span class="tag">Async Inference</span><span class="tag">Deployment</span><span class="tag">VLA</span>
+            <span class="tag" style="color:var(--accent);font-weight:550;"><span class="lang-en">Benchmarks &amp; Real-Robot Systems</span><span class="lang-zh">基准与真机系统</span></span>
+            <span class="tag">Real-Robot</span><span class="tag">Piper</span><span class="tag">ROS</span><span class="tag">Async Inference</span>
+            <span class="tag"><span class="lang-en">2 comments</span><span class="lang-zh">2 条评论</span></span>
           </div>
         </div>
       </article>
-      <article class="note-row" data-category="systems">
-        <div class="note-date">2026-08-04</div>
+      <article class="note-row" data-category="reflections">
+        <div class="note-date">2026-08-16</div>
         <div>
-          <a class="note-title" href="long-horizon-vla-memory.html">Long-Horizon VLA and Memory</a>
-          <p class="note-excerpt">Why VLAs cannot simply copy 1M-token LLM context windows, and a personal summary of how 2024–2026 VLA papers construct pixel-level, latent, external, and structured memory.</p>
+          <a class="note-title" href="no-ai-for-opinion-blogs.html"><span class="lang-en">Why You Shouldn&#x27;t Let AI Write Your Opinion Blogs</span><span class="lang-zh">写小红书博客不能用AI</span></a>
+          <p class="note-excerpt"><span class="lang-en">Tired of AI&#x27;s endless &#x27;it&#x27;s not X, it&#x27;s Y&#x27; rhetorical template: why using AI for objective paper summaries is fine, whereas letting AI rewrite personal opinion essays strips away the author&#x27;s own thinking.</span><span class="lang-zh">因为受够了满屏“不是……而是……”的 AI 腔：客观论文总结借助 AI 无可厚非，但观点类文章如果全交给 AI 润色，那作者自己的思考还剩多少？</span></p>
           <div class="tag-list">
-            <span class="tag" style="color:var(--accent);font-weight:550;">Benchmarks &amp; Real-Robot Systems</span>
-            <span class="tag">VLA</span><span class="tag">Memory</span><span class="tag">Long-Horizon</span><span class="tag">Latency</span><span class="tag">Survey</span>
-          </div>
-        </div>
-      </article>
-      <article class="note-row" data-category="systems">
-        <div class="note-date">2026-06-29</div>
-        <div>
-          <a class="note-title" href="beyond-libero-vla-benchmarks.html">After LIBERO Is Saturated, What Should VLA Benchmark Next?</a>
-          <p class="note-excerpt">With papers routinely reporting 98–100% on LIBERO, is the issue the benchmark or the models, why does everyone still use it, and what should VLA evaluation focus on next?</p>
-          <div class="tag-list">
-            <span class="tag" style="color:var(--accent);font-weight:550;">Benchmarks &amp; Real-Robot Systems</span>
-            <span class="tag">LIBERO</span><span class="tag">LIBERO-PRO</span><span class="tag">Benchmarks</span><span class="tag">Evaluation</span><span class="tag">VLA</span>
-          </div>
-        </div>
-      </article>
-      <article class="note-row" data-category="wam">
-        <div class="note-date">2026-05-11</div>
-        <div>
-          <a class="note-title" href="wam-vla-unified-state-transition.html">WAM and VLA Ultimately Learn the Same Thing: Predicting State</a>
-          <p class="note-excerpt">Why calling a query token a &#x27;future token&#x27; does not automatically make it predict the future, four concrete tests for a genuine state token, and a unified view of VLA and WAM.</p>
-          <div class="tag-list">
-            <span class="tag" style="color:var(--accent);font-weight:550;">World-Action Models</span>
-            <span class="tag">WAM</span><span class="tag">VLA</span><span class="tag">Latent State</span><span class="tag">World Models</span><span class="tag">Representation Learning</span>
+            <span class="tag" style="color:var(--accent);font-weight:550;"><span class="lang-en">Research Reflections</span><span class="lang-zh">科研随笔与工具</span></span>
+            <span class="tag">Writing</span><span class="tag">AI Style</span><span class="tag">Original Thinking</span><span class="tag">Blog</span>
+            
           </div>
         </div>
       </article>
@@ -133,11 +289,11 @@
   </main>
 
   <footer class="site-footer">
-    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; Xinjiang University</div>
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; <span class="lang-en">Xinjiang University</span><span class="lang-zh">新疆大学</span></div>
     <div>
-      <a href="mailto:wangfangchuan@stu.xju.edu.cn">Email</a> &middot;
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a> &middot;
       <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
-      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener">RedNote</a>
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener"><span class="lang-en">RedNote</span><span class="lang-zh">小红书</span></a>
     </div>
   </footer>
 </body>

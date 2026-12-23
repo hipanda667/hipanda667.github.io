@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,58 +20,105 @@
     <div class="nav-inner">
       <a class="site-brand" href="../index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="../index.html#about">About</a>
-        <a href="../index.html#publications">Publications</a>
-        <a href="../index.html#projects">Projects</a>
-        <a href="../notes/index.html" class="active">Research Notes</a>
-        <a href="../cv.html">CV</a>
-        <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        <a href="../index.html#about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+        <a href="../index.html#publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a>
+        <a href="../index.html#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></a>
+        <a href="../notes/index.html" class="active"><span class="lang-en">Research Notes</span><span class="lang-zh">研究笔记</span></a>
+        <a href="../cv.html"><span class="lang-en">CV</span><span class="lang-zh">简历</span></a>
+        <span class="nav-controls">
+          <button id="lang-toggle" class="lang-toggle" type="button">中文</button>
+          <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        </span>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; Back to Research Notes</a></p>
+    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; <span class="lang-en">Back to Research Notes</span><span class="lang-zh">返回全部研究笔记</span></a></p>
     <article>
       <header class="article-header">
-        <div class="article-kicker">World-Action Models</div>
-        <h1 class="article-title">The Role of Language in Pretraining: Notes on SWAM</h1>
-        <p class="article-subtitle">Direct translation of my original Chinese note: Language在预训练中的作用</p>
+        <div class="article-kicker"><span class="lang-en">World-Action Models</span><span class="lang-zh">世界动作模型 (WAM)</span></div>
+        <h1 class="article-title"><span class="lang-en">The Role of Language in Pretraining: Notes on SWAM</span><span class="lang-zh">Language在预训练中的作用</span></h1>
+        <p class="article-subtitle"><span class="lang-en">Direct English translation of my original RedNote post</span><span class="lang-zh">小红书原文存档</span></p>
         <div class="article-meta">
           <span>2026-12-17</span>
           <span>3 min read</span>
-          <span>Fangchuan Wang</span>
+          <span><span class="lang-en">Fangchuan Wang</span><span class="lang-zh">王方川 (33)</span></span>
+          <span>&#9825; 5</span>
         </div>
-        <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">WAM</span><span class="tag">SWAM</span><span class="tag">Video Pretraining</span><span class="tag">Language Grounding</span><span class="tag">OOD Generalization</span></div>
+        <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">WAM</span><span class="tag">SWAM</span><span class="tag">Language</span><span class="tag">Pretraining</span></div>
       </header>
-      <div class="prose">
+      <div class="prose lang-en">
 <p>Sharing a very interesting piece of work: recent discussions around World-Action Models (WAM) mostly focus on architecture—such as how to fuse video and action streams, or whether to generate future frames at inference time. Yet a more fundamental question has rarely been answered: <strong>after introducing action training, how much of the language–video capability learned during video pretraining is still preserved?</strong></p>
 <p><strong>SWAM</strong>, released jointly by Shanghai Jiao Tong University, Shanghai Innovation Institute, and Noematrix, investigates this question from both the data and model sides—studying how to preserve this prior and extend it into generalizable robot control.</p>
-<h2>1. Data Side: Increasing the Richness and Diversity of Language Supervision</h2>
-<p>Based on roughly 47,000 hours of multi-source data, the team re-segmented sub-tasks using Qwen and Seed and annotated them with three levels of detail (<em>Brief / Medium / Detailed</em>) for action descriptions, plus scene and lighting descriptions.</p>
-<p>The results show that more detailed descriptions yield higher success rates in randomized scenes:</p>
-<ul><li><strong>Brief:</strong> <code>47.20%</code></li><li><strong>Medium:</strong> <code>49.60%</code></li><li><strong>Detailed:</strong> <code>53.52%</code></li><li><strong>Detailed + Environment/Lighting description:</strong> <code>55.04%</code></li></ul>
-<p>Meanwhile, clean-scene success rates remained almost unchanged (<code>83.60%</code> to <code>83.92%</code>), showing that language quality primarily drives <strong>out-of-distribution generalization</strong>.</p>
-<p>Motivated by this, the team audited open-source robot datasets and found extreme instruction homogeneity: <strong>145,000 trajectories corresponded to only 592 unique instructions</strong>. Merely applying synonym paraphrasing lifted randomized-scene success from <code>50.80%</code> to <code>54.96%</code>, and rewriting per-trajectory detailed descriptions raised it further to <code>56.16%</code>.</p>
-<h2>2. Model Side: The Action Branch Does Not Directly Read Language</h2>
-<p>The model uses <strong>Wan2.2-TI2V-5B</strong> as the video branch paired with a randomly initialized Action DiT in a dual-stream MoT structure. Language enters <em>only</em> the video branch via cross-attention, while the action branch reads video tokens through layer-wise shared masked attention to obtain language information indirectly.</p>
-<p>The authors argue that adding a newly initialized, unpretrained text pathway directly to the action branch can interfere with reusing the video branch&#x27;s pretrained semantics. Empirically, randomized-scene success rates were:</p>
-<ul><li><strong>Single-stream architecture:</strong> <code>52.56%</code></li><li><strong>Standard dual-stream architecture:</strong> <code>52.48%</code></li><li><strong>Removing the text pathway from the action branch:</strong> <code>57.36%</code></li></ul>
-<p>While the VLA community already has quite a few <em>&quot;what matters&quot;</em> studies, the WAM field is still mostly in an architecture-exploration phase. Together, these two sets of results from the data and model sides point to the same conclusion: <strong>WAM generalization depends mainly on preserving video-pretraining priors, rather than adding extra modules.</strong></p>
+<ol><li><strong>Data side: increasing the richness and diversity of language supervision.</strong> Based on roughly 47,000 hours of multi-source data, the team re-segmented sub-tasks using Qwen and Seed and annotated three levels of detail (<em>Brief / Medium / Detailed</em>) for action descriptions plus scene and lighting descriptions. The results show that more detailed descriptions yield higher randomized-scene success rates: <code>47.20%</code>, <code>49.60%</code>, <code>53.52%</code> across the three tiers, reaching <code>55.04%</code> after adding environment descriptions. Clean-scene success remained almost unchanged (<code>83.60%</code> to <code>83.92%</code>), indicating that language quality primarily drives out-of-distribution generalization. Motivated by this, the team checked open-source robot datasets and found severe instruction homogeneity: <strong>145,000 trajectories corresponded to only 592 instructions</strong>. Simple synonym paraphrasing alone lifted randomized-scene success from <code>50.80%</code> to <code>54.96%</code>, and rewriting per-trajectory detailed descriptions pushed it further to <code>56.16%</code>.</li><li><strong>Model side: the action branch does not directly read language.</strong> The model uses <code>Wan2.2-TI2V-5B</code> as the video branch paired with a randomly initialized Action DiT in a dual-stream MoT structure. Language enters only the video branch via cross-attention, while the action branch reads video tokens through layer-wise shared masked attention to obtain language information indirectly. The authors argue that adding a newly initialized, unpretrained text pathway directly to the action branch may interfere with reusing the video branch&#x27;s existing semantics. Empirically, randomized-scene success rates for single-stream and standard dual-stream structures were <code>52.56%</code> and <code>52.48%</code>, rising to <code>57.36%</code> after removing the action branch&#x27;s text pathway.</li></ol>
+<p>The VLA field already has quite a few <em>&quot;what matters&quot;</em> studies, while the WAM direction is still mainly in an architecture-exploration phase. Together, these two results from the data and model sides point to the same conclusion: <strong>WAM generalization relies primarily on preserving video-pretraining priors, rather than adding extra modules.</strong></p>
+      </div>
+      <div class="prose lang-zh">
+<p>帮转一篇很有意思的工作：近期关于世界动作模型（WAM）的讨论多集中在架构上，如视频与动作如何融合、推理时是否生成未来画面。但一个更基础的问题少有人回答：视频预训练获得的语言–视频能力，在引入动作训练后还能保留多少？上海交大联合上海创智学院和穹彻智能推出的 SWAM 围绕这一问题，从数据和模型两侧研究如何保住这份先验，并将其扩展为可泛化的机器人控制能力。</p>
+<p>① 数据侧：提升语言监督的丰富度与多样性。团队基于约 47,000 小时多源数据，用 Qwen 和 Seed 重新切分子任务，并标注三档详细程度（Brief / Medium / Detailed）的动作描述及场景、光照描述。结果显示，描述越详细，随机场景成功率越高：三档依次为 47.20%、49.60%、53.52%，加入环境描述后达到 55.04%。干净场景成功率则几乎不变（83.60% 至 83.92%），说明语言质量主要作用于分布外泛化。据此，团队检查了开源机器人数据，发现指令严重单一：14.5 万条轨迹仅对应 592 条指令。仅做同义改写，随机场景成功率即从 50.80% 升至 54.96%；改为逐条轨迹的详细描述后，进一步升至 56.16%。</p>
+<p>② 模型侧：动作分支不直接读取语言。模型以 Wan2.2-TI2V-5B 为视频分支，接入随机初始化的动作 DiT，组成 MoT 双流结构。语言仅通过交叉注意力输入视频分支，动作分支通过逐层共享的掩码注意力读取视频 token，间接获取语言信息。作者认为，若为动作分支新增未经预训练的文本通路，可能干扰对视频分支已有语义的复用。实验中，单流与标准双流结构的随机场景成功率分别为 52.56% 和 52.48%，去掉动作分支的文本通路后升至 57.36%。</p>
+<p>VLA 领域已有较多&quot;what matters&quot;类研究，而 WAM 方向仍以架构探索为主。上述两组结果从数据和模型两侧指向同一结论：WAM 的泛化主要依赖于保持视频预训练先验，而非增加模块。</p>
       </div>
     <aside class="source-box">
-      <strong>Original Chinese Post:</strong> Directly translated from my RedNote post
-      <a href="https://www.xiaohongshu.com/explore/6b2400e5000000000401be42" target="_blank" rel="noopener">&ldquo;Language在预训练中的作用&rdquo;</a>.
+      <span class="lang-en"><strong>Original Chinese Post:</strong> Directly translated from my RedNote post <a href="https://www.xiaohongshu.com/explore/6b2400e5000000000401be42" target="_blank" rel="noopener">&ldquo;Language在预训练中的作用&rdquo;</a>. Click <strong>中文</strong> in the top bar to read the exact Chinese original.</span><span class="lang-zh"><strong>小红书原帖：</strong> 中文版保留我在小红书发布的原文 <a href="https://www.xiaohongshu.com/explore/6b2400e5000000000401be42" target="_blank" rel="noopener">《Language在预训练中的作用》</a>，点击顶部 <strong>EN</strong> 可切换英文直译版。</span>
     </aside>
     </article>
+    <section class="comments-section" id="comments">
+      <div class="comments-header">
+        <h2><span class="lang-en">Comments &amp; Discussion</span><span class="lang-zh">评论区讨论</span></h2>
+        <span class="comments-count"><span class="lang-en">4 comments from RedNote</span><span class="lang-zh">来自小红书原帖 · 共 4 条</span></span>
+      </div>
+      <div class="comment-list">
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">1900</span>
+            <span class="comment-time">2026-12-17</span>
+            <span class="comment-likes">&#9825; 2</span>
+          </div>
+          <p class="comment-body">穹彻这篇做了挺久的吧，确实是很多公司被带歪进入不本质的领域了[doge]</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-12-17</span>
+              
+            </div>
+            <p class="comment-body">[doge][doge]</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">momo</span>
+            <span class="comment-time">2026-12-17</span>
+            
+          </div>
+          <p class="comment-body">在看这些如同明日黄花了</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-12-17</span>
+              
+            </div>
+            <p class="comment-body">嘘[笑哭R]</p>
+          </div>
+        </div>
+        </div>
+      </div>
+      <p style="margin-top:0.9rem;font-size:0.84rem;color:var(--text-faint);">
+        <a href="https://www.xiaohongshu.com/explore/6b2400e5000000000401be42" target="_blank" rel="noopener"><span class="lang-en">View full thread or reply on RedNote &rarr;</span><span class="lang-zh">前往小红书原帖查看完整讨论或回复 &rarr;</span></a>
+      </p>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; Xinjiang University</div>
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; <span class="lang-en">Xinjiang University</span><span class="lang-zh">新疆大学</span></div>
     <div>
-      <a href="mailto:wangfangchuan@stu.xju.edu.cn">Email</a> &middot;
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a> &middot;
       <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
-      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener">RedNote</a>
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener"><span class="lang-en">RedNote</span><span class="lang-zh">小红书</span></a>
     </div>
   </footer>
 </body>

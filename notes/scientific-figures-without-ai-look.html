@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Are Your Paper Figures Still Straight Out of Codex? How to Avoid the &#x27;AI Look&#x27; — Fangchuan Wang</title>
+  <meta name="description" content="Why Codex/LLM-generated academic diagrams immediately look &#x27;AI-made&#x27;, diagnosed through three visual principles: structural homogeneity, information-density imbalance, and flat macaron value hierarchy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="site-brand" href="../index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html#about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+        <a href="../index.html#publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a>
+        <a href="../index.html#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></a>
+        <a href="../notes/index.html" class="active"><span class="lang-en">Research Notes</span><span class="lang-zh">研究笔记</span></a>
+        <a href="../cv.html"><span class="lang-en">CV</span><span class="lang-zh">简历</span></a>
+        <span class="nav-controls">
+          <button id="lang-toggle" class="lang-toggle" type="button">中文</button>
+          <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; <span class="lang-en">Back to Research Notes</span><span class="lang-zh">返回全部研究笔记</span></a></p>
+    <article>
+      <header class="article-header">
+        <div class="article-kicker"><span class="lang-en">Research Reflections</span><span class="lang-zh">科研随笔与工具</span></div>
+        <h1 class="article-title"><span class="lang-en">Are Your Paper Figures Still Straight Out of Codex? How to Avoid the &#x27;AI Look&#x27;</span><span class="lang-zh">你的图还是用codex直出吗！</span></h1>
+        <p class="article-subtitle"><span class="lang-en">Direct English translation of my original RedNote post</span><span class="lang-zh">小红书原文存档（图文整理）</span></p>
+        <div class="article-meta">
+          <span>2026-11-28</span>
+          <span>5 min read</span>
+          <span><span class="lang-en">Fangchuan Wang</span><span class="lang-zh">王方川 (33)</span></span>
+          <span>&#9825; 2118</span>
+        </div>
+        <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">Paper Figures</span><span class="tag">Visualization</span><span class="tag">Color Theory</span><span class="tag">Academic Writing</span></div>
+      </header>
+      <div class="prose lang-en">
+<p>Many paper main figures and teasers today scream &quot;AI-generated&quot;—the kind you can tell at a glance came straight out of Codex. In this note, I systematically study color theory, visual aesthetics, and real research figures to pin down how to draw diagrams that at least don&#x27;t look blatantly AI-made.</p>
+<h2>1. Module Representation and Information Density</h2>
+<p>When AI generates diagrams directly, it constantly wraps everything in low-saturation rounded container boxes of the exact same style everywhere—which hides where your core innovation actually lives. Everything carries equal visual weight, so readers cannot spot the main point at first glance and are forced to read linearly from left to right.</p>
+<p>Distinguish <strong>information volume</strong> from <strong>effective information</strong>: dumping walls of tiny text and code details (which Codex and Claude love to do when fed source code) increases clutter without raising effective clarity. Compressing standard components into concise names while highlighting core mechanisms makes the diagram far easier to parse.</p>
+<h2>2. Area Allocation and Detail Contrast</h2>
+<p>Often your input/output pipeline might occupy 50% of the canvas while the core proposed module occupies 30%. That&#x27;s completely fine—as long as you keep the 50% standard pipeline clean and compressed with familiar terminology, while concentrating rich architectural detail inside the 30% core module. Visual contrast immediately guides the reader&#x27;s eye to the contribution.</p>
+<h2>3. Color Palette and Value Hierarchy</h2>
+<p>Remember the three fundamentals of color in paper figures:</p>
+<table><thead><tr><th>Dimension</th><th>Meaning</th><th>Role in Paper Figures</th></tr></thead><tbody><tr><td><strong>Hue</strong></td><td>Color category (blue, purple, orange, green)</td><td>Distinguish different modules or token types</td></tr><tr><td><strong>Saturation</strong></td><td>Vividness / intensity</td><td>Control visual emphasis and weight</td></tr><tr><td><strong>Value (Lightness)</strong></td><td>Brightness / darkness</td><td>Build hierarchy and readability</td></tr></tbody></table>
+<p>The single biggest tell of AI-generated figures is <strong>high-value, low-saturation &quot;macaron&quot; pastels</strong> (light blue, light green, light orange, light purple). Even though the hues differ, their lightness/value is virtually identical—giving every box identical visual weight.</p>
+<p><strong>The Grayscale Test:</strong> Convert your figure to black-and-white grayscale. If everything turns into a flat sea of identical gray with no contrast between background modules and core innovations, readers won&#x27;t find the focal point.</p>
+<p>Also leverage classic color-wheel relationships: <em>Analogous</em> (soft, unified), <em>Complementary</em> (high-contrast highlight), <em>Triadic</em> (rich and balanced), and <em>Split-complementary</em> (clear contrast yet easier to control).</p>
+<h2>4. Why a Good Figure Doesn&#x27;t Look AI-Made</h2>
+<p>Look at a clean IQA paper figure where all four subpanels occupy similar rectangular areas yet look completely natural and scholarly:</p>
+<ul><li><strong>Strong value and grayscale contrast:</strong> Standard tokens use darker/lower-value fills, while the core proposed components (<code>PCA + K-means</code>) pop with higher-saturation yellow and crisp bold black borders.</li><li><strong>Shape differentiation:</strong> Sharp-cornered black-bordered boxes mark the proposed algorithmic components, rounded boxes mark standard neural modules, and four clean parallel narratives contrast baselines against the proposed method.</li></ul>
+<h2>Summary: Three Signs of an AI-Looking Figure</h2>
+<ol><li><strong>Structural homogeneity:</strong> Identical rounded container boxes plastered across the entire diagram.</li><li><strong>Information-density imbalance:</strong> Dumping code details into tiny pale text—high clutter, low visual weight.</li><li><strong>Flat value hierarchy:</strong> Looks colorful in RGB, collapses into uniform dead gray in grayscale.</li></ol>
+      </div>
+      <div class="prose lang-zh">
+<h2>怎么画出来不是 AI 的图</h2>
+<p>目前很多 paper 的主图以及 teaser 图都很有 AI 的味道，是那种一眼就能看出来的 Codex 绘制图。本期我尝试系统学习并总结了一下，从色彩的原理出发，到美学，以及到具体领域的图的绘制，看看怎么才能画出来起码不这么 AI 的图。</p>
+<h2>1. 模块表达与信息密度</h2>
+<p>AI 在直接出图中，会经常性地用到低饱和度的背景容器框，并且将这种容器框搞得到处都是，而这种容器框矩形通常风格一样，突出不了你的核心创新点的位置。这种表达会导致你的信息非常平均，平均就意味着读者在看到的第一瞬间无法区分出你的重点，只能从左到右按常规思路去读图。</p>
+<p>我们要定义两个东西：<strong>信息量</strong>和<strong>信息有效量</strong>。如果使用大量文字去平铺描述一个组件，信息量上升了但读起来很累；压缩到一个具体的小点，有效表达量反而更高。目前的 Codex、Claude 等会喜欢添加特别多的文字（尤其是在喂进去具体代码时），使用小小的浅色字体不会增加信息质量，只会把密密麻麻的公式和箭头塞得满满当当，不给视觉重点（面积小、颜色平），读者会觉得很杂乱。</p>
+<h2>2. 面积占比与细节区分</h2>
+<p>通常的画法往往会将核心方法绘制得大一点。即使可能将 50% 的面积都在绘制输入输出的 pipeline，中间核心组合的部分只占 30%，只要在 50% 中细节较少、用大家都知道的名词压缩信息量，而在 30% 中丰富细节，整体布局的信息量就有了区分，一样能看出来重点。</p>
+<h2>3. 配色与明度层级</h2>
+<table><thead><tr><th>要素</th><th>含义</th><th>在论文绘图中的作用</th></tr></thead><tbody><tr><td><strong>色相 Hue</strong></td><td>颜色的种类，如蓝、紫、橙、绿</td><td>区分不同模块或 Token 类型</td></tr><tr><td><strong>饱和度 Saturation</strong></td><td>颜色鲜艳程度</td><td>控制视觉强调程度</td></tr><tr><td><strong>明度 Value</strong></td><td>颜色明暗程度</td><td>建立层次、提高可读性</td></tr></tbody></table>
+<p>在色彩基础中，饱和度决定“高级感与视觉权重”，通常会将主体方法模块的饱和度提高一点来进行强调。AI 非常喜欢用<strong>高明度、低饱和的马卡龙色</strong>（浅蓝、浅绿、浅橙、浅紫），颜色虽然色相不同，但明度几乎一模一样，这是 AI 配色最大的特色。<strong>可以将图转为黑白灰度</strong>，来看看去掉色彩后还有没有区分，没有区分的话就抓不到重点。</p>
+<p>色相环上常见的配色关系包括：邻近色（柔和统一）、互补色（对比强烈醒目）、三角色（丰富平衡）、分裂互补色（对比明显但较易控制）。</p>
+<h2>4. 为什么好图没有 AI 味？</h2>
+<p>即使各个模块面积相近，好的论文图视觉权重和灰度层次拉得非常开：各个 token 块采用明度较低的配色，而核心方法组件（如 PCA + K-means）采用饱和度较高的黄色突出，并用粗黑描边；样式上也做区分（核心方法用直角黑框、一般神经网络模块用圆角），清晰展现与 baseline 的区别。</p>
+<h2>小结：AI 绘图的三个典型特征</h2>
+<ul><li><strong>结构均质化</strong>：全篇同款圆角容器框；</li><li><strong>信息密度失衡</strong>：把代码细节平铺成小字，高密度但低权重，导致杂乱；</li><li><strong>明度缺乏层级</strong>：看似五颜六色，转成灰度后一片死灰，没有区别。</li></ul>
+      </div>
+    <aside class="source-box">
+      <span class="lang-en"><strong>Original Chinese Post:</strong> Directly translated from my RedNote post <a href="https://www.xiaohongshu.com/explore/6b0addc90000000018028df8" target="_blank" rel="noopener">&ldquo;你的图还是用codex直出吗！&rdquo;</a>. Click <strong>中文</strong> in the top bar to read the exact Chinese original.</span><span class="lang-zh"><strong>小红书原帖：</strong> 中文版保留我在小红书发布的原文 <a href="https://www.xiaohongshu.com/explore/6b0addc90000000018028df8" target="_blank" rel="noopener">《你的图还是用codex直出吗！》</a>，点击顶部 <strong>EN</strong> 可切换英文直译版。</span>
+    </aside>
+    </article>
+    <section class="comments-section" id="comments">
+      <div class="comments-header">
+        <h2><span class="lang-en">Comments &amp; Discussion</span><span class="lang-zh">评论区讨论</span></h2>
+        <span class="comments-count"><span class="lang-en">15 comments from RedNote</span><span class="lang-zh">来自小红书原帖 · 共 15 条</span></span>
+      </div>
+      <div class="comment-list">
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">哈🤣</span>
+            <span class="comment-time">2026-11-28</span>
+            <span class="comment-likes">&#9825; 80</span>
+          </div>
+          <p class="comment-body">对于在前ai时代就被导师一直要求做好架构图的学生来说，现在ai效率真不一定比我们手操的快，我们自己发掘加上师兄师姐留下来的模板，稍微修改再填上自己的内容基本就能出图了</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">卿云</span><span class="comment-time"></span>
+              <span class="comment-time">2026-11-28</span>
+              <span class="comment-likes">&#9825; 120</span>
+            </div>
+            <p class="comment-body">没有师兄师姐留下来的模块＆不在前ai时代手搓过的学生，只能求助ai了[捂脸R][捂脸R][捂脸R]</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">duanyll</span>
+            <span class="comment-time">2026-11-28</span>
+            <span class="comment-likes">&#9825; 16</span>
+          </div>
+          <p class="comment-body">其实我在前ai时代自己手画的图还真就是楼主说的这种ai风格… 看到ai画的图还有一种英雄所见略同的感觉。楼主贴的这个图我感觉最大的问题是箭头的动线设计很差，显得很乱，这需要结合布局来调整</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">有生皆愚</span><span class="comment-time"></span>
+              <span class="comment-time">2026-11-29</span>
+              
+            </div>
+            <p class="comment-body">[笑哭R]是的，ai时代前我手搓也只会这么画</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">查拉图斯特拉</span>
+            <span class="comment-time">2026-11-28</span>
+            <span class="comment-likes">&#9825; 177</span>
+          </div>
+          <p class="comment-body">最好的就是拿着 前 ai 时代best paper 的截图，让 ai 用前端写个风格一比一复刻的版本，然后就有了</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">Finn</span><span class="comment-time"></span>
+              <span class="comment-time">2026-11-28</span>
+              <span class="comment-likes">&#9825; 16</span>
+            </div>
+            <p class="comment-body">that&#x27;s right</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">江南</span>
+            <span class="comment-time">2026-11-28</span>
+            
+          </div>
+          <p class="comment-body">@点点  图片中的内容转文字</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">点点</span><span class="comment-time"></span>
+              <span class="comment-time">2026-11-28</span>
+              
+            </div>
+            <p class="comment-body">怎么画出来不是 AI 的图
+目前很多 paper 的主图以及 teaser 图都很有 AI 的味道，是那种一眼就能看出来的 Codex 绘制图。本期我尝试系统学习并总结了一下，从色彩的原理出发，到美学，以及到具体领域的图的绘制，看看怎么才能画出来起码不这么 AI 的图。
+一、Intro：为什么你的图看起来很 AI？
+直接看图：
+（我没有想要讲这个图很难看，只是讲有一些 AI 味道，为了避免冒犯，我用 image 模型把文字改成了乱码）
+1. 模块表达与信息密度
+首先我们看方法块的表达，怎么绘制各个组件的。
+AI 在直接出图中，会经常性地用到 低饱和度的背景容器框 ，并且将这种容器框搞得到处都是，而这种容器框矩形通常风格一样，突不出你的核心创新点的位置。
+这种表达会导致你的 信息非常的平均 ，平均就意味着读者在看到的第一瞬间无法区分出你的重点，只能从左到右等常规思路去读图。
+我们要定义两个东西： 信息量 和 信息有效量 。如果我使用大量的文字去描述一个东西，信息量上升了，但是表达的还是那个东西，平铺的完全展开会很累；但我如果压缩到一个具体的小点，这个组件在之前的表达量还是和之前基本上一样，表达这个组件的功能。
+目前的 Codex、Claude 等会喜欢添加特别多的文字（尤其是在喂进去具体的代码等），使用小小的浅色字体不会增加信息质量，只会提高 信息密度 （把密密麻麻的公式和箭头塞得满满当当）。这里如果不给视觉重点（面积小、颜色平），读者会觉得很杂乱。
+这是从信息上看的，即 一致画法的模块 + 奇怪的文字导致重点坍塌 。
+2. 面积占比与细节区分
+在面积上看也会有这种问题，通常的画法往往会将核心方法绘制的大一点。
+我虽然可能将 50% 的面积都在绘制我的输入输出的 pipeline，中间核心组合的部分可能就占到了 30%，但是我在 50% 中，细节比较少， 使用大家都知道的名词来压缩信息量，但是提高了有效信息 ，而在 30% 中多丰富细节，这样整体布局的信息量就有了区分，一样能看出来重点。
+3. 配色与明度层级
+第三个可以从配色上看，色彩中的三要素：
+| 要素 | 含义 | 在论文绘图中的作用 ||--|--|--|| 色相 Hue | 颜色的种类，如蓝、紫、橙、绿 | 区分不同模块或 Token 类型 || 饱和度 Saturation | 颜色的鲜艳程度 | 控制视</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">醋栗qwq</span>
+            <span class="comment-time">2026-11-29</span>
+            <span class="comment-likes">&#9825; 7</span>
+          </div>
+          <p class="comment-body">好贴，我觉得图本质上是作者想要传达insight的可视化表达，AI作图和现在AI写作的问题都比较像，会出现大量非必要的信息堆叠和奇怪的逻辑传达，尽管现在我还会用AI帮忙作图（主要是一些icon可以让它生成以更贴近我们的工作），但是还是会坚持手搓结构和展示的信息，最主要是手搓实际上是对自己工作motivation，方法和insight的反思与组合，本质上是思考有限空间内怎么和读者阐释highlight我们工作的贡献和重要性，做完之后对自己已有工作也会更清晰</p>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">Sunshine</span>
+            <span class="comment-time">2026-11-28</span>
+            <span class="comment-likes">&#9825; 2</span>
+          </div>
+          <p class="comment-body">那该怎么改呢</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-11-28</span>
+              <span class="comment-likes">&#9825; 2</span>
+            </div>
+            <p class="comment-body">我会继续更新的！</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">momo</span>
+            <span class="comment-time">2026-11-28</span>
+            <span class="comment-likes">&#9825; 3</span>
+          </div>
+          <p class="comment-body">讲的太好了，跟我的体会一模一样</p>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">我爱听歌</span>
+            <span class="comment-time">2026-11-29</span>
+            <span class="comment-likes">&#9825; 1</span>
+          </div>
+          <p class="comment-body">其实可以把你觉得画的好的框架图发给他 让他按照这个风格绘制</p>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">momo</span>
+            <span class="comment-time">2026-11-28</span>
+            <span class="comment-likes">&#9825; 1</span>
+          </div>
+          <p class="comment-body">codex 没有空间感</p>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">江海寄余生</span>
+            <span class="comment-time">2026-11-30</span>
+            <span class="comment-likes">&#9825; 1</span>
+          </div>
+          <p class="comment-body">讲的真好啊，这不出个skill[doge]</p>
+        </div>
+      </div>
+      <p style="margin-top:0.9rem;font-size:0.84rem;color:var(--text-faint);">
+        <a href="https://www.xiaohongshu.com/explore/6b0addc90000000018028df8" target="_blank" rel="noopener"><span class="lang-en">View full thread or reply on RedNote &rarr;</span><span class="lang-zh">前往小红书原帖查看完整讨论或回复 &rarr;</span></a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; <span class="lang-en">Xinjiang University</span><span class="lang-zh">新疆大学</span></div>
+    <div>
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a> &middot;
+      <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener"><span class="lang-en">RedNote</span><span class="lang-zh">小红书</span></a>
+    </div>
+  </footer>
+</body>
+</html>

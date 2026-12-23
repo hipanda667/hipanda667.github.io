@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Can WAMs Grow Stronger with Data Scale? Notes on GE-Act 2.0 — Fangchuan Wang</title>
+  <meta name="description" content="Reading GE-Act 2.0 (arXiv:2609.05588): scaling WAM pretraining from 300h (17.1%) to 30k hours (44.1%) without fine-tuning, SVP + COAE architecture, and why success rate is a coarse thresholded readout.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="site-brand" href="../index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html#about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+        <a href="../index.html#publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a>
+        <a href="../index.html#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></a>
+        <a href="../notes/index.html" class="active"><span class="lang-en">Research Notes</span><span class="lang-zh">研究笔记</span></a>
+        <a href="../cv.html"><span class="lang-en">CV</span><span class="lang-zh">简历</span></a>
+        <span class="nav-controls">
+          <button id="lang-toggle" class="lang-toggle" type="button">中文</button>
+          <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; <span class="lang-en">Back to Research Notes</span><span class="lang-zh">返回全部研究笔记</span></a></p>
+    <article>
+      <header class="article-header">
+        <div class="article-kicker"><span class="lang-en">World-Action Models</span><span class="lang-zh">世界动作模型 (WAM)</span></div>
+        <h1 class="article-title"><span class="lang-en">Can WAMs Grow Stronger with Data Scale? Notes on GE-Act 2.0</span><span class="lang-zh">WAM能随着数据增长而变强吗？</span></h1>
+        <p class="article-subtitle"><span class="lang-en">Direct English translation of my original RedNote post</span><span class="lang-zh">小红书原文存档（图文整理）</span></p>
+        <div class="article-meta">
+          <span>2026-09-10</span>
+          <span>5 min read</span>
+          <span><span class="lang-en">Fangchuan Wang</span><span class="lang-zh">王方川 (33)</span></span>
+          <span>&#9825; 20</span>
+        </div>
+        <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">WAM</span><span class="tag">GE-Act 2.0</span><span class="tag">Emergence</span><span class="tag">Scaling</span><span class="tag">Representation Analysis</span></div>
+      </header>
+      <div class="prose lang-en">
+<p>Today&#x27;s paper: <strong><code>arXiv:2609.05588</code> (GE-Act 2.0 by AgiBot)</strong>.</p>
+<p>Thinking about why World-Action Models (WAM) suddenly got so hot this year: one big reason is <strong>data scarcity and supervision density</strong>. Real-robot teleoperation trajectories for VLA are expensive, and pure trajectory imitation provides low-dimensional action supervision. By contrast, WAMs leverage video generation to learn physical dynamics from unlabeled videos and use an inverse dynamics model (IDM) to infer actions—turning every trajectory into high-dimensional future-state supervision.</p>
+<p>Still, if WAM seemingly has the ingredients LLMs had, why haven&#x27;t we seen a true &quot;GPT-3 moment&quot; yet? Can WAM really exhibit <strong>emergence</strong>?</p>
+<p>Back in 2023, <em>Are Emergent Abilities of Large Language Models a Mirage?</em> (<code>arXiv:2304.15004</code>) argued that apparent emergence is largely an artifact of discontinuous evaluation metrics: internal representations improve smoothly all along, but binary task accuracy stays at <code>0</code> until capability crosses a threshold and jumps to <code>1</code>.</p>
+<p>I think the exact same thing happens in robotics. <strong>GE-Act 2.0</strong> tests this explicitly—stating upfront that they use <strong>zero-shot evaluation without fine-tuning</strong> as the primary measure of pretraining capability <em>(and no LIBERO!)</em>:</p>
+<ul><li><strong>Overall zero-shot SR scales smoothly with data:</strong> <code>17.1%</code> at <code>300h</code> $\rightarrow$ <code>27.3%</code> at <code>5,000h</code> $\rightarrow$ <strong><code>44.1%</code></strong> at <code>30,000h</code>.</li><li><strong>Single-task 0-to-1 jumps:</strong> On tasks like <em>Straighten</em>, the <code>5k</code>-hour checkpoint still scores <code>0%</code>, then jumps directly to <strong><code>30%</code></strong> at <code>30k</code> hours as previously impossible skills become executable.</li></ul>
+<h2>Architectural Highlights</h2>
+<p>Most current WAMs adopt generic multi-step video generators (like Wan) built for visual reconstruction fidelity rather than robot control or standalone IDM training. GE-Act 2.0 introduces two tailored components:</p>
+<ol><li><strong>Single-step Video Planner (SVP):</strong> Generates a future latent state in a single forward pass—producing multiple candidate future states to maintain broad action-space coverage aligned with IDM pretraining.</li><li><strong>Control-Oriented Autoencoder (COAE):</strong> Rather than encoding pixel-perfect reconstruction details irrelevant to control, COAE learns a highly compressed latent space retaining the information needed for both action generation and visual prediction.</li></ol>
+<h2>Afterthought: Why I Care So Much About Representation Analysis</h2>
+<p>Evaluating methods solely by final success rate often hides real algorithmic progress—especially in academic labs that cannot train at 30k-hour scale. <strong>Success rate is an extremely coarse, discrete, thresholded readout.</strong> A better algorithm may already be shaping much stronger internal representations, yet without massive data scale those improvements haven&#x27;t crossed the binary &quot;task success&quot; threshold yet. That is a major reason why I care increasingly about <strong>representation analysis</strong>.</p>
+      </div>
+      <div class="prose lang-zh">
+<p>今天的论文：<code>2609.05588</code>（智元机器人带来的模型 <strong>GE-Act 2.0</strong>）。</p>
+<p>想了想为什么 WAM 今年能突然这么火起来，其中有一条原因：具身很缺数据，VLA 需要的真机轨迹采集起来特别宝贵，而且传统 VLA 主要训练信号来自低维动作监督；相比之下，WAM 引入未来视觉预测，使每条轨迹同时提供高维的状态变化监督，可能更强地塑造与物理变化相关的 representation。</p>
+<h2>WAM 真能涌现吗？</h2>
+<p>2023 年有一篇 <code>2304.15004</code>《<em>Are Emergent Abilities of Large Language Models a Mirage?</em>》认为，涌现效应大部分是评价指标造成的——模型内部表征一直在提高，只是当指标采用离散对/错打分时，能力达到阈值后 0 才突然变成 1。</p>
+<p>对于 robot 我感觉也是一样的。<strong>GE-Act 2.0</strong> 在 Intro 中专门强调：<strong>本文将不进行 fine-tuning 的评测作为衡量预训练能力的主要指标（没有 LIBERO！）</strong>。结果非常直观：</p>
+<ul><li>总体零样本成功率随数据规模稳步上升：<strong>300h 为 17.1%，5000h 达到 27.3%，30,000h 达到 44.1%</strong>；</li><li>单个任务表现出从 0 到 1 的跃迁：比如 <em>Straighten</em> 任务，5k 小时 ckpt 还是 0%，到了 3w 小时直接变成 <strong>30%</strong>。</li></ul>
+<h2>模型架构亮点</h2>
+<p>当前大部分 WAM 直接复用通用多步视频生成模型（Wan 等），并非专门针对 robot 或单独训练 IDM。GE-Act 2.0 做了两点专门设计：</p>
+<ol><li><strong>一步生成规划器（SVP）</strong>：只用一次前向传播就生成多个候选未来 latent 状态，保留广泛的动作空间覆盖并与 IDM 预训练对齐；</li><li><strong>面向控制的自编码器（COAE）</strong>：放弃纯为像素重建质量服务的编码空间，学习高度压缩、同时保留动作生成与视觉预测信息的潜在空间。</li></ol>
+<h2>后话</h2>
+<p>这可能也是我最近越来越在意 <strong>representation analysis</strong> 的原因。机器人领域习惯最终只看 success rate，但 <strong>success rate 本身就是一个极其粗糙、离散、带阈值的 readout</strong>。一个方法可能早就在改变模型内部的表示，只是模型规模和数据规模还没有把这种差异推过“任务成功”的阈值。</p>
+      </div>
+    <aside class="source-box">
+      <span class="lang-en"><strong>Original Chinese Post:</strong> Directly translated from my RedNote post <a href="https://www.xiaohongshu.com/explore/6aa184e1000000002900c529" target="_blank" rel="noopener">&ldquo;WAM能随着数据增长而变强吗？&rdquo;</a>. Click <strong>中文</strong> in the top bar to read the exact Chinese original.</span><span class="lang-zh"><strong>小红书原帖：</strong> 中文版保留我在小红书发布的原文 <a href="https://www.xiaohongshu.com/explore/6aa184e1000000002900c529" target="_blank" rel="noopener">《WAM能随着数据增长而变强吗？》</a>，点击顶部 <strong>EN</strong> 可切换英文直译版。</span>
+    </aside>
+    </article>
+    <section class="comments-section" id="comments">
+      <div class="comments-header">
+        <h2><span class="lang-en">Comments &amp; Discussion</span><span class="lang-zh">评论区讨论</span></h2>
+        <span class="comments-count"><span class="lang-en">2 comments from RedNote</span><span class="lang-zh">来自小红书原帖 · 共 2 条</span></span>
+      </div>
+      <div class="comment-list">
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">Mina的企鹅喙</span>
+            <span class="comment-time">2026-09-09</span>
+            
+          </div>
+          <p class="comment-body">能</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">涅果金</span><span class="comment-time"></span>
+              <span class="comment-time">2026-09-18</span>
+              
+            </div>
+            <p class="comment-body">你做了么就能</p>
+          </div>
+        </div>
+        </div>
+      </div>
+      <p style="margin-top:0.9rem;font-size:0.84rem;color:var(--text-faint);">
+        <a href="https://www.xiaohongshu.com/explore/6aa184e1000000002900c529" target="_blank" rel="noopener"><span class="lang-en">View full thread or reply on RedNote &rarr;</span><span class="lang-zh">前往小红书原帖查看完整讨论或回复 &rarr;</span></a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; <span class="lang-en">Xinjiang University</span><span class="lang-zh">新疆大学</span></div>
+    <div>
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a> &middot;
+      <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener"><span class="lang-en">RedNote</span><span class="lang-zh">小红书</span></a>
+    </div>
+  </footer>
+</body>
+</html>

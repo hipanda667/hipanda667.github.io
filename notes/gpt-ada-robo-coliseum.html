@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Didn&#x27;t Expect GPT-Ada to Benchmark on Robo-Coliseum — Fangchuan Wang</title>
+  <meta name="description" content="Looking calmly at GPT-Ada&#x27;s Robo-Coliseum evaluation: how the Open-RUA harness changes scores by 14 points (83.1 vs 69.1), and why OpenAI targeted generality and OOD.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="site-brand" href="../index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html#about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+        <a href="../index.html#publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a>
+        <a href="../index.html#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></a>
+        <a href="../notes/index.html" class="active"><span class="lang-en">Research Notes</span><span class="lang-zh">研究笔记</span></a>
+        <a href="../cv.html"><span class="lang-en">CV</span><span class="lang-zh">简历</span></a>
+        <span class="nav-controls">
+          <button id="lang-toggle" class="lang-toggle" type="button">中文</button>
+          <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; <span class="lang-en">Back to Research Notes</span><span class="lang-zh">返回全部研究笔记</span></a></p>
+    <article>
+      <header class="article-header">
+        <div class="article-kicker"><span class="lang-en">Benchmarks &amp; Real-Robot Systems</span><span class="lang-zh">基准与真机系统</span></div>
+        <h1 class="article-title"><span class="lang-en">Didn&#x27;t Expect GPT-Ada to Benchmark on Robo-Coliseum</span><span class="lang-zh">没想到GPT-Ada刷的这个bench</span></h1>
+        <p class="article-subtitle"><span class="lang-en">Direct English translation of my original RedNote post</span><span class="lang-zh">小红书原文存档（图文整理）</span></p>
+        <div class="article-meta">
+          <span>2026-12-22</span>
+          <span>3 min read</span>
+          <span><span class="lang-en">Fangchuan Wang</span><span class="lang-zh">王方川 (33)</span></span>
+          <span>&#9825; 14</span>
+        </div>
+        <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">GPT-Ada</span><span class="tag">Robo-Coliseum</span><span class="tag">Open-RUA</span><span class="tag">Benchmarks</span></div>
+      </header>
+      <div class="prose lang-en">
+<p>Over the past few weeks the whole community blew up—from JEPA representations, Skydive, Ada, to academic fraud callouts. Near year-end everything erupted at once, and RedNote and X are flooded with anxiety about the future and AI commentary (including some really good posts).</p>
+<p>Calming down and looking closely at GPT-Ada&#x27;s Robo-Coliseum simulation results and real-robot demos: the actual performance doesn&#x27;t even look <em>that</em> good yet—execution is quite slow, and some videos are sped up more than 10×. Most people are reacting to the model release itself rather than its actual results.</p>
+<p>I guess the emotional explosion comes down to two reasons:</p>
+<ol><li>Top foundation-model labs stepped directly into robotics and wiped out the zero-shot claims everyone had been hyping, suggesting this paradigm may be the future.</li><li>Whether the current results are strong doesn&#x27;t even matter—people feel they can&#x27;t compete anymore and are anxious about picking a new research direction.</li></ol>
+<p>Still, I was curious how GPT-Ada actually performs and whether inspecting the experimental details reveals a way forward. Let&#x27;s look at <strong>Robo-Coliseum</strong>.</p>
+<p>Most interestingly, GPT-Ada ran Robo-Coliseum using <strong>Open-RUA</strong>—a framework released earlier (announced over a month ago, before the RUA label got so hot). Given training and evaluation timelines, Ada may have been trained months ago, evaluated this month, and released right after Skydive heated up the space.</p>
+<p>Notably, the <strong>harness makes a huge difference</strong>: in OpenAI&#x27;s own internal evaluation framework, GPT-Ada scored <code>83.1</code>, whereas switching to Open-RUA dropped it to <code>69.1</code> (a <strong>14-point gap</strong>). Under the unified Open-RUA harness, GPT-Ada (<code>69.1</code>) leads GPT-6.3 Astra (<code>54.1</code>) by 15 points. Meanwhile, compared models such as Gemini 4 Neon, Claude Fable 5.2, and Claude Opus 5.5 used <code>Agent2Act</code>.</p>
+<p>Looking at it simply, three paths remain: (1) build benchmarks, (2) build harnesses, or (3) take a good nap.</p>
+<p>As for the simulation benchmark itself: Robo-Coliseum emphasizes real-world fidelity and Sim2Real alignment—a pretty modern and fitting choice. OpenAI is targeting <strong>generality and OOD</strong>, which happen to be the two hardest problems that most earlier VLA/WAM papers either avoided or struggled on.</p>
+      </div>
+      <div class="prose lang-zh">
+<p>这几星期整个圈子全部炸掉。从 JEPA 表征、skydive、本质、Ada、学术打假，到了年末感觉大家都集中爆发了，情绪也一起爆发了。小红书和 X 上全是对未来焦虑、对 AI 分析等，其中不乏一些好文。</p>
+<p>冷静下来后，仔细观察 GPT-Ada 刷仿真 Robo-Coliseum，以及做的真机实验：好像效果还没那么好，速度比较慢，有的视频甚至是加速十几倍。大家关注的大部分是这个模型发布而不是效果本身。</p>
+<p>猜测大家情绪爆炸原因可能有两点：</p>
+<ol><li>头部基模下场，并且把之前大家鼓吹的 zero-shot 全部杀光了，这意味着未来模型大概就是这种范式；</li><li>效果好不好不重要，“我是做不成了”，为新方向选择感到焦虑。</li></ol>
+<p>瘫坐得累了，但很好奇 GPT-Ada 效果到底怎么样？看看具体实验细节能不能找出来活路，我们大胆猜测一下。</p>
+<h2>Robo-Coliseum：猜测时间以及分析 Harness</h2>
+<p>最有意思是，GPT-Ada 用的是 <strong>Open-RUA</strong> 来跑 Robo-Coliseum，这个工作发得比较早一些，大概一个多月前有了宣发，当时 RUA 名称还没这么火。也就是说，按照训练和评估速度，Ada 可能是在几个月前训的，但是评估是在这个月，评估跑完等 skydive 发布热度一上来给大家来了个大的。</p>
+<p>值得注意的是这个框架影响比较大：在他们自己跑的评测里面，用内部框架得分 <strong>83.1</strong>，但是换了 Open-RUA 则降至 <strong>69.1</strong>（相差 14 分）；在统一使用 Open-RUA 时，GPT-Ada（69.1）领先 GPT-6.3 Astra（54.1）15 分。对比的模型诸如 Gemini 4 Neon、Claude Fable 5.2 和 Claude Opus 5.5 用的是 Agent2Act。</p>
+<p>这样简单地看，未来有三条出路：1. 做 bench；2. 做 Harness；3. 大睡。</p>
+<h2>关于仿真 Bench</h2>
+<p>Robo-Coliseum 主打的是真实世界和高保真 Sim2Real，选这个 bench 感觉比较合适、比较现代。OpenAI 锚定的是通用性和 OOD 问题，这两个恰恰是最难的，之前大部分 VLA/WAM 论文直接做这个问题很少，不谈或者说效果不怎么好。未来就是大睡！宣布进入大睡。</p>
+      </div>
+    <aside class="source-box">
+      <span class="lang-en"><strong>Original Chinese Post:</strong> Directly translated from my RedNote post <a href="https://www.xiaohongshu.com/explore/6b2a709c000000000f02ba2c" target="_blank" rel="noopener">&ldquo;没想到GPT-Ada刷的这个bench&rdquo;</a>. Click <strong>中文</strong> in the top bar to read the exact Chinese original.</span><span class="lang-zh"><strong>小红书原帖：</strong> 中文版保留我在小红书发布的原文 <a href="https://www.xiaohongshu.com/explore/6b2a709c000000000f02ba2c" target="_blank" rel="noopener">《没想到GPT-Ada刷的这个bench》</a>，点击顶部 <strong>EN</strong> 可切换英文直译版。</span>
+    </aside>
+    </article>
+    <section class="comments-section" id="comments">
+      <div class="comments-header">
+        <h2><span class="lang-en">Comments &amp; Discussion</span><span class="lang-zh">评论区讨论</span></h2>
+        <span class="comments-count"><span class="lang-en">1 comments from RedNote</span><span class="lang-zh">来自小红书原帖 · 共 1 条</span></span>
+      </div>
+      <div class="comment-list">
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">Adrian1</span>
+            <span class="comment-time">2026-12-22</span>
+            <span class="comment-likes">&#9825; 1</span>
+          </div>
+          <p class="comment-body"></p>
+        </div>
+      </div>
+      <p style="margin-top:0.9rem;font-size:0.84rem;color:var(--text-faint);">
+        <a href="https://www.xiaohongshu.com/explore/6b2a709c000000000f02ba2c" target="_blank" rel="noopener"><span class="lang-en">View full thread or reply on RedNote &rarr;</span><span class="lang-zh">前往小红书原帖查看完整讨论或回复 &rarr;</span></a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; <span class="lang-en">Xinjiang University</span><span class="lang-zh">新疆大学</span></div>
+    <div>
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a> &middot;
+      <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener"><span class="lang-en">RedNote</span><span class="lang-zh">小红书</span></a>
+    </div>
+  </footer>
+</body>
+</html>

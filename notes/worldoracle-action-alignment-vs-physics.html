@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Does Action Alignment Equal Physical Understanding? Notes on WorldOracle — Fangchuan Wang</title>
+  <meta name="description" content="Reading WorldOracle (arXiv:2610.18826): why action-conditioned world models achieve high arm-trajectory alignment (89.4) yet fail at object motion (45.4) and physical state correctness (60.26).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="site-brand" href="../index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html#about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+        <a href="../index.html#publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a>
+        <a href="../index.html#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></a>
+        <a href="../notes/index.html" class="active"><span class="lang-en">Research Notes</span><span class="lang-zh">研究笔记</span></a>
+        <a href="../cv.html"><span class="lang-en">CV</span><span class="lang-zh">简历</span></a>
+        <span class="nav-controls">
+          <button id="lang-toggle" class="lang-toggle" type="button">中文</button>
+          <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; <span class="lang-en">Back to Research Notes</span><span class="lang-zh">返回全部研究笔记</span></a></p>
+    <article>
+      <header class="article-header">
+        <div class="article-kicker"><span class="lang-en">World-Action Models</span><span class="lang-zh">世界动作模型 (WAM)</span></div>
+        <h1 class="article-title"><span class="lang-en">Does Action Alignment Equal Physical Understanding? Notes on WorldOracle</span><span class="lang-zh">动作对齐等于物理理解吗？</span></h1>
+        <p class="article-subtitle"><span class="lang-en">Direct English translation of my original RedNote post</span><span class="lang-zh">小红书原文存档（图文整理）</span></p>
+        <div class="article-meta">
+          <span>2026-10-21</span>
+          <span>5 min read</span>
+          <span><span class="lang-en">Fangchuan Wang</span><span class="lang-zh">王方川 (33)</span></span>
+          <span>&#9825; 26</span>
+        </div>
+        <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">ACWM</span><span class="tag">WorldOracle</span><span class="tag">Physical Understanding</span><span class="tag">World Models</span></div>
+      </header>
+      <div class="prose lang-en">
+<p>Action-Conditioned World Models (ACWM), a major branch of World Models, typically build on video generation models conditioned on robot actions to predict how the environment evolves. Downstream WAMs can then rely on those predictions to generate actions—so the quality of predicted future observations directly impacts downstream action quality.</p>
+<p>But <strong>how should we evaluate the quality of these predicted videos?</strong> Given the same initial observation and action trajectory, an ACWM can easily produce a visually plausible rollout that contradicts reality—for example, hallucinating a successful fruit grasp when the real robot actually misses.</p>
+<p>Today&#x27;s paper, <strong>WorldOracle (<code>arXiv:2610.18826</code>)</strong>, fills part of this gap by directly evaluating ACWMs against paired real-world execution trajectories.</p>
+<p>For robotic manipulation, a world model needs to guarantee two things:</p>
+<ol><li><strong>Reasonable arm motion trajectories:</strong> Visually coherent arm movement matching the input action sequence (no teleporting or wild artifacts).</li><li><strong>Faithful physical interaction:</strong> Realistic physical dynamics without impossible glitches (objects randomly teleporting or dropping), especially accurate contact interaction between the gripper and manipulated objects.</li></ol>
+<h2>WorldOracle&#x27;s Evaluation Metrics</h2>
+<ol><li><strong>Physical State Correctness:</strong> Measures whether the predicted manipulation outcome matches real-world physical state—segmenting generated videos into interaction clips bounded by outcome keyframes and scoring them with VLM-generated physical criteria (e.g., <em>&quot;the green cup is grasped by the gripper&quot;</em>).</li><li><strong>Interaction Spatial Alignment:</strong> Extracts <strong>DINOv3</strong> features inside annotated robot-arm, human-hand, and object masks and matches them against predicted frames across time, rewarding models whose action-relevant entities stay accurately localized relative to real trajectories.</li></ol>
+<h2>Surprising Finding: High Action Alignment $\neq$ Accurate Physics</h2>
+<p>Intuitively, if a model tracks arm motion accurately, physical interaction outcomes should improve too. Yet <strong>WorldOracle finds that strong action alignment does not guarantee correct physical outcomes</strong>:</p>
+<ul><li><strong>GE-Sim 2.0</strong> scores <code>73.49</code> on Interaction Spatial Alignment and <code>96.96</code> on multi-view action consistency, yet only <strong><code>60.26</code></strong> on Physical State Correctness.</li><li>Splitting Interaction Spatial Alignment into <strong>robot arm vs. manipulated object</strong> makes the gap even starker: on AgiBot G2, <strong>Cosmos 3</strong> achieves <strong><code>89.4</code></strong> on robot-arm alignment but only <strong><code>45.4</code></strong> on the manipulated object!</li></ul>
+<p>Why does this happen? Current video-generation losses don&#x27;t distinguish easy global motion from contact-critical physics. The robot arm occupies a large, predictable visual pattern that models can memorize directly from kinematics without grasping friction or gravity. By contrast, contact events happen in small local pixel regions over brief instants—a tiny millimeter offset between gripper and object decides whether the object lifts, slips, or stays still—yet barely registers in global video-reconstruction loss.</p>
+<p>That is where world modeling truly earns its keep: <strong>our ultimate goal is not a model that generates pretty future videos, but a model that understands how actions change the physical world and uses that understanding to make better decisions.</strong></p>
+      </div>
+      <div class="prose lang-zh">
+<p>动作条件世界模型（ACWM）作为 WM 的一个主要分支，通常基于视频生成模型，引入动作条件来预测环境的变化。下游可以再结合 WAM 来生成动作，模型生成未来观测的质量就相对影响了后续动作生成的质量。那么如何评测这些视频质量？</p>
+<p>这是一个相对明显的空白。今天介绍的论文 <strong>WorldOracle（<code>2610.18826</code>）</strong> 补充了一部分，直接通过与配对的真实世界执行轨迹进行对比来评估 ACWM。</p>
+<p>对于机器人操作，模型应该需要保证两点：</p>
+<ol><li>能够生成准确的动作轨迹图像，最起码看起来是相对合理的运动视频，机械臂没有乱飞，和输入数据差不多的轨迹；</li><li>真实的物理交互，不会有很逆天的现象（某个物体突然动了一下、物品突然掉落等），并且更加强调 robot 对被操作物体的变化，夹爪能够正确夹取到物体、物体能正确移动。</li></ol>
+<h2>WorldOracle 的评价指标</h2>
+<ul><li><strong>物理状态正确性</strong>：衡量预测的操作结果是否与真实物理状态一致——把生成视频切分成不同交互片段，取结果关键帧，通过 VLM 对每个关键帧生成物理状态判定标准（例如“绿色杯子被夹爪抓住”）进行打分。</li><li><strong>交互空间对齐</strong>：提取已标注机械臂、人手和物体掩码区域内的 <strong>DINOv3</strong> 特征，与预测观测中的特征匹配；实体在整个时间序列中位置越接近真实世界，得分越高。</li></ul>
+<h2>核心发现：动作对齐不等于物理理解</h2>
+<p>从直觉上讲，如果模型能让生成的动作轨迹和真实轨迹对齐，交互性能应该也会提升。但是 WorldOracle 发现：<strong>较强的动作对齐能力并不能保证正确的物理结果</strong>。</p>
+<ul><li><strong>GE-Sim 2.0</strong> 的交互空间对齐和多视角动作一致性得分分别达到 <strong>73.49</strong> 和 <strong>96.96</strong>，但它的物理状态正确性相对较低，只有 <strong>60.26</strong>。</li><li>更进一步，将交互空间对齐拆分为<strong>机械臂</strong>和<strong>被操作物体</strong>两部分后发现，模型对机械臂的空间对齐普遍远强于物体：例如 <strong>Cosmos 3</strong> 在 AgiBot G2 上的机械臂空间对齐得分达到 <strong>89.4</strong>，而物体只有 <strong>45.4</strong>！</li></ul>
+<p>为什么模型会表现出这种差异？一个可能的原因是目前的视频生成训练目标并没有充分区分这两类能力。机械臂运动在视频中占比大、模式相对稳定容易拟合，无需真正理解摩擦力、重力也能背轨迹拟合；相比之下，接触状态变化发生在局部区域、持续时间短（夹爪与物体之间很小的接触偏差就决定物体是被抬起、滑落还是静止），在整体视频生成损失中却未必获得足够关注。</p>
+<p>这可能也是世界建模真正有价值的地方：我们最终追求的不是一个能够生成未来视频的模型，而是一个能够理解动作将如何改变世界，并利用这种理解做出更好决策的模型。（本篇后面部分进行了 GPT 润色）</p>
+      </div>
+    <aside class="source-box">
+      <span class="lang-en"><strong>Original Chinese Post:</strong> Directly translated from my RedNote post <a href="https://www.xiaohongshu.com/explore/6ad8ba4100000000330189dc" target="_blank" rel="noopener">&ldquo;动作对齐等于物理理解吗？&rdquo;</a>. Click <strong>中文</strong> in the top bar to read the exact Chinese original.</span><span class="lang-zh"><strong>小红书原帖：</strong> 中文版保留我在小红书发布的原文 <a href="https://www.xiaohongshu.com/explore/6ad8ba4100000000330189dc" target="_blank" rel="noopener">《动作对齐等于物理理解吗？》</a>，点击顶部 <strong>EN</strong> 可切换英文直译版。</span>
+    </aside>
+    </article>
+    <section class="comments-section" id="comments">
+      <div class="comments-header">
+        <h2><span class="lang-en">Comments &amp; Discussion</span><span class="lang-zh">评论区讨论</span></h2>
+        <span class="comments-count"><span class="lang-en">0 comments from RedNote</span><span class="lang-zh">来自小红书原帖 · 共 0 条</span></span>
+      </div>
+      <div class="comments-empty">
+        <span class="lang-en">No comments archived from this post yet.</span><span class="lang-zh">该篇笔记暂无评论。</span> <a href="https://www.xiaohongshu.com/explore/6ad8ba4100000000330189dc" target="_blank" rel="noopener"><span class="lang-en">Join the discussion on RedNote</span><span class="lang-zh">前往小红书原帖留言</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; <span class="lang-en">Xinjiang University</span><span class="lang-zh">新疆大学</span></div>
+    <div>
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a> &middot;
+      <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener"><span class="lang-en">RedNote</span><span class="lang-zh">小红书</span></a>
+    </div>
+  </footer>
+</body>
+</html>

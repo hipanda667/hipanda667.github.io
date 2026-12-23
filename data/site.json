@@ -3,53 +3,72 @@
   "cn_name": "王方川",
   "url": "https://hipanda667.github.io",
   "tagline": "Undergraduate Researcher · Embodied AI, VLA/WAM & Mechanistic Interpretability",
+  "tagline_zh": "本科生研究者 · 具身智能、VLA/WAM 与可解释性",
   "affiliation": "School of Mathematics and System Sciences, Xinjiang University",
+  "affiliation_zh": "新疆大学 · 数学与系统科学学院（数据科学与大数据技术）",
   "former_affiliation": "Former Embodied AI Research Intern, RhOS Lab, Shanghai Jiao Tong University",
   "email": "wangfangchuan@stu.xju.edu.cn",
   "github": "https://github.com/hipanda667",
   "arxiv_search": "https://arxiv.org/abs/2611.22994",
   "xiaohongshu": "https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030",
   "location": "Urumqi / Shanghai, China",
+  "location_zh": "乌鲁木齐 / 上海",
   "avatar": "assets/img/avatar.jpg",
   "bio_paragraphs": [
     "I am an undergraduate student in Data Science and Big Data Technology at the School of Mathematics and System Sciences, <strong>Xinjiang University</strong> (2025–2029). Previously, I was an Embodied AI Research Intern at the <strong>RhOS Lab, Shanghai Jiao Tong University</strong>, working on real-robot manipulation, RL-based fine-tuning, and low-latency deployment on ALOHA/Piper platforms.",
     "My research centers on <strong>Vision-Language-Action (VLA) models</strong>, <strong>World-Action Models (WAM)</strong>, and <strong>mechanistic interpretability for robotic policies</strong>. I am particularly interested in diagnosing how future-predictive representations, temporal action transport, and language priors are internally encoded and utilized—and turning those mechanistic findings into cleaner architectures and reliable real-robot systems."
   ],
+  "bio_paragraphs_zh": [
+    "我是<strong>新疆大学</strong>数学与系统科学学院数据科学与大数据技术专业本科生（2025–2029）。此前曾在<strong>上海交通大学 RhOS Lab</strong> 担任具身智能科研实习生，主要参与 ALOHA/Piper 真机精细操作、基于 RLinf 的强化学习微调与低延迟真机部署。",
+    "我的研究方向聚焦于<strong>视觉-语言-动作模型（VLA）</strong>、<strong>世界动作模型（WAM）</strong>以及<strong>机器人策略的可解释性与表征分析</strong>。我重点关注未来预测表征、动作时序耦合与语言先验在模型内部是如何被编码和利用的，并希望将这些机理诊断转化为更简洁有效的架构设计与可靠的真机系统。"
+  ],
   "callout": "I am actively seeking research internships and future <strong>MPhil / PhD opportunities</strong> in Embodied AI, Robot Learning, and Multimodal Representation Learning. Feel free to reach out via email.",
+  "callout_zh": "目前正在积极寻找具身智能、机器人学习与多模态表征方向的研究实习及未来 <strong>MPhil / PhD 机会</strong>，欢迎通过邮件联系交流。",
   "interests": [
     {
       "title": "World-Action & VLA Models",
-      "desc": "Bridging future-predictive video representations with continuous control, action-chunk dynamics, and context compression."
+      "title_zh": "世界动作模型与 VLA",
+      "desc": "Bridging future-predictive video representations with continuous control, action-chunk dynamics, and context compression.",
+      "desc_zh": "打通未来预测视频表征与连续动作控制，探索动作块时序动力学与异构上下文压缩。"
     },
     {
       "title": "Mechanistic Interpretability",
-      "desc": "Probing, gradient-feature attribution, and causal intervention to understand why robotic policies generalize or fail."
+      "title_zh": "可解释性与表征分析",
+      "desc": "Probing, gradient-feature attribution, and causal intervention to understand why robotic policies generalize or fail.",
+      "desc_zh": "运用线性探针、梯度特征归因与因果干预，定位机器人策略泛化或失效的内部机理。"
     },
     {
       "title": "Real-Robot Systems & Evaluation",
-      "desc": "High-frequency teleoperation (100 Hz), asynchronous RTC serving, and diagnostic OOD evaluation beyond saturated benchmarks."
+      "title_zh": "真机系统与评测体系",
+      "desc": "High-frequency teleoperation (100 Hz), asynchronous RTC serving, and diagnostic OOD evaluation beyond saturated benchmarks.",
+      "desc_zh": "100 Hz 高频真机遥操作、异步 RTC 低延迟部署，以及超越饱和基准的分布外诊断评测。"
     }
   ],
   "news": [
     {
       "date": "2026.11",
-      "html": "Released our first-author preprint <strong>RelayWAM</strong> (<a href=\"https://arxiv.org/abs/2611.22994\" target=\"_blank\" rel=\"noopener\">arXiv:2611.22994</a>), achieving 72.03% average success on LIBERO-Plus (+20.53 pp over Fast-WAM)."
+      "html": "Released our first-author preprint <strong>RelayWAM</strong> (<a href=\"https://arxiv.org/abs/2611.22994\" target=\"_blank\" rel=\"noopener\">arXiv:2611.22994</a>), achieving 72.03% average success on LIBERO-Plus (+20.53 pp over Fast-WAM).",
+      "html_zh": "发布第一作者预印本 <strong>RelayWAM</strong>（<a href=\"https://arxiv.org/abs/2611.22994\" target=\"_blank\" rel=\"noopener\">arXiv:2611.22994</a>），在分布偏移基准 LIBERO-Plus 上取得 72.03% 平均成功率（较 Fast-WAM 提升 20.53 个百分点）。"
     },
     {
       "date": "2026.10",
-      "html": "Built a 100 Hz single-CAN master-slave Piper teleoperation platform and benchmarked WALL-OSS, DM0.5, Fast-WAM, and &pi;<sub>0.5</sub> on real-robot fruit picking under lighting perturbations."
+      "html": "Built a 100 Hz single-CAN master-slave Piper teleoperation platform and benchmarked WALL-OSS, DM0.5, Fast-WAM, and &pi;<sub>0.5</sub> on real-robot fruit picking under lighting perturbations.",
+      "html_zh": "独立搭建 100 Hz 单路 CAN 主从臂 Piper 真机数采与多模型闭环部署平台，在光照扰动下的果树采摘任务中对比验证了 WALL-OSS、DM0.5、Fast-WAM 与 &pi;<sub>0.5</sub>。"
     },
     {
       "date": "2026.08",
-      "html": "Joined <strong>RhOS Lab, Shanghai Jiao Tong University</strong> as an Embodied AI Research Intern, working on ALOHA/Piper HIL pipelines, RLinf &pi;<sub>0.5</sub> training, and async ROS inference."
+      "html": "Joined <strong>RhOS Lab, Shanghai Jiao Tong University</strong> as an Embodied AI Research Intern, working on ALOHA/Piper HIL pipelines, RLinf &pi;<sub>0.5</sub> training, and async ROS inference.",
+      "html_zh": "加入<strong>上海交通大学 RhOS Lab</strong> 担任具身智能科研实习生，负责 ALOHA/Piper HIL 数采清洗、RLinf &pi;<sub>0.5</sub> 两阶段训练与 ROS 1 异步推理优化。"
     },
     {
       "date": "2026.07",
-      "html": "Open-sourced <a href=\"https://github.com/hipanda667/HubVLA\" target=\"_blank\" rel=\"noopener\">HubVLA</a> (coordinate-aware context compression) and <a href=\"https://github.com/hipanda667/single-piper-recorder\" target=\"_blank\" rel=\"noopener\">Single Piper Recorder</a> (Piper-to-LeRobot toolkit)."
+      "html": "Open-sourced <a href=\"https://github.com/hipanda667/HubVLA\" target=\"_blank\" rel=\"noopener\">HubVLA</a> (coordinate-aware context compression) and <a href=\"https://github.com/hipanda667/single-piper-recorder\" target=\"_blank\" rel=\"noopener\">Single Piper Recorder</a> (Piper-to-LeRobot toolkit).",
+      "html_zh": "开源 <a href=\"https://github.com/hipanda667/HubVLA\" target=\"_blank\" rel=\"noopener\">HubVLA</a>（坐标感知上下文压缩 VLA）与 <a href=\"https://github.com/hipanda667/single-piper-recorder\" target=\"_blank\" rel=\"noopener\">Single Piper Recorder</a>（Piper-to-LeRobot 数采与验证工具链）。"
     },
     {
       "date": "2026.02",
-      "html": "Implemented <strong>TinyMoELLM</strong> from scratch following Stanford CS336 with KV-Cache decoding and optimized MoE expert routing."
+      "html": "Implemented <strong>TinyMoELLM</strong> from scratch following Stanford CS336 with KV-Cache decoding and optimized MoE expert routing.",
+      "html_zh": "基于 Stanford CS336 从零实现支持 Dense/MoE、KV-Cache 与分组专家调度的 <strong>TinyMoELLM</strong> 语言模型。"
     }
   ],
   "publications": [
@@ -57,6 +76,7 @@
       "id": "relaywam2026",
       "venue": "arXiv 2026",
       "role": "First Author",
+      "role_zh": "第一作者",
       "title": "Making Future-Predictive Representations Actionable (RelayWAM)",
       "authors": [
         {"name": "Fangchuan Wang", "me": true},
@@ -68,6 +88,7 @@
         {"name": "Yuqing Gao"}
       ],
       "summary": "Diagnoses the representation-utilization gap in World-Action Models where deep video layers accumulate richer future state information yet suffer escalating gradient conflict with action generation. Introduces a conditioned Recurrent Transition Space that relays step-wise predictive cues into action attention, backed by Gradient &times; Feature training attribution and achieving 72.03% average SR on LIBERO-Plus (+20.53 pp over Fast-WAM).",
+      "summary_zh": "揭示推理期取消未来帧预测的 WAM 中存在的“表征-利用鸿沟”：视频主干越深，未来状态信息越多，但未来预测与动作生成的梯度冲突越强，导致动作通路难以利用深层表征。为此提出条件化循环过渡空间 RelayWAM 跨层中继步级预测线索，并提出 Gradient &times; Feature 训练归因可视化，在 LIBERO-Plus 上取得 72.03% 平均成功率（较 Fast-WAM 提升 20.53 个百分点）。",
       "links": [
         {"label": "arXiv", "url": "https://arxiv.org/abs/2611.22994"}
       ],
@@ -77,6 +98,7 @@
       "id": "atrope2026",
       "venue": "Preprint 2026",
       "role": "Co-First Author",
+      "role_zh": "共同第一作者",
       "title": "Ordered Action Transport for Generative Robot Policies (AT-RoPE)",
       "authors": [
         {"name": "Guanting Ye*"},
@@ -90,6 +112,7 @@
         {"name": "Ka-Veng Yuen"}
       ],
       "summary": "Introduces Action-Transport RoPE (AT-RoPE), dynamically parameterizing non-commutative orthogonal transport operators from step-wise actions to modulate rotary attention across action chunks. Adapts CoT attribution diagnostics to quantify intra-chunk temporal coupling, showing consistent long-horizon and zero-shot robustness gains across 4 VLA/WAM backbones on LIBERO, RoboTwin 2.0, and LIBERO-Plus/Pro.",
+      "summary_zh": "针对标准 RoPE 仅编码静态步距、忽略物理运动与执行顺序的问题，提出以单步动作动态参数化非交换正交传输算子的 AT-RoPE；同时迁移 CoT 归因方法量化 Action Chunk 内跨步时序耦合，揭示 Fast-WAM 块尾部时序退化，在 4 类 VLA/WAM 主干及 LIBERO、RoboTwin 2.0、LIBERO-Plus/Pro 上一致提升长程成功率与零样本鲁棒性。",
       "links": [],
       "bibtex": "@article{ye2026atrope,\n  title={Ordered Action Transport for Generative Robot Policies},\n  author={Ye, Guanting and Wang, Fangchuan and Yu, Wenhao and Li, Jiahao and Ge, Haohan and Zhao, Qiyan and Zhang, Xiaofeng and Kuok, Sin-Chi and Yuen, Ka-Veng},\n  journal={Preprint},\n  year={2026}\n}"
     }
@@ -97,64 +120,99 @@
   "experience": [
     {
       "org": "Shanghai Jiao Tong University (SJTU) — RhOS Lab",
+      "org_zh": "上海交通大学 — RhOS Lab",
       "role": "Embodied AI Research Intern (On-site)",
+      "role_zh": "具身智能科研实习生（线下）",
       "period": "Aug 2026 – Sep 2026",
+      "period_zh": "2026.08 – 2026.09",
       "bullets": [
         "Rebuilt real-robot teleoperation, Human-in-the-Loop (HIL) collection, and automated cleaning pipelines on an ALOHA (4-arm Piper) platform for fine-grained tasks such as precision balance weighing.",
         "Built a from-scratch &pi;<sub>0.5</sub> fine-tuning pipeline in <strong>RLinf</strong> and reproduced two-stage RL-Token training on real Piper manipulators, substantially improving end-effector accuracy.",
         "Refactored the legacy ROS 1 inference client with <strong>Real-Time Chunking (RTC) and asynchronous inference</strong>, cutting end-to-end task completion time from <strong>75s to 45s (~40% reduction)</strong> at unchanged model latency."
+      ],
+      "bullets_zh": [
+        "基于 ALOHA（Piper 四机械臂）平台重构示教采集、Human-in-the-Loop（HIL）数采与自动化清洗 Pipeline，完成天平称量与砝码操作等高难度精细任务数据构建。",
+        "独立从零搭建基于 <strong>RLinf</strong> 框架的 &pi;<sub>0.5</sub> 微调流程，在真实机械臂上复现并采用 RL Token 两阶段训练，显著提升末端操控精度。",
+        "基于 ROS 1 独立改造旧版推理客户端，引入 <strong>RTC 与异步推理机制</strong>，在模型单次推理耗时不变的前提下将完整端到端执行时间由 <strong>75s 降至 45s（降低约 40%）</strong>。"
       ]
     }
   ],
   "projects": [
     {
       "title": "HubVLA: Coordinate-Aware Context Compression for VLA",
+      "title_zh": "HubVLA：坐标感知上下文压缩的 VLA 模型",
       "period": "Jun 2026 – Jul 2026",
       "stack": "PyTorch · StarVLA-PI · Flow Matching · LIBERO",
       "thumb": "assets/img/hubvla_libero_goal.png",
       "thumb_alt": "HubVLA LIBERO-Goal success rate curve by checkpoint",
       "desc": "Designed ACR-Hub, a coordinate-aware token registry and learnable Hub-Query resampler that compresses heterogeneous visual, linguistic, proprioceptive, and historical tokens into fixed-length action-context tokens for a Flow Matching head. Reached <strong>94.2% SR</strong> on LIBERO-Goal at 20k steps (+10.8 pp over the 83.4% baseline).",
+      "desc_zh": "基于 StarVLA-PI 设计坐标感知上下文压缩模块 ACR-Hub，将视觉、语言、本体状态及历史 token 注册元信息并由可学习 Hub Queries 压缩为固定长度 action context tokens 输入 Flow Matching 动作头；在 LIBERO-Goal 上训练 20k steps 达 <strong>94.2%</strong> 成功率（较同步数基线 83.4% 提升 10.8 个百分点）。",
       "links": [
         {"label": "GitHub", "url": "https://github.com/hipanda667/HubVLA"}
       ]
     },
     {
       "title": "Single Piper Recorder & 100 Hz Multi-Model Real-Robot Platform",
+      "title_zh": "Single Piper Recorder 与 100 Hz 多模型真机部署平台",
       "period": "Jul 2026 – Present",
       "stack": "SocketCAN · Piper SDK · LeRobot · ROS · WALL-OSS / DM0.5 / Fast-WAM / π0.5",
       "thumb": "assets/img/single_piper_hero.png",
       "thumb_alt": "Single Piper Recorder hero overview",
       "desc": "Open-source Piper-to-LeRobot recording toolkit for drag teaching, dual-camera capture, dataset validation, and 100 Hz single-CAN master-slave teleoperation. Unified closed-loop deployment interface benchmarking WALL-OSS, DM0.5, Fast-WAM, and &pi;<sub>0.5</sub> on real-robot fruit picking under lighting perturbations.",
+      "desc_zh": "开源 Piper-to-LeRobot 示教采集与验证工具链，并搭建单路 CAN 100 Hz 主从臂高频数采与多视角平台；构建统一真机闭环控制接口，在复杂光照扰动下的果树采摘任务中完成 WALL-OSS、DM0.5、Fast-WAM 与 &pi;<sub>0.5</sub> 四类模型的微调复现与真机验证。",
       "links": [
         {"label": "GitHub", "url": "https://github.com/hipanda667/single-piper-recorder"}
       ]
     },
     {
       "title": "Piper 6D Autonomous Grasping System",
+      "title_zh": "Piper：基于 GraspNet 的 6D 自主抓取系统",
       "period": "Jun 2026",
       "stack": "ROS 2 · RealSense · GraspNet · FastAPI · TF2 · RViz2",
       "desc": "End-to-end 6D grasping loop combining RealSense RGB-D point-cloud cropping, voxel downsampling, and color filtering with remote GPU GraspNet inference over FastAPI, TF2 coordinate transforms, inverse kinematics, and RViz2 monitoring.",
+      "desc_zh": "基于 Piper 与 RealSense 独立打通彩色点云采集、空间裁剪、体素降采样、颜色过滤、FastAPI 远程 GPU GraspNet 6D 抓取位姿推理、TF2 坐标转换、逆运动学求解与 RViz2 可视化的真机自主抓取闭环。",
       "links": []
     },
     {
       "title": "TinyMoELLM: From-Scratch Dense/MoE Transformer",
+      "title_zh": "TinyMoELLM：基于 Stanford CS336 从零构建 Dense/MoE 语言模型",
       "period": "Jan 2026 – Feb 2026",
       "stack": "PyTorch · NCCL DDP · BF16 · RoPE · MoE · KV-Cache",
       "desc": "Built a Decoder-Only Transformer supporting MHA/GQA and Dense/MoE routing from scratch following Stanford CS336, trained with BF16 DDP on TinyStories / TinyStories-Instruct (response-only val loss 1.1876). Layer-wise KV-Cache boosted decode throughput by ~17%, and grouped expert dispatch accelerated MoE router microbenchmarks by 3.2–4.0&times;.",
+      "desc_zh": "从零实现支持 MHA/GQA 与 Dense/MoE 的 Decoder-Only Transformer（含 RoPE、MoE Router 与 Expert Dispatch），在双卡 4090D（BF16 DDP）完成预训练与指令微调（验证集 Loss 1.1876）；实现逐层 KV-Cache 推理吞吐提升约 17%，分组专家调度使 Router 微基准加速 3.2–4.0&times;。",
       "links": []
     }
   ],
   "education": [
     {
       "school": "Xinjiang University",
+      "school_zh": "新疆大学",
       "degree": "B.S. in Data Science and Big Data Technology · School of Mathematics and System Sciences",
+      "degree_zh": "数学与系统科学学院 · 数据科学与大数据技术（本科）",
       "period": "Sep 2025 – Jun 2029 (Expected)",
-      "details": "Coursework & Self-Study: Mathematical Analysis, Advanced Algebra, Stanford CS336, Dive into Deep Learning"
+      "period_zh": "2025.09 – 2029.06（预计）",
+      "details": "Coursework & Self-Study: Mathematical Analysis, Advanced Algebra, Stanford CS336, Dive into Deep Learning",
+      "details_zh": "主修与自学课程：数学分析、高等代数、Stanford CS336、Dive into Deep Learning"
     }
   ],
   "skills": [
-    {"label": "Robotics & Systems", "value": "ROS 1 / ROS 2, RViz2, LeRobot, RLinf, SocketCAN, ALOHA / Piper / YAM / SO-101 bring-up, HIL teleoperation, 3D-printed fixtures, STM32"},
-    {"label": "ML & Infrastructure", "value": "Python, PyTorch, Distributed Training (DDP / DeepSpeed), Mechanistic Interpretability (Probing, Attribution, CKA), Linux / SSH Clusters, Git, Docker, LaTeX"},
-    {"label": "Technical Writing", "value": "50+ embodied AI, VLA/WAM, and interpretability research notes published on RedNote (7,000+ likes & bookmarks)"}
+    {
+      "label": "Robotics & Systems",
+      "label_zh": "机器人系统",
+      "value": "ROS 1 / ROS 2, RViz2, LeRobot, RLinf, SocketCAN, ALOHA / Piper / YAM / SO-101 bring-up, HIL teleoperation, 3D-printed fixtures, STM32",
+      "value_zh": "ROS 1 / ROS 2、RViz2、LeRobot、RLinf、SocketCAN、ALOHA / Piper / YAM / SO-101 机械臂调试与 HIL 真机部署、3D 打印结构设计、STM32"
+    },
+    {
+      "label": "ML & Infrastructure",
+      "label_zh": "研究与工程",
+      "value": "Python, PyTorch, Distributed Training (DDP / DeepSpeed), Mechanistic Interpretability (Probing, Attribution, CKA), Linux / SSH Clusters, Git, Docker, LaTeX",
+      "value_zh": "Python、PyTorch、DDP / DeepSpeed 多卡分布式训练、表征可解释性分析（Probe / Attribution / CKA）、Linux / SSH 集群开发、Git、Docker、LaTeX"
+    },
+    {
+      "label": "Technical Writing",
+      "label_zh": "技术输出",
+      "value": "50+ embodied AI, VLA/WAM, and interpretability research notes published on RedNote (7,000+ likes & bookmarks)",
+      "value_zh": "在小红书持续撰写 50+ 篇 VLA、WAM、可解释性与真机部署笔记，累计获 7000+ 点赞与收藏"
+    }
   ]
 }

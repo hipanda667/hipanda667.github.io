@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,61 +20,183 @@
     <div class="nav-inner">
       <a class="site-brand" href="../index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="../index.html#about">About</a>
-        <a href="../index.html#publications">Publications</a>
-        <a href="../index.html#projects">Projects</a>
-        <a href="../notes/index.html" class="active">Research Notes</a>
-        <a href="../cv.html">CV</a>
-        <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        <a href="../index.html#about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+        <a href="../index.html#publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a>
+        <a href="../index.html#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></a>
+        <a href="../notes/index.html" class="active"><span class="lang-en">Research Notes</span><span class="lang-zh">研究笔记</span></a>
+        <a href="../cv.html"><span class="lang-en">CV</span><span class="lang-zh">简历</span></a>
+        <span class="nav-controls">
+          <button id="lang-toggle" class="lang-toggle" type="button">中文</button>
+          <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        </span>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; Back to Research Notes</a></p>
+    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; <span class="lang-en">Back to Research Notes</span><span class="lang-zh">返回全部研究笔记</span></a></p>
     <article>
       <header class="article-header">
-        <div class="article-kicker">World-Action Models</div>
-        <h1 class="article-title">Notes on WAM Pretraining (1): Does It Still Matter When Agents Dominate?</h1>
-        <p class="article-subtitle">Direct translation of my original Chinese note: 关于WAM的预训练（1）</p>
+        <div class="article-kicker"><span class="lang-en">World-Action Models</span><span class="lang-zh">世界动作模型 (WAM)</span></div>
+        <h1 class="article-title"><span class="lang-en">Notes on WAM Pretraining (1): Does It Still Matter When Agents Dominate?</span><span class="lang-zh">关于WAM的预训练（1）</span></h1>
+        <p class="article-subtitle"><span class="lang-en">Direct English translation of my original RedNote post</span><span class="lang-zh">小红书原文存档（图文整理）</span></p>
         <div class="article-meta">
           <span>2026-11-11</span>
           <span>4 min read</span>
-          <span>Fangchuan Wang</span>
+          <span><span class="lang-en">Fangchuan Wang</span><span class="lang-zh">王方川 (33)</span></span>
+          <span>&#9825; 113</span>
         </div>
-        <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">WAM</span><span class="tag">Pretraining</span><span class="tag">Embodied Agents</span><span class="tag">Scaling</span><span class="tag">Real-Robot</span></div>
+        <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">WAM</span><span class="tag">Pretraining</span><span class="tag">Embodied Agents</span><span class="tag">Scaling</span></div>
       </header>
-      <div class="prose">
+      <div class="prose lang-en">
 <p><em>(Disclaimer: on the agent side, I have only run a few Astra robot-arm control experiments, so my views may be incomplete; this note also does not discuss RSI or coding-agent-style policies.)</em></p>
 <h2>Two Camps</h2>
-<p>On November 10, <strong>Fable 5.2</strong> was released, reaching <code>64.9%</code> on RoboDojo. Meanwhile, on November 11, <strong>Motubrain 2.0</strong> is still livestreaming its RMB 8.62M WAM pretraining run.</p>
-<p>It has only been 69 days since GPT6-Astra came out on September 3, and this debate between the two paradigms has left many people unsure about direction—wondering whether working on WAMs still makes sense over the next few years, with some arguing agents will just replace VLA/WAM outright.</p>
-<p>Yet looking at Motubrain 2.0&#x27;s live training run: it has run for ~12.7 days, processed 768M samples across 200k steps using 500,000 hours of embodied data for pretraining, and is now continuing into livestreamed post-training.</p>
-<h2>Why Still Emphasize WAM Pretraining?</h2>
-<p>A major reason people are bullish on embodied agents is that they require <strong>no post-training data</strong>—on any robot arm with a well-designed demo setup, they immediately show execution capability and can even beat SFT&#x27;d VLA models. So why still emphasize WAM pretraining?</p>
-<p>As I see it, both routes share the exact same selling point: <strong>strong out-of-distribution generalization</strong>, which is the core problem of robotics. For Fable / Astra, generalization is already close to solved, leaving <strong>execution speed and execution precision</strong> as the main bottlenecks. For WAM, generalization itself is still the central challenge.</p>
-<p><em>(Side note: some people observe that local fine-tuning after large-scale WAM/VLA pretraining degrades pretrained capabilities. I suspect this relates directly to the training objective—a flow-matching head fitting an action loss over a narrow fixed trajectory space. The gripper-inversion issue seen during Motubrain 2.0&#x27;s pretraining livestream, where further training lowered success, may also be tied to this representation behavior.)</em></p>
-<h2>What Pretraining Brings (Using Motubrain 2.0 &amp; Recent Works)</h2>
-<p>One question targeted by the livestream is the same capability agents display: <strong>can pretraining yield zero-shot compositional generalization?</strong> If a model trains on massive data covering grasping, placing, and diverse instructions, can it stitch those skills together? Deploying raw Motubrain 2.0 checkpoints without target-task fine-tuning onto real robots across six randomized-distractor tasks raised average success from <code>23.15%</code> at 10k steps to <code>69.44%</code> at 140k steps.</p>
-<p>Earlier pretraining (like $\pi_{0.5}$) still required task-specific fine-tuning, where pretraining mainly made fine-tuning stronger and more sample-efficient. For example, on a Piper cup-hanging task in the Motubrain 2.0 livestream:</p>
-<ul><li><strong>Without task SFT:</strong> Clean <code>0/20</code>, Random <code>2/20</code></li><li><strong>With 50 demonstrations of SFT:</strong> Clean <code>18/20</code> (<code>90%</code>), Random <code>16/20</code> (<code>80%</code>)</li></ul>
-<p>Combining large-scale runs such as <strong>Motubrain 2.0, GR00T 2, Dyna-2, GE-Act 2.0, and GEN</strong>, we can summarize seven concrete benefits of WAM pretraining:</p>
-<ol><li>More pretraining data yields higher success rates under the same frozen/post-training setup.</li><li>Very few trajectories (even single-digit demos) produce sharp post-training gains—requiring much less post-training data.</li><li>Zero-shot generalization improves with scale, unlocking more 0-to-1 tasks (<code>GE-Act 2.0</code>).</li><li>Holding robot data fixed, adding human video data during pretraining further improves success rates.</li><li>Skills collected on one embodiment transfer to another—cross-embodiment transfer (<code>GR00T 2</code>).</li><li>Language actually becomes useful: changing instructions under the same scene layout yields higher success.</li><li>Stronger in-context and test-time training (TTT) success rates.</li></ol>
-<p>Coming back to the original question: Fable and Astra have largely answered <em>&quot;can it be done?&quot;</em>, with speed remaining the gap—yet what if part of physical capability inherently comes from <strong>speed</strong> itself? WAM pretraining is beginning to exhibit these generalizable abilities too, though it still needs partial post-training and trails agents on true zero-cost generalization for now.</p>
+<p>On November 10, <strong>Fable 5.2</strong> was released, reaching <code>64.9%</code> on RoboDojo. Meanwhile, on November 11, <strong>Motubrain 2.0</strong> is still livestreaming its RMB 8.62M WAM pretraining run. It has only been 69 days since GPT6-Astra came out on September 3, and this debate between the two routes has left many people unsure whether working on WAMs still makes sense over the next few years.</p>
+<p>Yet look at Motubrain 2.0&#x27;s livestream: it has run for ~12.7 days, processed 768M samples across 200k steps using 500,000 hours of embodied data for pretraining, and is now continuing into livestreamed post-training.</p>
+<h2>Generalization from Pretraining</h2>
+<p>A major reason people are bullish on embodied agents is that they need no post-training data and immediately execute on well-designed demos—even beating SFT&#x27;d VLAs. As I see it, both routes share the exact same selling point: <strong>out-of-distribution generalization</strong>, the core problem of robotics. For Fable / Astra, generalization is nearly solved, leaving execution speed and precision; for WAM, generalization itself is still the challenge.</p>
+<p><em>(Side note: local fine-tuning after large-scale WAM/VLA pretraining can erode pretrained capabilities—likely tied to the flow-matching head fitting a narrow fixed trajectory space. The gripper-inversion snag seen during Motubrain 2.0&#x27;s livestream may also relate to this representation behavior.)</em></p>
+<p>Deploying raw Motubrain 2.0 checkpoints without target-task fine-tuning onto real robots across six randomized-distractor tasks raised average success from <code>23.15%</code> (10k steps) to <code>69.44%</code> (140k steps). On a Piper cup-hanging task, raw zero-shot scored <code>0/20</code> (Clean) and <code>2/20</code> (Random), while SFT on just 50 demos jumped to <code>18/20</code> (<code>90%</code>) and <code>16/20</code> (<code>80%</code>).</p>
+<p>Combining <strong>Motubrain 2.0, GR00T 2, Dyna-2, GE-Act 2.0, and GEN</strong>, pretraining brings seven concrete benefits:</p>
+<ol><li>More training data yields higher success under identical frozen/post-training setups.</li><li>Single-digit demonstration fine-tuning lifts success sharply—requiring far less post-training data.</li><li>Zero-shot generalization improves with scale, unlocking more 0-to-1 tasks (<code>GE-Act 2.0</code>).</li><li>Holding robot data constant, adding human data during pretraining also lifts success.</li><li>Cross-embodiment transfer across robot morphologies (<code>GR00T 2</code>).</li><li>Language becomes genuinely useful under identical scene layouts.</li><li>Stronger in-context and test-time training (TTT) success rates.</li></ol>
+<p>Back to the core question: Fable and Astra have solved <em>&quot;can it be done?&quot;</em> and mainly lack speed—yet what if part of physical capability inherently comes from speed itself? WAM pretraining is beginning to show these abilities too, though it still needs partial post-training and trails agents on zero-cost generalization.</p>
+      </div>
+      <div class="prose lang-zh">
+<h2>Fable 乱杀的现在，做 WAM 预训练还有意义吗</h2>
+<p>（对于 agent，我只做过一些 astra 控制机械臂的实验，所以观点不一定准确，同时没有讨论 RSI、coding agent / policy 这种情况）</p>
+<p><strong>两党之争</strong>：11 月 10 号，Fable 5.2 发布，Robodojo 的分数已经达到了 64.9%；而今天 11 月 11 号，Motubrain 2.0 花费 862 万人民币的 WAM 预训练还在现场直播。目前这两条路线之争，在 GPT6-astra 9 月 3 号发布后也就仅仅过了 69 天而已，很多人不确定方向也不确定未来 4 年内到底做 WAM 还有没有意义，更有很多成为降临派，直接全部让 agent 来杀掉 VLA/WAM 就好了。</p>
+<p>但是可以看 Motubrain 2.0 的训练直播，目前已经训练运行时长约 12.7 天，累计处理 7.68 亿次样本，训练 20w step，总共使用了 50 万小时的具身数据来进行预训练，目前则是仍在直播进行后训练。</p>
+<h2>预训练所能带来的泛化</h2>
+<p>Agent 很大原因被看好的之一，就是因为它不需要任何的后训练 data，在任何一个机械臂一个设计好的 demo 上都能够展现出执行能力，甚至能够超过 SFT 后的 VLA 模型。那为什么还要强调 WAM 的预训练？</p>
+<p>我理解的是因为两个被大家看好的卖点都是一个，就是都能够展现出强大的分布外泛化能力，这是 robot 的核心问题。对于 Fable / Astra，泛化基本上接近解决，留下的是执行速度和执行精度的问题；而对于 WAM，则仍然是泛化问题。</p>
+<p>先说个题外话：有些人发现，WAM/VLA 在大型预训练之后再进行局部微调之后是会破坏掉原来的预训练能力的，我感觉这个原因直接和训练目标很相关，flow matching 头去拟合的 action loss 总是固定的轨迹空间。Motubrain 2.0 在预训练的时候出现的岔子（把夹爪值做反了越训成功率越低）可能也和这种表征有关系。</p>
+<p>这次直播锚定的问题之一也是 agent 所展现出来的能力，即预训练能否带来零样本组合泛化。结果能看到，Motubrain 2.0 直接把未经目标任务微调的 checkpoint 部署到真机上，在六项操作任务的随机干扰场景中，平均成功率从 1 万步的 23.15% 升至 14 万步 69.44%。</p>
+<p>之前很多的预训练（类似 $\pi_{0.5}$）也仍然需要在具体任务上进行具体微调，预训练带来的提升是让微调效果更好、使用更少的数据。比如在 Motubrain 2.0 直播中展示的松灵 PiPER 挂杯任务：未做该任务微调时 Clean 成功 0/20、Random 2/20；加入 50 条任务示范做监督微调后，分别达到 18/20（90%）和 16/20（80%）。</p>
+<p>结合 <strong>Motubrain 2.0、GR00T 2、Dyna-2、GE-Act 2.0、GEN</strong> 这些大规模训练的工作来看，我们可以总结出预训练带来的好处有：</p>
+<ol><li>训练的数据越多，在冻结后相同配置后训练的成功率越高；</li><li>进行个位数轨迹微调后的成功率会上升很高，也就是需要的后训练数据更少；</li><li>可以实现零成本泛化，并且规模越大，实现的从 0 到 1 任务越多（GE-Act 2.0）；</li><li>机器人数据不变下，额外加入人类数据进行预训练成功率也会上升；</li><li>一个本体上采到的技能可以迁移给另一个本体，也就是本体迁移（GR00T 2）；</li><li>language 变得真的有用了，在改变语言后，相同布置 task 下成功率更高；</li><li>上下文以及 TTT 的成功率提升。</li></ol>
+<p>回到意义：起码现在 Fable 和 Astra 虽然已经解决了“能不能”问题，只差速度的问题——但是！万一能力来源就正好来自这个速度所产生的呢？而 WAM 通过预训练也是能够展现出这种能力的，不过还依旧需要部分的后训练，在核心的零成本泛化上还是不如 agent。</p>
       </div>
     <aside class="source-box">
-      <strong>Original Chinese Post:</strong> Directly translated from my RedNote post
-      <a href="https://www.xiaohongshu.com/explore/6af43f5e000000002c00c618" target="_blank" rel="noopener">&ldquo;关于WAM的预训练（1）&rdquo;</a>.
+      <span class="lang-en"><strong>Original Chinese Post:</strong> Directly translated from my RedNote post <a href="https://www.xiaohongshu.com/explore/6af43f5e000000002c00c618" target="_blank" rel="noopener">&ldquo;关于WAM的预训练（1）&rdquo;</a>. Click <strong>中文</strong> in the top bar to read the exact Chinese original.</span><span class="lang-zh"><strong>小红书原帖：</strong> 中文版保留我在小红书发布的原文 <a href="https://www.xiaohongshu.com/explore/6af43f5e000000002c00c618" target="_blank" rel="noopener">《关于WAM的预训练（1）》</a>，点击顶部 <strong>EN</strong> 可切换英文直译版。</span>
     </aside>
     </article>
+    <section class="comments-section" id="comments">
+      <div class="comments-header">
+        <h2><span class="lang-en">Comments &amp; Discussion</span><span class="lang-zh">评论区讨论</span></h2>
+        <span class="comments-count"><span class="lang-en">10 comments from RedNote</span><span class="lang-zh">来自小红书原帖 · 共 10 条</span></span>
+      </div>
+      <div class="comment-list">
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">宸殇</span>
+            <span class="comment-time">2026-11-11</span>
+            <span class="comment-likes">&#9825; 3</span>
+          </div>
+          <p class="comment-body">我觉得类gpt大脑这是未来方向，而且wam vla也可以不和这种code as policy冲突吧。完全可以大脑掌管他们，vla wam全当skill。在这种情况下更需要做的是怎么定义好调用的方法，怎么确保整体链路是闭环的？[微笑R]</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-11-11</span>
+              <span class="comment-likes">&#9825; 5</span>
+            </div>
+            <p class="comment-body">组合泛化is all your need，真的我预言这个agent harness+bc的vla一定是最终范式</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">Nicky</span>
+            <span class="comment-time">2026-11-12</span>
+            
+          </div>
+          <p class="comment-body">wam不会死，只是会以另一种目的继续活下去[doge]</p>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">木已成舟</span>
+            <span class="comment-time">2026-11-11</span>
+            
+          </div>
+          <p class="comment-body">[飞吻R]</p>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">Yasm1nE</span>
+            <span class="comment-time">2026-11-11</span>
+            
+          </div>
+          <p class="comment-body">@点点  帖子和评论区是什么意思呢</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">点点</span><span class="comment-time"></span>
+              <span class="comment-time">2026-11-11</span>
+              
+            </div>
+            <p class="comment-body">这篇笔记讨论的是具身智能领域一个很前沿的争论：在 Fable 等 Agent 路线已经很强的情况下，WAM 预训练还有没有意义。
+【笔记核心观点】
+作者认为 WAM 预训练仍然有价值，主要体现在泛化能力上：
+Fable 5.2 和 Motubrain 2.0 是两条竞争路线，前者靠 Agent + VLA 实现零样本泛化，后者花 862 万人民币做 WAM 大规模预训练
+WAM 预训练的核心优势是分布外泛化——让机器人学会组合泛化（把学过的动作串起来做新任务），而不仅仅是微调特定任务
+以 Motubrain 2.0 为例，预训练后未经微调的 checkpoint 直接部署到真机，六项操作任务平均成功率从 23.15% 升到了 69.44%
+作者总结了预训练的 7 个好处，包括：数据越多后训练成功率越高、需要更少的后训练数据、实现零样本泛化、本体迁移、语言理解更有用等
+【作者结论】
+Fable 和 Astra 已经解决了&quot;能不能&quot;做的问题，只差速度；而 WAM 通过预训练也能展现类似能力，不过核心零成本泛化上还是不如 Agent 路线。作者预言 &quot;Agent harness + BC 的 VLA&quot;是最终范式。
+【评论区风向】
+评论区分歧挺明显。有人认同 Agent 是未来方向，认为 WAM/VLA 可以作为底层技能被 Agent 调用，关键是怎么定义好调用方法和闭环链路。也有人态度更激进，认为还沉迷 VLA 路线、靠堆数据做泛化的创业公司方向有问题，但也有人反驳说如果真能做出智能，成本和延迟只是时间问题。</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">Danny</span>
+            <span class="comment-time">2026-11-11</span>
+            <span class="comment-likes">&#9825; 7</span>
+          </div>
+          <p class="comment-body">现在还沉浸于VLA路线、坚持world model&amp;堆大量合成数据就能获得泛化性的具身智能创业公司，跟看到清朝灭亡后还主动去当太监没任何区别。</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-11-11</span>
+              <span class="comment-likes">&#9825; 2</span>
+            </div>
+            <p class="comment-body">danny老大[派对R]</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">Will</span>
+            <span class="comment-time">2026-11-11</span>
+            
+          </div>
+          <p class="comment-body">@fist 🈚️</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">fist</span><span class="comment-time"></span>
+              <span class="comment-time">2026-11-12</span>
+              
+            </div>
+            <p class="comment-body">g</p>
+          </div>
+        </div>
+        </div>
+      </div>
+      <p style="margin-top:0.9rem;font-size:0.84rem;color:var(--text-faint);">
+        <a href="https://www.xiaohongshu.com/explore/6af43f5e000000002c00c618" target="_blank" rel="noopener"><span class="lang-en">View full thread or reply on RedNote &rarr;</span><span class="lang-zh">前往小红书原帖查看完整讨论或回复 &rarr;</span></a>
+      </p>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; Xinjiang University</div>
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; <span class="lang-en">Xinjiang University</span><span class="lang-zh">新疆大学</span></div>
     <div>
-      <a href="mailto:wangfangchuan@stu.xju.edu.cn">Email</a> &middot;
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a> &middot;
       <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
-      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener">RedNote</a>
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener"><span class="lang-en">RedNote</span><span class="lang-zh">小红书</span></a>
     </div>
   </footer>
 </body>

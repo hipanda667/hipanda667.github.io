@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,53 +20,199 @@
     <div class="nav-inner">
       <a class="site-brand" href="../index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="../index.html#about">About</a>
-        <a href="../index.html#publications">Publications</a>
-        <a href="../index.html#projects">Projects</a>
-        <a href="../notes/index.html" class="active">Research Notes</a>
-        <a href="../cv.html">CV</a>
-        <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        <a href="../index.html#about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+        <a href="../index.html#publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a>
+        <a href="../index.html#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></a>
+        <a href="../notes/index.html" class="active"><span class="lang-en">Research Notes</span><span class="lang-zh">研究笔记</span></a>
+        <a href="../cv.html"><span class="lang-en">CV</span><span class="lang-zh">简历</span></a>
+        <span class="nav-controls">
+          <button id="lang-toggle" class="lang-toggle" type="button">中文</button>
+          <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        </span>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; Back to Research Notes</a></p>
+    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; <span class="lang-en">Back to Research Notes</span><span class="lang-zh">返回全部研究笔记</span></a></p>
     <article>
       <header class="article-header">
-        <div class="article-kicker">Interpretability &amp; Representations</div>
-        <h1 class="article-title">K-Means + PCA Analysis Works Surprisingly Well on VLA</h1>
-        <p class="article-subtitle">Direct translation of my original Chinese note: K-means+pca的分析对vla好有效！</p>
+        <div class="article-kicker"><span class="lang-en">Interpretability &amp; Representations</span><span class="lang-zh">可解释性与表征</span></div>
+        <h1 class="article-title"><span class="lang-en">K-Means + PCA Analysis Works Surprisingly Well on VLA</span><span class="lang-zh">K-means+pca的分析对vla好有效！</span></h1>
+        <p class="article-subtitle"><span class="lang-en">Direct English translation of my original RedNote post</span><span class="lang-zh">小红书原文存档</span></p>
         <div class="article-meta">
           <span>2026-10-25</span>
           <span>3 min read</span>
-          <span>Fangchuan Wang</span>
+          <span><span class="lang-en">Fangchuan Wang</span><span class="lang-zh">王方川 (33)</span></span>
+          <span>&#9825; 234</span>
         </div>
         <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">VLA</span><span class="tag">Action Subspace</span><span class="tag">K-Means</span><span class="tag">PCA</span><span class="tag">LIBERO-Goal</span></div>
       </header>
-      <div class="prose">
+      <div class="prose lang-en">
 <p>Recently I have been learning visualization and representation-analysis techniques. Following Prof. Sida Liu&#x27;s K-Means + PCA analysis, I ran a visualization on a VLA model and found the results very interesting.</p>
-<p>I split the VLA into three parts: the <strong>video layers</strong>, the <strong>action layers</strong>, and the <strong>joint full model</strong>. I selected four different tasks from <strong>LIBERO-Goal</strong> (<em>Open drawer</em>, <em>Push plate</em>, <em>Bowl on plate</em>, <em>Bottle on rack</em>), collected their activations, ran K-Means to form four clusters ($K = 4$), and projected them into 2D via PCA to see what structure exists in the model&#x27;s activation space.</p>
+<p>I split the VLA into three parts: the <strong>video layers</strong>, the <strong>action layers</strong>, and the <strong>joint full model</strong>. I selected four different tasks from <strong>LIBERO-Goal</strong>, collected their activations, ran K-Means to form four clusters ($K = 4$), and projected them into 2D via PCA to see what structure exists in the model&#x27;s activation space.</p>
 <p>Originally, I wanted to mimic Prof. Liu&#x27;s analysis of how Qwen organizes Monday through Sunday—checking whether the discovered clusters cleanly match semantic task identities. For VLA, however, it turned out somewhat differently.</p>
-<p>Looking at the video-layer plots (one colored by ground-truth task, one colored by K-Means cluster): the clusters themselves separate very cleanly. When colored by task, some tasks fall into different clusters and occasionally overlap slightly, yet overall the <strong>video activations still clearly separate different tasks</strong>, whether viewed by task label or by cluster assignment.</p>
-<p>In the <strong>action layers</strong>, however, things look completely different. The clusters themselves are no longer cleanly separated, and <strong>the activation spaces of different tasks overlap substantially</strong>.</p>
-<p>Does this mean the action head may have a <strong>cross-task shared activation space</strong>? The video layers partition activations into distinct spaces according to the task, yet after the action head consumes these relatively distinct representations, it produces similar and overlapping activations.</p>
+<p>Looking at the video-layer plots (one colored by ground-truth task, one colored by K-Means cluster): the clusters themselves separate very cleanly. When colored by task, different tasks fall into different clusters and occasionally overlap slightly, yet overall the <strong>video activations still clearly separate different tasks</strong>, whether viewed by task label or by cluster assignment.</p>
+<p>In the <strong>action layers</strong>, however, things look completely different. The clusters themselves are no longer cleanly separated, and <strong>the activation spaces of different tasks overlap substantially</strong>. Does this mean the action head may have a <strong>cross-task shared activation space</strong>? The video layers partition activations into distinct spaces according to the task, yet after the action head consumes these relatively distinct representations, it produces similar and overlapping activations.</p>
 <p>Could this be one source of pretraining generalization? If so, we shouldn&#x27;t only increase the diversity of the action space—we should also increase the diversity of input prompts and tasks.</p>
-<p><em>(Note: I originally titled this post &quot;Does the action head have a cross-task shared activation space?&quot; before softening the title to reflect the exploratory nature of this visualization.)</em></p>
+<p><em>(Edit: I softened the original title, which was &quot;Does the action head have a cross-task shared activation space?&quot;)</em></p>
+      </div>
+      <div class="prose lang-zh">
+<p>最近在学一些可视化的表达方法，模仿刘思达老师的 k-means + PCA 针对 VLA 做了一个可视化，感觉很有意思。</p>
+<p>我对一个 VLA 区分成了 video 层、action 层，以及联合起来的完整模型三者。然后我选取了 LIBERO-Goal 的四个不同的 task 作为对象，生成激活参数之后做 K-means 生成四个 cluster，具体的理论可以看看刘老师的博客，总之 PCA 投影到二维，然后我们看模型激活空间的结构有什么规律。</p>
+<p>本来我是想要模仿刘思达老师的 Qwen 对星期一到星期天的分析的，看看能不能区分出的 cluster 的语义也是在一起的，但是我发现对于 VLA 好像不是这样。</p>
+<p>图一是用 task 着色，图二是用 cluster 着色，可以从图二看见 cluster 区分得很明显，但是看图一，其实不同的 task 处在不一样的 cluster，有的甚至重合，可是对于不同的 task，video 的激活还是能区分很多出来，无论从 task 还是 cluster。</p>
+<p>但到了 action 可就不一样了。能看到 cluster 本身区分得就不是很明显，并且，不同的任务的激活空间是重叠的！这是不是代表 action 头可能存在跨任务共享的激活空间？（点题 belike）video 层会根据不同的 task 区分出不同的激活空间，而 action 在使用这些相对不同的表征之后，却能够形成相似且重合的激活。</p>
+<p>这是不是预训练能力提升的来源？那么就不应该仅仅提升动作空间的多样性，也应该提升输入的提示词、做的 task 的多样性？</p>
+<p>模仿不来刘老师的语言～，写得多表述挺混乱（），后面我努力锻炼一些表达。</p>
+<p>二编：修改了标题，感觉之前有点太狂了，之前的标题是：action 头可能存在跨任务共享的激活空间？</p>
       </div>
     <aside class="source-box">
-      <strong>Original Chinese Post:</strong> Directly translated from my RedNote post
-      <a href="https://www.xiaohongshu.com/explore/6adcf0400000000033034ca7" target="_blank" rel="noopener">&ldquo;K-means+pca的分析对vla好有效！&rdquo;</a>.
+      <span class="lang-en"><strong>Original Chinese Post:</strong> Directly translated from my RedNote post <a href="https://www.xiaohongshu.com/explore/6adcf0400000000033034ca7" target="_blank" rel="noopener">&ldquo;K-means+pca的分析对vla好有效！&rdquo;</a>. Click <strong>中文</strong> in the top bar to read the exact Chinese original.</span><span class="lang-zh"><strong>小红书原帖：</strong> 中文版保留我在小红书发布的原文 <a href="https://www.xiaohongshu.com/explore/6adcf0400000000033034ca7" target="_blank" rel="noopener">《K-means+pca的分析对vla好有效！》</a>，点击顶部 <strong>EN</strong> 可切换英文直译版。</span>
     </aside>
     </article>
+    <section class="comments-section" id="comments">
+      <div class="comments-header">
+        <h2><span class="lang-en">Comments &amp; Discussion</span><span class="lang-zh">评论区讨论</span></h2>
+        <span class="comments-count"><span class="lang-en">13 comments from RedNote</span><span class="lang-zh">来自小红书原帖 · 共 13 条</span></span>
+      </div>
+      <div class="comment-list">
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">Cherry</span>
+            <span class="comment-time">2026-10-24</span>
+            <span class="comment-likes">&#9825; 2</span>
+          </div>
+          <p class="comment-body">有原文指路嘛</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-10-24</span>
+              <span class="comment-likes">&#9825; 2</span>
+            </div>
+            <p class="comment-body">k-means + PCA 居然如此强大！还要SAE作甚 继续探索 a... https://xhslink.cn/o/6xSfdDwRWCI Copy and open rednote to view the note</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">Noah</span>
+            <span class="comment-time">2026-10-24</span>
+            <span class="comment-likes">&#9825; 2</span>
+          </div>
+          <p class="comment-body">你用linear probing在全激活空间上就都分得开了[笑哭R]</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-10-24</span>
+              
+            </div>
+            <p class="comment-body">[害羞R][害羞R]好的哇我去试试</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">王林烁</span>
+            <span class="comment-time">2026-10-24</span>
+            <span class="comment-likes">&#9825; 3</span>
+          </div>
+          <p class="comment-body">小红书推荐算法多给我推这种大佬的帖子</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-10-24</span>
+              
+            </div>
+            <p class="comment-body">哈哈[害羞R]您给的反馈好强很开心</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">Tsiruot</span>
+            <span class="comment-time">2026-10-24</span>
+            <span class="comment-likes">&#9825; 7</span>
+          </div>
+          <p class="comment-body">反而是觉得因为action维度太低了</p>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">麻辣拌粉酱</span>
+            <span class="comment-time">2026-10-25</span>
+            
+          </div>
+          <p class="comment-body">这四个任务是微调后的激活，还是预训练模型本身的激活啊</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-10-25</span>
+              
+            </div>
+            <p class="comment-body">是微调之后的</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">饺饺</span>
+            <span class="comment-time">2026-11-28</span>
+            
+          </div>
+          <p class="comment-body">@点点 什么是vla，为什么用kmean+PCA可视化</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">点点</span><span class="comment-time"></span>
+              <span class="comment-time">2026-11-28</span>
+              
+            </div>
+            <p class="comment-body">VLA 是 Vision-Language-Action（视觉-语言-动作）模型的缩写，是一种将视觉感知、语言理解和动作决策统一在单个框架中的多模态模型。它不仅能&quot;看懂&quot;图像和文本，还能直接输出控制机器人或虚拟体的动作指令，是具身智能领域的核心模型架构之一。
+这篇笔记用的就是 Libero Goal 数据集上的 VLA 模型，把它的激活参数提取出来做可视化分析。
+【为什么用 K-means + PCA】
+这是机器学习里经典的&quot;降维 + 聚类&quot;组合，用来把高维的模型激活空间压缩到二维平面上看结构：
+PCA（主成分分析）：把模型第 14 层的高维激活向量投影到前两个主成分（PC1、PC2），降到 2D 方便画图观察，同时保留最多的方差信息
+K-means 聚类：在降维后的空间里把样本自动分成 K=4 个簇，看模型内部是否天然形成了有语义的结构
+作者想验证的是：不同任务（Open drawer、Push plate 等）的激活在模型内部是否会被区分开。结果发现 video 层能按任务区分出不同的激活空间，但 action 层的激活空间却高度重叠——说明 action 头可能存在跨任务共享的表征，这或许就是预训练能力泛化的来源之一。
+评论区也有人指出，action 维度本身比较低可能是导致聚类不明显的技术原因，还有人说用 linear probing 在全激活空间上就能分得更开，算是给后续实验提了个方向。</p>
+          </div>
+        </div>
+        </div>
+        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">没有堆的栈</span>
+            <span class="comment-time">2026-10-24</span>
+            
+          </div>
+          <p class="comment-body">Koreans pca有啥好学的吗，不是最基础的可视化手段吗[笑哭R]</p>
+        <div class="sub-comments">
+          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">33</span><span class="author-badge"><span class="lang-en">Author</span><span class="lang-zh">作者</span></span><span class="comment-time"></span>
+              <span class="comment-time">2026-10-24</span>
+              
+            </div>
+            <p class="comment-body">但我不会呀[笑哭R]</p>
+          </div>
+        </div>
+        </div>
+      </div>
+      <p style="margin-top:0.9rem;font-size:0.84rem;color:var(--text-faint);">
+        <a href="https://www.xiaohongshu.com/explore/6adcf0400000000033034ca7" target="_blank" rel="noopener"><span class="lang-en">View full thread or reply on RedNote &rarr;</span><span class="lang-zh">前往小红书原帖查看完整讨论或回复 &rarr;</span></a>
+      </p>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; Xinjiang University</div>
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; <span class="lang-en">Xinjiang University</span><span class="lang-zh">新疆大学</span></div>
     <div>
-      <a href="mailto:wangfangchuan@stu.xju.edu.cn">Email</a> &middot;
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a> &middot;
       <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
-      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener">RedNote</a>
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener"><span class="lang-en">RedNote</span><span class="lang-zh">小红书</span></a>
     </div>
   </footer>
 </body>

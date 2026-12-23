@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,12 +16,15 @@
     <div class="nav-inner">
       <a class="site-brand" href="index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="index.html#about" class="active">About</a>
-        <a href="index.html#publications">Publications</a>
-        <a href="index.html#projects">Projects</a>
-        <a href="notes/index.html">Research Notes</a>
-        <a href="cv.html">CV</a>
-        <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        <a href="index.html#about" class="active"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+        <a href="index.html#publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a>
+        <a href="index.html#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></a>
+        <a href="notes/index.html"><span class="lang-en">Research Notes</span><span class="lang-zh">研究笔记</span></a>
+        <a href="cv.html"><span class="lang-en">CV</span><span class="lang-zh">简历</span></a>
+        <span class="nav-controls">
+          <button id="lang-toggle" class="lang-toggle" type="button">中文</button>
+          <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        </span>
       </nav>
     </div>
   </header>
@@ -30,85 +33,91 @@
     <section id="about" class="hero">
       <div class="hero-bio">
         <h1 class="hero-name">Fangchuan Wang<span class="cn">王方川</span></h1>
-        <p class="hero-subtitle">School of Mathematics and System Sciences, Xinjiang University</p>
+        <p class="hero-subtitle"><span class="lang-en">School of Mathematics and System Sciences, Xinjiang University</span><span class="lang-zh">新疆大学 · 数学与系统科学学院（数据科学与大数据技术）</span></p>
+        <div class="lang-en">
         <p>I am an undergraduate student in Data Science and Big Data Technology at the School of Mathematics and System Sciences, <strong>Xinjiang University</strong> (2025–2029). Previously, I was an Embodied AI Research Intern at the <strong>RhOS Lab, Shanghai Jiao Tong University</strong>, working on real-robot manipulation, RL-based fine-tuning, and low-latency deployment on ALOHA/Piper platforms.</p>
         <p>My research centers on <strong>Vision-Language-Action (VLA) models</strong>, <strong>World-Action Models (WAM)</strong>, and <strong>mechanistic interpretability for robotic policies</strong>. I am particularly interested in diagnosing how future-predictive representations, temporal action transport, and language priors are internally encoded and utilized—and turning those mechanistic findings into cleaner architectures and reliable real-robot systems.</p>
-        <div class="hero-callout">I am actively seeking research internships and future <strong>MPhil / PhD opportunities</strong> in Embodied AI, Robot Learning, and Multimodal Representation Learning. Feel free to reach out via email.</div>
+        </div>
+        <div class="lang-zh">
+        <p>我是<strong>新疆大学</strong>数学与系统科学学院数据科学与大数据技术专业本科生（2025–2029）。此前曾在<strong>上海交通大学 RhOS Lab</strong> 担任具身智能科研实习生，主要参与 ALOHA/Piper 真机精细操作、基于 RLinf 的强化学习微调与低延迟真机部署。</p>
+        <p>我的研究方向聚焦于<strong>视觉-语言-动作模型（VLA）</strong>、<strong>世界动作模型（WAM）</strong>以及<strong>机器人策略的可解释性与表征分析</strong>。我重点关注未来预测表征、动作时序耦合与语言先验在模型内部是如何被编码和利用的，并希望将这些机理诊断转化为更简洁有效的架构设计与可靠的真机系统。</p>
+        </div>
+        <div class="hero-callout"><span class="lang-en">I am actively seeking research internships and future <strong>MPhil / PhD opportunities</strong> in Embodied AI, Robot Learning, and Multimodal Representation Learning. Feel free to reach out via email.</span><span class="lang-zh">目前正在积极寻找具身智能、机器人学习与多模态表征方向的研究实习及未来 <strong>MPhil / PhD 机会</strong>，欢迎通过邮件联系交流。</span></div>
         <div class="hero-links">
-          <a class="pill-link" href="mailto:wangfangchuan@stu.xju.edu.cn">Email</a>
-          <a class="pill-link" href="cv.html">Academic CV</a>
+          <a class="pill-link" href="mailto:wangfangchuan@stu.xju.edu.cn"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a>
+          <a class="pill-link" href="cv.html"><span class="lang-en">Academic CV</span><span class="lang-zh">学术简历</span></a>
           <a class="pill-link" href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a>
           <a class="pill-link" href="https://arxiv.org/abs/2611.22994" target="_blank" rel="noopener">arXiv</a>
-          <a class="pill-link" href="notes/index.html">Research Notes</a>
-          <a class="pill-link" href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener">RedNote (CN)</a>
+          <a class="pill-link" href="notes/index.html"><span class="lang-en">Research Notes</span><span class="lang-zh">研究笔记</span></a>
+          <a class="pill-link" href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener"><span class="lang-en">RedNote (CN)</span><span class="lang-zh">小红书主页</span></a>
         </div>
       </div>
       <div class="hero-photo">
         <img src="assets/img/avatar.jpg" alt="Fangchuan Wang">
-        <div class="caption">Urumqi / Shanghai, China</div>
+        <div class="caption"><span class="lang-en">Urumqi / Shanghai, China</span><span class="lang-zh">乌鲁木齐 / 上海</span></div>
       </div>
     </section>
 
     <section class="section" style="margin-top:1.5rem;padding-top:1.3rem;">
       <div class="section-header">
-        <h2>Research Interests</h2>
+        <h2><span class="lang-en">Research Interests</span><span class="lang-zh">研究兴趣</span></h2>
       </div>
       <div class="interest-grid">
         <div class="interest-card">
-          <h3>World-Action &amp; VLA Models</h3>
-          <p>Bridging future-predictive video representations with continuous control, action-chunk dynamics, and context compression.</p>
+          <h3><span class="lang-en">World-Action &amp; VLA Models</span><span class="lang-zh">世界动作模型与 VLA</span></h3>
+          <p><span class="lang-en">Bridging future-predictive video representations with continuous control, action-chunk dynamics, and context compression.</span><span class="lang-zh">打通未来预测视频表征与连续动作控制，探索动作块时序动力学与异构上下文压缩。</span></p>
         </div>
         <div class="interest-card">
-          <h3>Mechanistic Interpretability</h3>
-          <p>Probing, gradient-feature attribution, and causal intervention to understand why robotic policies generalize or fail.</p>
+          <h3><span class="lang-en">Mechanistic Interpretability</span><span class="lang-zh">可解释性与表征分析</span></h3>
+          <p><span class="lang-en">Probing, gradient-feature attribution, and causal intervention to understand why robotic policies generalize or fail.</span><span class="lang-zh">运用线性探针、梯度特征归因与因果干预，定位机器人策略泛化或失效的内部机理。</span></p>
         </div>
         <div class="interest-card">
-          <h3>Real-Robot Systems &amp; Evaluation</h3>
-          <p>High-frequency teleoperation (100 Hz), asynchronous RTC serving, and diagnostic OOD evaluation beyond saturated benchmarks.</p>
+          <h3><span class="lang-en">Real-Robot Systems &amp; Evaluation</span><span class="lang-zh">真机系统与评测体系</span></h3>
+          <p><span class="lang-en">High-frequency teleoperation (100 Hz), asynchronous RTC serving, and diagnostic OOD evaluation beyond saturated benchmarks.</span><span class="lang-zh">100 Hz 高频真机遥操作、异步 RTC 低延迟部署，以及超越饱和基准的分布外诊断评测。</span></p>
         </div>
       </div>
     </section>
 
     <section id="news" class="section">
       <div class="section-header">
-        <h2>News</h2>
+        <h2><span class="lang-en">News</span><span class="lang-zh">最新动态</span></h2>
       </div>
       <ul class="news-list">
         <li>
           <span class="news-date">2026.11</span>
-          <span>Released our first-author preprint <strong>RelayWAM</strong> (<a href="https://arxiv.org/abs/2611.22994" target="_blank" rel="noopener">arXiv:2611.22994</a>), achieving 72.03% average success on LIBERO-Plus (+20.53 pp over Fast-WAM).</span>
+          <span><span class="lang-en">Released our first-author preprint <strong>RelayWAM</strong> (<a href="https://arxiv.org/abs/2611.22994" target="_blank" rel="noopener">arXiv:2611.22994</a>), achieving 72.03% average success on LIBERO-Plus (+20.53 pp over Fast-WAM).</span><span class="lang-zh">发布第一作者预印本 <strong>RelayWAM</strong>（<a href="https://arxiv.org/abs/2611.22994" target="_blank" rel="noopener">arXiv:2611.22994</a>），在分布偏移基准 LIBERO-Plus 上取得 72.03% 平均成功率（较 Fast-WAM 提升 20.53 个百分点）。</span></span>
         </li>
         <li>
           <span class="news-date">2026.10</span>
-          <span>Built a 100 Hz single-CAN master-slave Piper teleoperation platform and benchmarked WALL-OSS, DM0.5, Fast-WAM, and &pi;<sub>0.5</sub> on real-robot fruit picking under lighting perturbations.</span>
+          <span><span class="lang-en">Built a 100 Hz single-CAN master-slave Piper teleoperation platform and benchmarked WALL-OSS, DM0.5, Fast-WAM, and &pi;<sub>0.5</sub> on real-robot fruit picking under lighting perturbations.</span><span class="lang-zh">独立搭建 100 Hz 单路 CAN 主从臂 Piper 真机数采与多模型闭环部署平台，在光照扰动下的果树采摘任务中对比验证了 WALL-OSS、DM0.5、Fast-WAM 与 &pi;<sub>0.5</sub>。</span></span>
         </li>
         <li>
           <span class="news-date">2026.08</span>
-          <span>Joined <strong>RhOS Lab, Shanghai Jiao Tong University</strong> as an Embodied AI Research Intern, working on ALOHA/Piper HIL pipelines, RLinf &pi;<sub>0.5</sub> training, and async ROS inference.</span>
+          <span><span class="lang-en">Joined <strong>RhOS Lab, Shanghai Jiao Tong University</strong> as an Embodied AI Research Intern, working on ALOHA/Piper HIL pipelines, RLinf &pi;<sub>0.5</sub> training, and async ROS inference.</span><span class="lang-zh">加入<strong>上海交通大学 RhOS Lab</strong> 担任具身智能科研实习生，负责 ALOHA/Piper HIL 数采清洗、RLinf &pi;<sub>0.5</sub> 两阶段训练与 ROS 1 异步推理优化。</span></span>
         </li>
         <li>
           <span class="news-date">2026.07</span>
-          <span>Open-sourced <a href="https://github.com/hipanda667/HubVLA" target="_blank" rel="noopener">HubVLA</a> (coordinate-aware context compression) and <a href="https://github.com/hipanda667/single-piper-recorder" target="_blank" rel="noopener">Single Piper Recorder</a> (Piper-to-LeRobot toolkit).</span>
+          <span><span class="lang-en">Open-sourced <a href="https://github.com/hipanda667/HubVLA" target="_blank" rel="noopener">HubVLA</a> (coordinate-aware context compression) and <a href="https://github.com/hipanda667/single-piper-recorder" target="_blank" rel="noopener">Single Piper Recorder</a> (Piper-to-LeRobot toolkit).</span><span class="lang-zh">开源 <a href="https://github.com/hipanda667/HubVLA" target="_blank" rel="noopener">HubVLA</a>（坐标感知上下文压缩 VLA）与 <a href="https://github.com/hipanda667/single-piper-recorder" target="_blank" rel="noopener">Single Piper Recorder</a>（Piper-to-LeRobot 数采与验证工具链）。</span></span>
         </li>
         <li>
           <span class="news-date">2026.02</span>
-          <span>Implemented <strong>TinyMoELLM</strong> from scratch following Stanford CS336 with KV-Cache decoding and optimized MoE expert routing.</span>
+          <span><span class="lang-en">Implemented <strong>TinyMoELLM</strong> from scratch following Stanford CS336 with KV-Cache decoding and optimized MoE expert routing.</span><span class="lang-zh">基于 Stanford CS336 从零实现支持 Dense/MoE、KV-Cache 与分组专家调度的 <strong>TinyMoELLM</strong> 语言模型。</span></span>
         </li>
       </ul>
     </section>
 
     <section id="publications" class="section">
       <div class="section-header">
-        <h2>Publications &amp; Preprints</h2>
+        <h2><span class="lang-en">Publications &amp; Preprints</span><span class="lang-zh">论文与预印本</span></h2>
       </div>
       <article class="pub-item">
         <div class="pub-meta-top">
           <span class="venue-badge">arXiv 2026</span>
-          <span class="role-badge">First Author</span>
+          <span class="role-badge"><span class="lang-en">First Author</span><span class="lang-zh">第一作者</span></span>
         </div>
         <h3 class="pub-title">Making Future-Predictive Representations Actionable (RelayWAM)</h3>
         <p class="pub-authors"><span class="me">Fangchuan Wang</span>, Hao Zhang, Qiyan Zhao, Huanqi Zhao, Guanting Ye, Xu-Yao Zhang, Yuqing Gao</p>
-        <p class="pub-summary">Diagnoses the representation-utilization gap in World-Action Models where deep video layers accumulate richer future state information yet suffer escalating gradient conflict with action generation. Introduces a conditioned Recurrent Transition Space that relays step-wise predictive cues into action attention, backed by Gradient &times; Feature training attribution and achieving 72.03% average SR on LIBERO-Plus (+20.53 pp over Fast-WAM).</p>
+        <p class="pub-summary"><span class="lang-en">Diagnoses the representation-utilization gap in World-Action Models where deep video layers accumulate richer future state information yet suffer escalating gradient conflict with action generation. Introduces a conditioned Recurrent Transition Space that relays step-wise predictive cues into action attention, backed by Gradient &times; Feature training attribution and achieving 72.03% average SR on LIBERO-Plus (+20.53 pp over Fast-WAM).</span><span class="lang-zh">揭示推理期取消未来帧预测的 WAM 中存在的“表征-利用鸿沟”：视频主干越深，未来状态信息越多，但未来预测与动作生成的梯度冲突越强，导致动作通路难以利用深层表征。为此提出条件化循环过渡空间 RelayWAM 跨层中继步级预测线索，并提出 Gradient &times; Feature 训练归因可视化，在 LIBERO-Plus 上取得 72.03% 平均成功率（较 Fast-WAM 提升 20.53 个百分点）。</span></p>
         <div class="pub-actions"><a class="btn-xs" href="https://arxiv.org/abs/2611.22994" target="_blank" rel="noopener">arXiv</a> <button class="btn-xs" type="button" data-bib-target="bib-relaywam2026">BibTeX</button></div>
         <pre id="bib-relaywam2026" class="bibtex-box">@article{wang2026relaywam,
   title={Making Future-Predictive Representations Actionable},
@@ -120,11 +129,11 @@
       <article class="pub-item">
         <div class="pub-meta-top">
           <span class="venue-badge">Preprint 2026</span>
-          <span class="role-badge">Co-First Author</span>
+          <span class="role-badge"><span class="lang-en">Co-First Author</span><span class="lang-zh">共同第一作者</span></span>
         </div>
         <h3 class="pub-title">Ordered Action Transport for Generative Robot Policies (AT-RoPE)</h3>
         <p class="pub-authors">Guanting Ye*, <span class="me">Fangchuan Wang*</span>, Wenhao Yu, Jiahao Li, Haohan Ge, Qiyan Zhao, Xiaofeng Zhang, Sin-Chi Kuok, Ka-Veng Yuen</p>
-        <p class="pub-summary">Introduces Action-Transport RoPE (AT-RoPE), dynamically parameterizing non-commutative orthogonal transport operators from step-wise actions to modulate rotary attention across action chunks. Adapts CoT attribution diagnostics to quantify intra-chunk temporal coupling, showing consistent long-horizon and zero-shot robustness gains across 4 VLA/WAM backbones on LIBERO, RoboTwin 2.0, and LIBERO-Plus/Pro.</p>
+        <p class="pub-summary"><span class="lang-en">Introduces Action-Transport RoPE (AT-RoPE), dynamically parameterizing non-commutative orthogonal transport operators from step-wise actions to modulate rotary attention across action chunks. Adapts CoT attribution diagnostics to quantify intra-chunk temporal coupling, showing consistent long-horizon and zero-shot robustness gains across 4 VLA/WAM backbones on LIBERO, RoboTwin 2.0, and LIBERO-Plus/Pro.</span><span class="lang-zh">针对标准 RoPE 仅编码静态步距、忽略物理运动与执行顺序的问题，提出以单步动作动态参数化非交换正交传输算子的 AT-RoPE；同时迁移 CoT 归因方法量化 Action Chunk 内跨步时序耦合，揭示 Fast-WAM 块尾部时序退化，在 4 类 VLA/WAM 主干及 LIBERO、RoboTwin 2.0、LIBERO-Plus/Pro 上一致提升长程成功率与零样本鲁棒性。</span></p>
         <div class="pub-actions"><button class="btn-xs" type="button" data-bib-target="bib-atrope2026">BibTeX</button></div>
         <pre id="bib-atrope2026" class="bibtex-box">@article{ye2026atrope,
   title={Ordered Action Transport for Generative Robot Policies},
@@ -133,40 +142,45 @@
   year={2026}
 }</pre>
       </article>
-      <p style="font-size:0.84rem;color:var(--text-faint);margin-top:0.4rem;">* denotes equal contribution.</p>
+      <p style="font-size:0.84rem;color:var(--text-faint);margin-top:0.4rem;"><span class="lang-en">* denotes equal contribution.</span><span class="lang-zh">* 表示共同第一作者。</span></p>
     </section>
 
     <section id="experience" class="section">
       <div class="section-header">
-        <h2>Research Experience</h2>
+        <h2><span class="lang-en">Research Experience</span><span class="lang-zh">科研与实习经历</span></h2>
       </div>
       <div class="exp-item">
         <div class="exp-header">
-          <span class="exp-title">Shanghai Jiao Tong University (SJTU) — RhOS Lab</span>
-          <span class="exp-date">Aug 2026 – Sep 2026</span>
+          <span class="exp-title"><span class="lang-en">Shanghai Jiao Tong University (SJTU) — RhOS Lab</span><span class="lang-zh">上海交通大学 — RhOS Lab</span></span>
+          <span class="exp-date"><span class="lang-en">Aug 2026 – Sep 2026</span><span class="lang-zh">2026.08 – 2026.09</span></span>
         </div>
-        <div class="exp-sub">Embodied AI Research Intern (On-site)</div>
-        <ul class="exp-bullets">
+        <div class="exp-sub"><span class="lang-en">Embodied AI Research Intern (On-site)</span><span class="lang-zh">具身智能科研实习生（线下）</span></div>
+        <ul class="exp-bullets lang-en">
           <li>Rebuilt real-robot teleoperation, Human-in-the-Loop (HIL) collection, and automated cleaning pipelines on an ALOHA (4-arm Piper) platform for fine-grained tasks such as precision balance weighing.</li>
           <li>Built a from-scratch &pi;<sub>0.5</sub> fine-tuning pipeline in <strong>RLinf</strong> and reproduced two-stage RL-Token training on real Piper manipulators, substantially improving end-effector accuracy.</li>
           <li>Refactored the legacy ROS 1 inference client with <strong>Real-Time Chunking (RTC) and asynchronous inference</strong>, cutting end-to-end task completion time from <strong>75s to 45s (~40% reduction)</strong> at unchanged model latency.</li>
+        </ul>
+        <ul class="exp-bullets lang-zh">
+          <li>基于 ALOHA（Piper 四机械臂）平台重构示教采集、Human-in-the-Loop（HIL）数采与自动化清洗 Pipeline，完成天平称量与砝码操作等高难度精细任务数据构建。</li>
+          <li>独立从零搭建基于 <strong>RLinf</strong> 框架的 &pi;<sub>0.5</sub> 微调流程，在真实机械臂上复现并采用 RL Token 两阶段训练，显著提升末端操控精度。</li>
+          <li>基于 ROS 1 独立改造旧版推理客户端，引入 <strong>RTC 与异步推理机制</strong>，在模型单次推理耗时不变的前提下将完整端到端执行时间由 <strong>75s 降至 45s（降低约 40%）</strong>。</li>
         </ul>
       </div>
     </section>
 
     <section id="projects" class="section">
       <div class="section-header">
-        <h2>Selected Open-Source &amp; Engineering Projects</h2>
-        <a class="section-more" href="https://github.com/hipanda667" target="_blank" rel="noopener">All repositories &rarr;</a>
+        <h2><span class="lang-en">Selected Open-Source &amp; Engineering Projects</span><span class="lang-zh">代表性开源与工程项目</span></h2>
+        <a class="section-more" href="https://github.com/hipanda667" target="_blank" rel="noopener"><span class="lang-en">All repositories &rarr;</span><span class="lang-zh">全部仓库 &rarr;</span></a>
       </div>
       <article class="project-card">
         <div class="project-thumb">
           <img src="assets/img/hubvla_libero_goal.png" alt="HubVLA LIBERO-Goal success rate curve by checkpoint" loading="lazy">
         </div>
         <div>
-          <h3>HubVLA: Coordinate-Aware Context Compression for VLA</h3>
+          <h3><span class="lang-en">HubVLA: Coordinate-Aware Context Compression for VLA</span><span class="lang-zh">HubVLA：坐标感知上下文压缩的 VLA 模型</span></h3>
           <div class="project-meta">Jun 2026 – Jul 2026 &middot; PyTorch · StarVLA-PI · Flow Matching · LIBERO</div>
-          <p>Designed ACR-Hub, a coordinate-aware token registry and learnable Hub-Query resampler that compresses heterogeneous visual, linguistic, proprioceptive, and historical tokens into fixed-length action-context tokens for a Flow Matching head. Reached <strong>94.2% SR</strong> on LIBERO-Goal at 20k steps (+10.8 pp over the 83.4% baseline).</p>
+          <p><span class="lang-en">Designed ACR-Hub, a coordinate-aware token registry and learnable Hub-Query resampler that compresses heterogeneous visual, linguistic, proprioceptive, and historical tokens into fixed-length action-context tokens for a Flow Matching head. Reached <strong>94.2% SR</strong> on LIBERO-Goal at 20k steps (+10.8 pp over the 83.4% baseline).</span><span class="lang-zh">基于 StarVLA-PI 设计坐标感知上下文压缩模块 ACR-Hub，将视觉、语言、本体状态及历史 token 注册元信息并由可学习 Hub Queries 压缩为固定长度 action context tokens 输入 Flow Matching 动作头；在 LIBERO-Goal 上训练 20k steps 达 <strong>94.2%</strong> 成功率（较同步数基线 83.4% 提升 10.8 个百分点）。</span></p>
           <div class="pub-actions"><a class="btn-xs" href="https://github.com/hipanda667/HubVLA" target="_blank" rel="noopener">GitHub</a></div>
         </div>
       </article>
@@ -175,27 +189,27 @@
           <img src="assets/img/single_piper_hero.png" alt="Single Piper Recorder hero overview" loading="lazy">
         </div>
         <div>
-          <h3>Single Piper Recorder &amp; 100 Hz Multi-Model Real-Robot Platform</h3>
+          <h3><span class="lang-en">Single Piper Recorder &amp; 100 Hz Multi-Model Real-Robot Platform</span><span class="lang-zh">Single Piper Recorder 与 100 Hz 多模型真机部署平台</span></h3>
           <div class="project-meta">Jul 2026 – Present &middot; SocketCAN · Piper SDK · LeRobot · ROS · WALL-OSS / DM0.5 / Fast-WAM / π0.5</div>
-          <p>Open-source Piper-to-LeRobot recording toolkit for drag teaching, dual-camera capture, dataset validation, and 100 Hz single-CAN master-slave teleoperation. Unified closed-loop deployment interface benchmarking WALL-OSS, DM0.5, Fast-WAM, and &pi;<sub>0.5</sub> on real-robot fruit picking under lighting perturbations.</p>
+          <p><span class="lang-en">Open-source Piper-to-LeRobot recording toolkit for drag teaching, dual-camera capture, dataset validation, and 100 Hz single-CAN master-slave teleoperation. Unified closed-loop deployment interface benchmarking WALL-OSS, DM0.5, Fast-WAM, and &pi;<sub>0.5</sub> on real-robot fruit picking under lighting perturbations.</span><span class="lang-zh">开源 Piper-to-LeRobot 示教采集与验证工具链，并搭建单路 CAN 100 Hz 主从臂高频数采与多视角平台；构建统一真机闭环控制接口，在复杂光照扰动下的果树采摘任务中完成 WALL-OSS、DM0.5、Fast-WAM 与 &pi;<sub>0.5</sub> 四类模型的微调复现与真机验证。</span></p>
           <div class="pub-actions"><a class="btn-xs" href="https://github.com/hipanda667/single-piper-recorder" target="_blank" rel="noopener">GitHub</a></div>
         </div>
       </article>
       <article class="project-card no-thumb">
 
         <div>
-          <h3>Piper 6D Autonomous Grasping System</h3>
+          <h3><span class="lang-en">Piper 6D Autonomous Grasping System</span><span class="lang-zh">Piper：基于 GraspNet 的 6D 自主抓取系统</span></h3>
           <div class="project-meta">Jun 2026 &middot; ROS 2 · RealSense · GraspNet · FastAPI · TF2 · RViz2</div>
-          <p>End-to-end 6D grasping loop combining RealSense RGB-D point-cloud cropping, voxel downsampling, and color filtering with remote GPU GraspNet inference over FastAPI, TF2 coordinate transforms, inverse kinematics, and RViz2 monitoring.</p>
+          <p><span class="lang-en">End-to-end 6D grasping loop combining RealSense RGB-D point-cloud cropping, voxel downsampling, and color filtering with remote GPU GraspNet inference over FastAPI, TF2 coordinate transforms, inverse kinematics, and RViz2 monitoring.</span><span class="lang-zh">基于 Piper 与 RealSense 独立打通彩色点云采集、空间裁剪、体素降采样、颜色过滤、FastAPI 远程 GPU GraspNet 6D 抓取位姿推理、TF2 坐标转换、逆运动学求解与 RViz2 可视化的真机自主抓取闭环。</span></p>
           <div class="pub-actions"></div>
         </div>
       </article>
       <article class="project-card no-thumb">
 
         <div>
-          <h3>TinyMoELLM: From-Scratch Dense/MoE Transformer</h3>
+          <h3><span class="lang-en">TinyMoELLM: From-Scratch Dense/MoE Transformer</span><span class="lang-zh">TinyMoELLM：基于 Stanford CS336 从零构建 Dense/MoE 语言模型</span></h3>
           <div class="project-meta">Jan 2026 – Feb 2026 &middot; PyTorch · NCCL DDP · BF16 · RoPE · MoE · KV-Cache</div>
-          <p>Built a Decoder-Only Transformer supporting MHA/GQA and Dense/MoE routing from scratch following Stanford CS336, trained with BF16 DDP on TinyStories / TinyStories-Instruct (response-only val loss 1.1876). Layer-wise KV-Cache boosted decode throughput by ~17%, and grouped expert dispatch accelerated MoE router microbenchmarks by 3.2–4.0&times;.</p>
+          <p><span class="lang-en">Built a Decoder-Only Transformer supporting MHA/GQA and Dense/MoE routing from scratch following Stanford CS336, trained with BF16 DDP on TinyStories / TinyStories-Instruct (response-only val loss 1.1876). Layer-wise KV-Cache boosted decode throughput by ~17%, and grouped expert dispatch accelerated MoE router microbenchmarks by 3.2–4.0&times;.</span><span class="lang-zh">从零实现支持 MHA/GQA 与 Dense/MoE 的 Decoder-Only Transformer（含 RoPE、MoE Router 与 Expert Dispatch），在双卡 4090D（BF16 DDP）完成预训练与指令微调（验证集 Loss 1.1876）；实现逐层 KV-Cache 推理吞吐提升约 17%，分组专家调度使 Router 微基准加速 3.2–4.0&times;。</span></p>
           <div class="pub-actions"></div>
         </div>
       </article>
@@ -203,85 +217,85 @@
 
     <section id="notes" class="section">
       <div class="section-header">
-        <h2>Selected Research Notes</h2>
-        <a class="section-more" href="notes/index.html">View all 8 notes &rarr;</a>
+        <h2><span class="lang-en">Selected Research Notes</span><span class="lang-zh">精选研究笔记</span></h2>
+        <a class="section-more" href="notes/index.html"><span class="lang-en">View all 20 notes &rarr;</span><span class="lang-zh">查看全部 20 篇笔记 &rarr;</span></a>
+      </div>
+      <div class="note-row">
+        <div class="note-date">2026-12-22</div>
+        <div>
+          <a class="note-title" href="notes/gpt-ada-robo-coliseum.html"><span class="lang-en">Didn&#x27;t Expect GPT-Ada to Benchmark on Robo-Coliseum</span><span class="lang-zh">没想到GPT-Ada刷的这个bench</span></a>
+          <p class="note-excerpt"><span class="lang-en">Looking calmly at GPT-Ada&#x27;s Robo-Coliseum evaluation: how the Open-RUA harness changes scores by 14 points (83.1 vs 69.1), and why OpenAI targeted generality and OOD.</span><span class="lang-zh">冷静拆解 GPT-Ada 在 Robo-Coliseum 上的评测细节：内部框架 83.1 vs Open-RUA 69.1 的 14 分差异，以及为什么选这个高保真 Sim2Real 基准。</span></p>
+          <div class="tag-list"><span class="tag">GPT-Ada</span><span class="tag">Robo-Coliseum</span><span class="tag">Open-RUA</span><span class="tag"><span class="lang-en">1 comments</span><span class="lang-zh">1 条评论</span></span></div>
+        </div>
       </div>
       <div class="note-row">
         <div class="note-date">2026-12-17</div>
         <div>
-          <a class="note-title" href="notes/swam-preserving-video-language-priors.html">The Role of Language in Pretraining: Notes on SWAM</a>
-          <p class="note-excerpt">Sharing a very interesting paper (SWAM) examining how much pretrained video-language capability survives action training, from both data-side caption richness and model-side architecture decoupling.</p>
-          <div class="tag-list"><span class="tag">WAM</span><span class="tag">SWAM</span><span class="tag">Video Pretraining</span><span class="tag">Language Grounding</span></div>
+          <a class="note-title" href="notes/swam-preserving-video-language-priors.html"><span class="lang-en">The Role of Language in Pretraining: Notes on SWAM</span><span class="lang-zh">Language在预训练中的作用</span></a>
+          <p class="note-excerpt"><span class="lang-en">Sharing a very interesting paper (SWAM) examining how much pretrained video-language capability survives action training, from both data-side caption richness and model-side architecture decoupling.</span><span class="lang-zh">上海交大、上海创智学院与穹彻智能推出的 SWAM：从数据侧语言描述丰富度与模型侧去掉动作分支文本通路两方面，研究如何保住视频预训练先验。</span></p>
+          <div class="tag-list"><span class="tag">WAM</span><span class="tag">SWAM</span><span class="tag">Language</span><span class="tag"><span class="lang-en">4 comments</span><span class="lang-zh">4 条评论</span></span></div>
         </div>
       </div>
       <div class="note-row">
         <div class="note-date">2026-12-03</div>
         <div>
-          <a class="note-title" href="notes/vla-interpretability-methods.html">Interpretability Analysis Methods for VLA</a>
-          <p class="note-excerpt">A walkthrough of common representation analysis methods used in VLA interpretability—PCA, Linear Probe, CKA, and t-SNE—covering how they work, when to use them, and what they can and cannot show.</p>
-          <div class="tag-list"><span class="tag">VLA</span><span class="tag">Interpretability</span><span class="tag">PCA</span><span class="tag">Linear Probe</span></div>
+          <a class="note-title" href="notes/vla-interpretability-methods.html"><span class="lang-en">Interpretability Analysis Methods for VLA</span><span class="lang-zh">VLA的可解释性分析方法</span></a>
+          <p class="note-excerpt"><span class="lang-en">A walkthrough of common representation analysis methods used in VLA interpretability—PCA, Linear Probe, CKA, and t-SNE—covering how they work, when to use them, and what they can and cannot show.</span><span class="lang-zh">总结 VLA 可解释性中常用的表征分析方法：PCA、Linear Probe（含 RelayWAM 深度探测）、CKA（线性与 RBF）以及 t-SNE 与轮廓系数。</span></p>
+          <div class="tag-list"><span class="tag">VLA</span><span class="tag">Interpretability</span><span class="tag">PCA</span></div>
+        </div>
+      </div>
+      <div class="note-row">
+        <div class="note-date">2026-11-28</div>
+        <div>
+          <a class="note-title" href="notes/scientific-figures-without-ai-look.html"><span class="lang-en">Are Your Paper Figures Still Straight Out of Codex? How to Avoid the &#x27;AI Look&#x27;</span><span class="lang-zh">你的图还是用codex直出吗！</span></a>
+          <p class="note-excerpt"><span class="lang-en">Why Codex/LLM-generated academic diagrams immediately look &#x27;AI-made&#x27;, diagnosed through three visual principles: structural homogeneity, information-density imbalance, and flat macaron value hierarchy.</span><span class="lang-zh">系统总结为什么很多论文主图一眼“AI 味”（Codex 直出感）：结构均质化、信息密度失衡与高明度低饱和马卡龙配色缺乏灰度层级，以及如何拉出视觉重点。</span></p>
+          <div class="tag-list"><span class="tag">Paper Figures</span><span class="tag">Visualization</span><span class="tag">Color Theory</span><span class="tag"><span class="lang-en">15 comments</span><span class="lang-zh">15 条评论</span></span></div>
         </div>
       </div>
       <div class="note-row">
         <div class="note-date">2026-10-25</div>
         <div>
-          <a class="note-title" href="notes/kmeans-pca-vla-action-subspace.html">K-Means + PCA Analysis Works Surprisingly Well on VLA</a>
-          <p class="note-excerpt">Applying K-Means + PCA visualization separately to VLA video layers and action layers across four LIBERO-Goal tasks reveals clear task separation in video layers but overlapping cross-task activations in the action head.</p>
-          <div class="tag-list"><span class="tag">VLA</span><span class="tag">Action Subspace</span><span class="tag">K-Means</span><span class="tag">PCA</span></div>
+          <a class="note-title" href="notes/kmeans-pca-vla-action-subspace.html"><span class="lang-en">K-Means + PCA Analysis Works Surprisingly Well on VLA</span><span class="lang-zh">K-means+pca的分析对vla好有效！</span></a>
+          <p class="note-excerpt"><span class="lang-en">Applying K-Means + PCA visualization separately to VLA video layers and action layers across four LIBERO-Goal tasks reveals clear task separation in video layers but overlapping cross-task activations in the action head.</span><span class="lang-zh">模仿 K-means + PCA 可视化方法对 VLA 的 video 层与 action 层做对比分析，发现 video 层按任务清晰分离，而 action 头呈现跨任务重叠的激活空间。</span></p>
+          <div class="tag-list"><span class="tag">VLA</span><span class="tag">Action Subspace</span><span class="tag">K-Means</span><span class="tag"><span class="lang-en">13 comments</span><span class="lang-zh">13 条评论</span></span></div>
         </div>
       </div>
       <div class="note-row">
-        <div class="note-date">2026-08-18</div>
+        <div class="note-date">2026-10-21</div>
         <div>
-          <a class="note-title" href="notes/real-robot-vla-deployment-checklist.html">Real-Robot VLA Deployment Experience</a>
-          <p class="note-excerpt">Hands-on notes from deploying VLA policies on Piper robotic arms—covering the three-machine setup (training, inference, robot control), data collection, normalization checks, async inference, and debugging.</p>
-          <div class="tag-list"><span class="tag">Real-Robot</span><span class="tag">Piper</span><span class="tag">ROS</span><span class="tag">Async Inference</span></div>
-        </div>
-      </div>
-      <div class="note-row">
-        <div class="note-date">2026-08-04</div>
-        <div>
-          <a class="note-title" href="notes/long-horizon-vla-memory.html">Long-Horizon VLA and Memory</a>
-          <p class="note-excerpt">Why VLAs cannot simply copy 1M-token LLM context windows, and a personal summary of how 2024–2026 VLA papers construct pixel-level, latent, external, and structured memory.</p>
-          <div class="tag-list"><span class="tag">VLA</span><span class="tag">Memory</span><span class="tag">Long-Horizon</span><span class="tag">Latency</span></div>
-        </div>
-      </div>
-      <div class="note-row">
-        <div class="note-date">2026-06-29</div>
-        <div>
-          <a class="note-title" href="notes/beyond-libero-vla-benchmarks.html">After LIBERO Is Saturated, What Should VLA Benchmark Next?</a>
-          <p class="note-excerpt">With papers routinely reporting 98–100% on LIBERO, is the issue the benchmark or the models, why does everyone still use it, and what should VLA evaluation focus on next?</p>
-          <div class="tag-list"><span class="tag">LIBERO</span><span class="tag">LIBERO-PRO</span><span class="tag">Benchmarks</span><span class="tag">Evaluation</span></div>
+          <a class="note-title" href="notes/worldoracle-action-alignment-vs-physics.html"><span class="lang-en">Does Action Alignment Equal Physical Understanding? Notes on WorldOracle</span><span class="lang-zh">动作对齐等于物理理解吗？</span></a>
+          <p class="note-excerpt"><span class="lang-en">Reading WorldOracle (arXiv:2610.18826): why action-conditioned world models achieve high arm-trajectory alignment (89.4) yet fail at object motion (45.4) and physical state correctness (60.26).</span><span class="lang-zh">精读 WorldOracle（arXiv:2610.18826）：为什么动作条件世界模型能把机械臂轨迹对齐到 89.4，却对被操作物体对齐仅 45.4、物理状态正确性仅 60.26。</span></p>
+          <div class="tag-list"><span class="tag">ACWM</span><span class="tag">WorldOracle</span><span class="tag">Physical Understanding</span></div>
         </div>
       </div>
     </section>
 
     <section id="education" class="section">
       <div class="section-header">
-        <h2>Education &amp; Technical Background</h2>
+        <h2><span class="lang-en">Education &amp; Technical Background</span><span class="lang-zh">教育背景与技能</span></h2>
       </div>
       <div class="exp-item">
         <div class="exp-header">
-          <span class="exp-title">Xinjiang University</span>
-          <span class="exp-date">Sep 2025 – Jun 2029 (Expected)</span>
+          <span class="exp-title"><span class="lang-en">Xinjiang University</span><span class="lang-zh">新疆大学</span></span>
+          <span class="exp-date"><span class="lang-en">Sep 2025 – Jun 2029 (Expected)</span><span class="lang-zh">2025.09 – 2029.06（预计）</span></span>
         </div>
-        <div class="exp-sub">B.S. in Data Science and Big Data Technology · School of Mathematics and System Sciences</div>
-        <p style="margin:0.2rem 0 0;font-size:0.9rem;color:var(--text-muted);">Coursework &amp; Self-Study: Mathematical Analysis, Advanced Algebra, Stanford CS336, Dive into Deep Learning</p>
+        <div class="exp-sub"><span class="lang-en">B.S. in Data Science and Big Data Technology · School of Mathematics and System Sciences</span><span class="lang-zh">数学与系统科学学院 · 数据科学与大数据技术（本科）</span></div>
+        <p style="margin:0.2rem 0 0;font-size:0.9rem;color:var(--text-muted);"><span class="lang-en">Coursework &amp; Self-Study: Mathematical Analysis, Advanced Algebra, Stanford CS336, Dive into Deep Learning</span><span class="lang-zh">主修与自学课程：数学分析、高等代数、Stanford CS336、Dive into Deep Learning</span></p>
       </div>
       <ul class="exp-bullets" style="margin-top:0.85rem;">
-        <li><strong>Robotics &amp; Systems:</strong> ROS 1 / ROS 2, RViz2, LeRobot, RLinf, SocketCAN, ALOHA / Piper / YAM / SO-101 bring-up, HIL teleoperation, 3D-printed fixtures, STM32</li>
-        <li><strong>ML &amp; Infrastructure:</strong> Python, PyTorch, Distributed Training (DDP / DeepSpeed), Mechanistic Interpretability (Probing, Attribution, CKA), Linux / SSH Clusters, Git, Docker, LaTeX</li>
-        <li><strong>Technical Writing:</strong> 50+ embodied AI, VLA/WAM, and interpretability research notes published on RedNote (7,000+ likes &amp; bookmarks)</li>
+        <li><strong><span class="lang-en">Robotics &amp; Systems</span><span class="lang-zh">机器人系统</span>:</strong> <span class="lang-en">ROS 1 / ROS 2, RViz2, LeRobot, RLinf, SocketCAN, ALOHA / Piper / YAM / SO-101 bring-up, HIL teleoperation, 3D-printed fixtures, STM32</span><span class="lang-zh">ROS 1 / ROS 2、RViz2、LeRobot、RLinf、SocketCAN、ALOHA / Piper / YAM / SO-101 机械臂调试与 HIL 真机部署、3D 打印结构设计、STM32</span></li>
+        <li><strong><span class="lang-en">ML &amp; Infrastructure</span><span class="lang-zh">研究与工程</span>:</strong> <span class="lang-en">Python, PyTorch, Distributed Training (DDP / DeepSpeed), Mechanistic Interpretability (Probing, Attribution, CKA), Linux / SSH Clusters, Git, Docker, LaTeX</span><span class="lang-zh">Python、PyTorch、DDP / DeepSpeed 多卡分布式训练、表征可解释性分析（Probe / Attribution / CKA）、Linux / SSH 集群开发、Git、Docker、LaTeX</span></li>
+        <li><strong><span class="lang-en">Technical Writing</span><span class="lang-zh">技术输出</span>:</strong> <span class="lang-en">50+ embodied AI, VLA/WAM, and interpretability research notes published on RedNote (7,000+ likes &amp; bookmarks)</span><span class="lang-zh">在小红书持续撰写 50+ 篇 VLA、WAM、可解释性与真机部署笔记，累计获 7000+ 点赞与收藏</span></li>
       </ul>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; Xinjiang University</div>
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; <span class="lang-en">Xinjiang University</span><span class="lang-zh">新疆大学</span></div>
     <div>
-      <a href="mailto:wangfangchuan@stu.xju.edu.cn">Email</a> &middot;
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a> &middot;
       <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
-      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener">RedNote</a>
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener"><span class="lang-en">RedNote</span><span class="lang-zh">小红书</span></a>
     </div>
   </footer>
 </body>

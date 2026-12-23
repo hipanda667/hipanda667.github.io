@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Zero-dependency static site generator for hipanda667.github.io.
+"""Zero-dependency bilingual (EN / 中文) static site generator for hipanda667.github.io.
 
 Reads:
   - data/site.json
-  - content/notes/*.md
+  - data/note_comments.json (optional public RedNote discussion archive)
+  - content/notes/*.md (supports <!-- ZH_ORIGINAL --> separator for Chinese original text)
 
 Outputs:
   - index.html
@@ -17,19 +18,22 @@ from __future__ import annotations
 
 import html
 import json
-import os
 import re
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "site.json"
+COMMENTS_FILE = ROOT / "data" / "note_comments.json"
 NOTES_SRC = ROOT / "content" / "notes"
 NOTES_OUT = ROOT / "notes"
 
 
+def bi(en_html: str, zh_html: str, tag: str = "span") -> str:
+    return f'<{tag} class="lang-en">{en_html}</{tag}><{tag} class="lang-zh">{zh_html}</{tag}>'
+
+
 def parse_frontmatter(text: str) -> tuple[dict[str, Any], str]:
-    """Parse simple YAML-like frontmatter delimited by ---."""
     if not text.startswith("---\n"):
         return {}, text
     end = text.find("\n---\n", 4)
@@ -60,8 +64,6 @@ def parse_frontmatter(text: str) -> tuple[dict[str, Any], str]:
 
 
 def render_inline(text: str) -> str:
-    """Render inline Markdown while preserving KaTeX $...$ math expressions."""
-    # Protect inline code and math spans before escaping HTML
     placeholders: list[str] = []
 
     def hold(rendered: str) -> str:
@@ -69,19 +71,13 @@ def render_inline(text: str) -> str:
         placeholders.append(rendered)
         return f"\x00PH{idx}\x00"
 
-    # Inline code `...`
-    def repl_code(m: re.Match[str]) -> str:
-        return hold(f"<code>{html.escape(m.group(1))}</code>")
+    text = re.sub(r"`([^`]+)`", lambda m: hold(f"<code>{html.escape(m.group(1))}</code>"), text)
+    text = re.sub(
+        r"\$\$[^$]+\$\$|\$(?!\s)([^$\n]+?)(?<!\s)\$",
+        lambda m: hold(html.escape(m.group(0))),
+        text,
+    )
 
-    text = re.sub(r"`([^`]+)`", repl_code, text)
-
-    # Display/inline math $$...$$ or $...$
-    def repl_math(m: re.Match[str]) -> str:
-        return hold(html.escape(m.group(0)))
-
-    text = re.sub(r"\$\$[^$]+\$\$|\$(?!\s)([^$\n]+?)(?<!\s)\$", repl_math, text)
-
-    # Links [label](url)
     def repl_link(m: re.Match[str]) -> str:
         label = html.escape(m.group(1))
         url = html.escape(m.group(2), quote=True)
@@ -89,7 +85,6 @@ def render_inline(text: str) -> str:
         return hold(f'<a href="{url}"{extra}>{label}</a>')
 
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl_link, text)
-
     text = html.escape(text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", text)
@@ -100,21 +95,17 @@ def render_inline(text: str) -> str:
 
 
 def render_markdown(md: str) -> str:
-    """Convert clean academic Markdown (headings, lists, tables, blockquotes, math, code) to HTML."""
     lines = md.splitlines()
     out: list[str] = []
     i = 0
     n = len(lines)
 
     while i < n:
-        line = lines[i]
-        stripped = line.strip()
-
+        stripped = lines[i].strip()
         if not stripped:
             i += 1
             continue
 
-        # Fenced code block
         if stripped.startswith("```"):
             lang = stripped[3:].strip()
             code_lines: list[str] = []
@@ -127,13 +118,11 @@ def render_markdown(md: str) -> str:
             out.append(f"<pre><code{cls}>{html.escape(chr(10).join(code_lines))}</code></pre>")
             continue
 
-        # Display math block $$...$$ on its own line
         if stripped.startswith("$$") and stripped.endswith("$$") and len(stripped) > 4:
             out.append(f"<p>{html.escape(stripped)}</p>")
             i += 1
             continue
 
-        # Headings
         hm = re.match(r"^(#{1,4})\s+(.*)$", stripped)
         if hm:
             lvl = len(hm.group(1))
@@ -141,7 +130,6 @@ def render_markdown(md: str) -> str:
             i += 1
             continue
 
-        # Blockquote
         if stripped.startswith(">"):
             bq: list[str] = []
             while i < n and lines[i].strip().startswith(">"):
@@ -150,7 +138,6 @@ def render_markdown(md: str) -> str:
             out.append(f"<blockquote><p>{render_inline(' '.join(bq))}</p></blockquote>")
             continue
 
-        # Markdown Table
         if "|" in stripped and i + 1 < n and re.match(r"^\|?[\s:\-|]+\|?$", lines[i + 1].strip()):
             header_cells = [c.strip() for c in stripped.strip("|").split("|")]
             i += 2
@@ -166,27 +153,22 @@ def render_markdown(md: str) -> str:
             out.append(f"<table><thead><tr>{thead}</tr></thead><tbody>{tbody}</tbody></table>")
             continue
 
-        # Unordered list
         if re.match(r"^[-*]\s+", stripped):
             items: list[str] = []
             while i < n and re.match(r"^[-*]\s+", lines[i].strip()):
                 items.append(re.sub(r"^[-*]\s+", "", lines[i].strip()))
                 i += 1
-            li_html = "".join(f"<li>{render_inline(x)}</li>" for x in items)
-            out.append(f"<ul>{li_html}</ul>")
+            out.append("<ul>" + "".join(f"<li>{render_inline(x)}</li>" for x in items) + "</ul>")
             continue
 
-        # Ordered list
         if re.match(r"^\d+\.\s+", stripped):
             items = []
             while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
                 items.append(re.sub(r"^\d+\.\s+", "", lines[i].strip()))
                 i += 1
-            li_html = "".join(f"<li>{render_inline(x)}</li>" for x in items)
-            out.append(f"<ol>{li_html}</ol>")
+            out.append("<ol>" + "".join(f"<li>{render_inline(x)}</li>" for x in items) + "</ol>")
             continue
 
-        # Paragraph
         para: list[str] = []
         while (
             i < n
@@ -224,7 +206,7 @@ def page_shell(
         return ' class="active"' if active_nav == key else ""
 
     return f"""<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -241,12 +223,15 @@ def page_shell(
     <div class="nav-inner">
       <a class="site-brand" href="{prefix}index.html">{html.escape(site['site_title'])}<span class="cn-name">{html.escape(site['cn_name'])}</span></a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="{prefix}index.html#about"{nav_cls('about')}>About</a>
-        <a href="{prefix}index.html#publications"{nav_cls('publications')}>Publications</a>
-        <a href="{prefix}index.html#projects"{nav_cls('projects')}>Projects</a>
-        <a href="{prefix}notes/index.html"{nav_cls('notes')}>Research Notes</a>
-        <a href="{prefix}cv.html"{nav_cls('cv')}>CV</a>
-        <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        <a href="{prefix}index.html#about"{nav_cls('about')}>{bi('About', '关于')}</a>
+        <a href="{prefix}index.html#publications"{nav_cls('publications')}>{bi('Publications', '论文')}</a>
+        <a href="{prefix}index.html#projects"{nav_cls('projects')}>{bi('Projects', '项目')}</a>
+        <a href="{prefix}notes/index.html"{nav_cls('notes')}>{bi('Research Notes', '研究笔记')}</a>
+        <a href="{prefix}cv.html"{nav_cls('cv')}>{bi('CV', '简历')}</a>
+        <span class="nav-controls">
+          <button id="lang-toggle" class="lang-toggle" type="button">中文</button>
+          <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+        </span>
       </nav>
     </div>
   </header>
@@ -256,11 +241,11 @@ def page_shell(
   </main>
 
   <footer class="site-footer">
-    <div>&copy; 2026 {html.escape(site['site_title'])} ({html.escape(site['cn_name'])}) &middot; Xinjiang University</div>
+    <div>&copy; 2026 {html.escape(site['site_title'])} ({html.escape(site['cn_name'])}) &middot; {bi('Xinjiang University', '新疆大学')}</div>
     <div>
-      <a href="mailto:{html.escape(site['email'])}">Email</a> &middot;
+      <a href="mailto:{html.escape(site['email'])}">{bi('Email', '邮箱')}</a> &middot;
       <a href="{html.escape(site['github'])}" target="_blank" rel="noopener">GitHub</a> &middot;
-      <a href="{html.escape(site['xiaohongshu'])}" target="_blank" rel="noopener">RedNote</a>
+      <a href="{html.escape(site['xiaohongshu'])}" target="_blank" rel="noopener">{bi('RedNote', '小红书')}</a>
     </div>
   </footer>
 </body>
@@ -283,42 +268,132 @@ def load_notes() -> list[dict[str, Any]]:
     notes: list[dict[str, Any]] = []
     for md_path in sorted(NOTES_SRC.glob("*.md")):
         meta, body = parse_frontmatter(md_path.read_text(encoding="utf-8"))
+        if "<!-- ZH_ORIGINAL -->" in body:
+            en_md, zh_md = body.split("<!-- ZH_ORIGINAL -->", 1)
+        else:
+            en_md, zh_md = body, body
         slug = md_path.stem
         notes.append(
             {
                 "slug": slug,
+                "note_id": str(meta.get("note_id", "")),
                 "meta": meta,
-                "body_html": render_markdown(body),
+                "en_html": render_markdown(en_md.strip()),
+                "zh_html": render_markdown(zh_md.strip()),
                 "date": str(meta.get("date", "")),
                 "title": str(meta.get("title", slug)),
+                "title_zh": str(meta.get("title_zh", meta.get("source_title", meta.get("title", slug)))),
                 "subtitle": str(meta.get("subtitle", "")),
+                "subtitle_zh": str(meta.get("subtitle_zh", "小红书原文存档")),
                 "category": str(meta.get("category", "general")),
                 "category_label": str(meta.get("category_label", "Research Notes")),
+                "category_label_zh": str(meta.get("category_label_zh", "研究笔记")),
                 "tags": meta.get("tags", []),
-                "reading_time": str(meta.get("reading_time", "5 min read")),
+                "reading_time": str(meta.get("reading_time", "4 min read")),
                 "featured": bool(meta.get("featured", False)),
                 "source_title": str(meta.get("source_title", "")),
                 "source_url": str(meta.get("source_url", "")),
                 "excerpt": str(meta.get("excerpt", "")),
+                "excerpt_zh": str(meta.get("excerpt_zh", "")),
+                "likes": str(meta.get("likes", "")),
             }
         )
-    notes.sort(key=lambda x: x["date"], reverse=True)
+    notes.sort(key=lambda x: (x["date"], x["slug"]), reverse=True)
     return notes
 
 
-def build_home(site: dict[str, Any], notes: list[dict[str, Any]]) -> str:
-    bio_html = "\n".join(f"        <p>{p}</p>" for p in site["bio_paragraphs"])
+def render_comments_html(comments: list[dict[str, Any]], source_url: str) -> str:
+    total = sum(1 + len(c.get("sub_comments", [])) for c in comments)
+    header = f"""    <section class="comments-section" id="comments">
+      <div class="comments-header">
+        <h2>{bi('Comments &amp; Discussion', '评论区讨论')}</h2>
+        <span class="comments-count">{bi(f'{total} comments from RedNote', f'来自小红书原帖 · 共 {total} 条')}</span>
+      </div>"""
+
+    if not comments:
+        empty_link = (
+            f'<a href="{html.escape(source_url)}" target="_blank" rel="noopener">{bi("Join the discussion on RedNote", "前往小红书原帖留言")}</a>'
+            if source_url
+            else ""
+        )
+        return (
+            header
+            + f"""
+      <div class="comments-empty">
+        {bi('No comments archived from this post yet.', '该篇笔记暂无评论。')} {empty_link}
+      </div>
+    </section>"""
+        )
+
+    cards = []
+    for c in comments:
+        author = html.escape(c.get("author", "Reader"))
+        badge = f'<span class="author-badge">{bi("Author", "作者")}</span>' if c.get("is_author") else ""
+        t_str = html.escape(c.get("time", ""))
+        likes = c.get("likes", 0)
+        likes_html = f'<span class="comment-likes">&#9825; {likes}</span>' if likes else ""
+        content = html.escape(c.get("content", ""))
+
+        subs_html = ""
+        subs = c.get("sub_comments", [])
+        if subs:
+            sub_items = []
+            for s in subs:
+                s_author = html.escape(s.get("author", "Reader"))
+                s_badge = f'<span class="author-badge">{bi("Author", "作者")}</span>' if s.get("is_author") else ""
+                s_target = f' &rarr; {html.escape(s["reply_to"])}' if s.get("reply_to") else ""
+                s_time = html.escape(s.get("time", ""))
+                s_likes = s.get("likes", 0)
+                s_likes_html = f'<span class="comment-likes">&#9825; {s_likes}</span>' if s_likes else ""
+                s_content = html.escape(s.get("content", ""))
+                sub_items.append(
+                    f"""          <div class="sub-comment">
+            <div class="comment-meta">
+              <span class="comment-author">{s_author}</span>{s_badge}<span class="comment-time">{s_target}</span>
+              <span class="comment-time">{s_time}</span>
+              {s_likes_html}
+            </div>
+            <p class="comment-body">{s_content}</p>
+          </div>"""
+                )
+            subs_html = '\n        <div class="sub-comments">\n' + "\n".join(sub_items) + "\n        </div>"
+
+        cards.append(
+            f"""        <div class="comment-card">
+          <div class="comment-meta">
+            <span class="comment-author">{author}</span>{badge}
+            <span class="comment-time">{t_str}</span>
+            {likes_html}
+          </div>
+          <p class="comment-body">{content}</p>{subs_html}
+        </div>"""
+        )
+
+    footer_link = ""
+    if source_url:
+        footer_link = f"""
+      <p style="margin-top:0.9rem;font-size:0.84rem;color:var(--text-faint);">
+        <a href="{html.escape(source_url)}" target="_blank" rel="noopener">{bi('View full thread or reply on RedNote &rarr;', '前往小红书原帖查看完整讨论或回复 &rarr;')}</a>
+      </p>"""
+
+    return header + '\n      <div class="comment-list">\n' + "\n".join(cards) + "\n      </div>" + footer_link + "\n    </section>"
+
+
+def build_home(site: dict[str, Any], notes: list[dict[str, Any]], comments_map: dict[str, Any]) -> str:
+    bio_en = "\n".join(f"        <p>{p}</p>" for p in site["bio_paragraphs"])
+    bio_zh = "\n".join(f"        <p>{p}</p>" for p in site.get("bio_paragraphs_zh", site["bio_paragraphs"]))
+
     interests_html = "\n".join(
         f"""        <div class="interest-card">
-          <h3>{html.escape(it['title'])}</h3>
-          <p>{html.escape(it['desc'])}</p>
+          <h3>{bi(html.escape(it['title']), html.escape(it.get('title_zh', it['title'])))}</h3>
+          <p>{bi(html.escape(it['desc']), html.escape(it.get('desc_zh', it['desc'])))}</p>
         </div>"""
         for it in site["interests"]
     )
     news_html = "\n".join(
         f"""        <li>
           <span class="news-date">{html.escape(n['date'])}</span>
-          <span>{n['html']}</span>
+          <span>{bi(n['html'], n.get('html_zh', n['html']))}</span>
         </li>"""
         for n in site["news"]
     )
@@ -343,33 +418,35 @@ def build_home(site: dict[str, Any], notes: list[dict[str, Any]]) -> str:
             f"""      <article class="pub-item">
         <div class="pub-meta-top">
           <span class="venue-badge">{html.escape(p['venue'])}</span>
-          <span class="role-badge">{html.escape(p['role'])}</span>
+          <span class="role-badge">{bi(html.escape(p['role']), html.escape(p.get('role_zh', p['role'])))}</span>
         </div>
         <h3 class="pub-title">{html.escape(p['title'])}</h3>
         <p class="pub-authors">{format_authors(p['authors'])}</p>
-        <p class="pub-summary">{p['summary']}</p>
+        <p class="pub-summary">{bi(p['summary'], p.get('summary_zh', p['summary']))}</p>
         <div class="pub-actions">{' '.join(action_btns)}</div>
         {bib_html}
       </article>"""
         )
-    pubs_html = "\n".join(pubs_chunks)
 
     exp_chunks = []
     for e in site["experience"]:
-        bullets = "\n".join(f"          <li>{b}</li>" for b in e["bullets"])
+        bullets_en = "\n".join(f"          <li>{b}</li>" for b in e["bullets"])
+        bullets_zh = "\n".join(f"          <li>{b}</li>" for b in e.get("bullets_zh", e["bullets"]))
         exp_chunks.append(
             f"""      <div class="exp-item">
         <div class="exp-header">
-          <span class="exp-title">{html.escape(e['org'])}</span>
-          <span class="exp-date">{html.escape(e['period'])}</span>
+          <span class="exp-title">{bi(html.escape(e['org']), html.escape(e.get('org_zh', e['org'])))}</span>
+          <span class="exp-date">{bi(html.escape(e['period']), html.escape(e.get('period_zh', e['period'])))}</span>
         </div>
-        <div class="exp-sub">{html.escape(e['role'])}</div>
-        <ul class="exp-bullets">
-{bullets}
+        <div class="exp-sub">{bi(html.escape(e['role']), html.escape(e.get('role_zh', e['role'])))}</div>
+        <ul class="exp-bullets lang-en">
+{bullets_en}
+        </ul>
+        <ul class="exp-bullets lang-zh">
+{bullets_zh}
         </ul>
       </div>"""
         )
-    exp_html = "\n".join(exp_chunks)
 
     proj_chunks = []
     for pr in site["projects"]:
@@ -388,74 +465,81 @@ def build_home(site: dict[str, Any], notes: list[dict[str, Any]]) -> str:
             f"""      <article class="{cls}">
 {thumb_html}
         <div>
-          <h3>{html.escape(pr['title'])}</h3>
+          <h3>{bi(html.escape(pr['title']), html.escape(pr.get('title_zh', pr['title'])))}</h3>
           <div class="project-meta">{html.escape(pr['period'])} &middot; {html.escape(pr['stack'])}</div>
-          <p>{pr['desc']}</p>
+          <p>{bi(pr['desc'], pr.get('desc_zh', pr['desc']))}</p>
           <div class="pub-actions">{links_html}</div>
         </div>
       </article>"""
         )
-    proj_html = "\n".join(proj_chunks)
 
     featured_notes = [n for n in notes if n["featured"]][:6]
+    if len(featured_notes) < 6:
+        featured_notes = notes[:6]
     notes_rows = []
     for n in featured_notes:
-        tags_html = "".join(f'<span class="tag">{html.escape(t)}</span>' for t in n["tags"][:4])
+        c_list = comments_map.get(n["note_id"], [])
+        c_count = sum(1 + len(c.get("sub_comments", [])) for c in c_list)
+        c_tag = f'<span class="tag">{bi(f"{c_count} comments", f"{c_count} 条评论")}</span>' if c_count else ""
+        tags_html = "".join(f'<span class="tag">{html.escape(t)}</span>' for t in n["tags"][:3])
         notes_rows.append(
             f"""      <div class="note-row">
         <div class="note-date">{html.escape(n['date'])}</div>
         <div>
-          <a class="note-title" href="notes/{html.escape(n['slug'])}.html">{html.escape(n['title'])}</a>
-          <p class="note-excerpt">{html.escape(n['excerpt'])}</p>
-          <div class="tag-list">{tags_html}</div>
+          <a class="note-title" href="notes/{html.escape(n['slug'])}.html">{bi(html.escape(n['title']), html.escape(n['title_zh']))}</a>
+          <p class="note-excerpt">{bi(html.escape(n['excerpt']), html.escape(n['excerpt_zh'] or n['excerpt']))}</p>
+          <div class="tag-list">{tags_html}{c_tag}</div>
         </div>
       </div>"""
         )
-    notes_html = "\n".join(notes_rows)
 
     edu_chunks = []
     for ed in site["education"]:
         edu_chunks.append(
             f"""      <div class="exp-item">
         <div class="exp-header">
-          <span class="exp-title">{html.escape(ed['school'])}</span>
-          <span class="exp-date">{html.escape(ed['period'])}</span>
+          <span class="exp-title">{bi(html.escape(ed['school']), html.escape(ed.get('school_zh', ed['school'])))}</span>
+          <span class="exp-date">{bi(html.escape(ed['period']), html.escape(ed.get('period_zh', ed['period'])))}</span>
         </div>
-        <div class="exp-sub">{html.escape(ed['degree'])}</div>
-        <p style="margin:0.2rem 0 0;font-size:0.9rem;color:var(--text-muted);">{html.escape(ed['details'])}</p>
+        <div class="exp-sub">{bi(html.escape(ed['degree']), html.escape(ed.get('degree_zh', ed['degree'])))}</div>
+        <p style="margin:0.2rem 0 0;font-size:0.9rem;color:var(--text-muted);">{bi(html.escape(ed['details']), html.escape(ed.get('details_zh', ed['details'])))}</p>
       </div>"""
         )
-    edu_html = "\n".join(edu_chunks)
 
     skills_html = "\n".join(
-        f'        <li><strong>{html.escape(s["label"])}:</strong> {html.escape(s["value"])}</li>'
+        f'        <li><strong>{bi(html.escape(s["label"]), html.escape(s.get("label_zh", s["label"])))}:</strong> {bi(html.escape(s["value"]), html.escape(s.get("value_zh", s["value"])))}</li>'
         for s in site["skills"]
     )
 
     body = f"""    <section id="about" class="hero">
       <div class="hero-bio">
         <h1 class="hero-name">{html.escape(site['site_title'])}<span class="cn">{html.escape(site['cn_name'])}</span></h1>
-        <p class="hero-subtitle">{html.escape(site['affiliation'])}</p>
-{bio_html}
-        <div class="hero-callout">{site['callout']}</div>
+        <p class="hero-subtitle">{bi(html.escape(site['affiliation']), html.escape(site.get('affiliation_zh', site['affiliation'])))}</p>
+        <div class="lang-en">
+{bio_en}
+        </div>
+        <div class="lang-zh">
+{bio_zh}
+        </div>
+        <div class="hero-callout">{bi(site['callout'], site.get('callout_zh', site['callout']))}</div>
         <div class="hero-links">
-          <a class="pill-link" href="mailto:{html.escape(site['email'])}">Email</a>
-          <a class="pill-link" href="cv.html">Academic CV</a>
+          <a class="pill-link" href="mailto:{html.escape(site['email'])}">{bi('Email', '邮箱')}</a>
+          <a class="pill-link" href="cv.html">{bi('Academic CV', '学术简历')}</a>
           <a class="pill-link" href="{html.escape(site['github'])}" target="_blank" rel="noopener">GitHub</a>
           <a class="pill-link" href="{html.escape(site['arxiv_search'])}" target="_blank" rel="noopener">arXiv</a>
-          <a class="pill-link" href="notes/index.html">Research Notes</a>
-          <a class="pill-link" href="{html.escape(site['xiaohongshu'])}" target="_blank" rel="noopener">RedNote (CN)</a>
+          <a class="pill-link" href="notes/index.html">{bi('Research Notes', '研究笔记')}</a>
+          <a class="pill-link" href="{html.escape(site['xiaohongshu'])}" target="_blank" rel="noopener">{bi('RedNote (CN)', '小红书主页')}</a>
         </div>
       </div>
       <div class="hero-photo">
         <img src="{html.escape(site['avatar'])}" alt="{html.escape(site['site_title'])}">
-        <div class="caption">{html.escape(site['location'])}</div>
+        <div class="caption">{bi(html.escape(site['location']), html.escape(site.get('location_zh', site['location'])))}</div>
       </div>
     </section>
 
     <section class="section" style="margin-top:1.5rem;padding-top:1.3rem;">
       <div class="section-header">
-        <h2>Research Interests</h2>
+        <h2>{bi('Research Interests', '研究兴趣')}</h2>
       </div>
       <div class="interest-grid">
 {interests_html}
@@ -464,7 +548,7 @@ def build_home(site: dict[str, Any], notes: list[dict[str, Any]]) -> str:
 
     <section id="news" class="section">
       <div class="section-header">
-        <h2>News</h2>
+        <h2>{bi('News', '最新动态')}</h2>
       </div>
       <ul class="news-list">
 {news_html}
@@ -473,40 +557,40 @@ def build_home(site: dict[str, Any], notes: list[dict[str, Any]]) -> str:
 
     <section id="publications" class="section">
       <div class="section-header">
-        <h2>Publications &amp; Preprints</h2>
+        <h2>{bi('Publications &amp; Preprints', '论文与预印本')}</h2>
       </div>
-{pubs_html}
-      <p style="font-size:0.84rem;color:var(--text-faint);margin-top:0.4rem;">* denotes equal contribution.</p>
+{chr(10).join(pubs_chunks)}
+      <p style="font-size:0.84rem;color:var(--text-faint);margin-top:0.4rem;">{bi('* denotes equal contribution.', '* 表示共同第一作者。')}</p>
     </section>
 
     <section id="experience" class="section">
       <div class="section-header">
-        <h2>Research Experience</h2>
+        <h2>{bi('Research Experience', '科研与实习经历')}</h2>
       </div>
-{exp_html}
+{chr(10).join(exp_chunks)}
     </section>
 
     <section id="projects" class="section">
       <div class="section-header">
-        <h2>Selected Open-Source &amp; Engineering Projects</h2>
-        <a class="section-more" href="{html.escape(site['github'])}" target="_blank" rel="noopener">All repositories &rarr;</a>
+        <h2>{bi('Selected Open-Source &amp; Engineering Projects', '代表性开源与工程项目')}</h2>
+        <a class="section-more" href="{html.escape(site['github'])}" target="_blank" rel="noopener">{bi('All repositories &rarr;', '全部仓库 &rarr;')}</a>
       </div>
-{proj_html}
+{chr(10).join(proj_chunks)}
     </section>
 
     <section id="notes" class="section">
       <div class="section-header">
-        <h2>Selected Research Notes</h2>
-        <a class="section-more" href="notes/index.html">View all {len(notes)} notes &rarr;</a>
+        <h2>{bi('Selected Research Notes', '精选研究笔记')}</h2>
+        <a class="section-more" href="notes/index.html">{bi(f'View all {len(notes)} notes &rarr;', f'查看全部 {len(notes)} 篇笔记 &rarr;')}</a>
       </div>
-{notes_html}
+{chr(10).join(notes_rows)}
     </section>
 
     <section id="education" class="section">
       <div class="section-header">
-        <h2>Education &amp; Technical Background</h2>
+        <h2>{bi('Education &amp; Technical Background', '教育背景与技能')}</h2>
       </div>
-{edu_html}
+{chr(10).join(edu_chunks)}
       <ul class="exp-bullets" style="margin-top:0.85rem;">
 {skills_html}
       </ul>
@@ -523,39 +607,44 @@ def build_home(site: dict[str, Any], notes: list[dict[str, Any]]) -> str:
     )
 
 
-def build_notes_index(site: dict[str, Any], notes: list[dict[str, Any]]) -> str:
+def build_notes_index(site: dict[str, Any], notes: list[dict[str, Any]], comments_map: dict[str, Any]) -> str:
     categories = [
-        ("all", f"All ({len(notes)})"),
-        ("interpretability", "Interpretability & Representations"),
-        ("wam", "World-Action Models"),
-        ("systems", "Benchmarks & Real-Robot Systems"),
+        ("all", f"All ({len(notes)})", f"全部 ({len(notes)})"),
+        ("interpretability", "Interpretability & Representations", "可解释性与表征"),
+        ("wam", "World-Action Models", "世界动作模型 (WAM)"),
+        ("systems", "Benchmarks & Real-Robot Systems", "基准与真机系统"),
+        ("reflections", "Research Reflections", "科研随笔与工具"),
     ]
     filter_btns = "\n".join(
-        f'        <button class="filter-btn{" active" if k == "all" else ""}" type="button" data-filter="{k}">{html.escape(label)}</button>'
-        for k, label in categories
+        f'        <button class="filter-btn{" active" if k == "all" else ""}" type="button" data-filter="{k}">{bi(html.escape(en_l), html.escape(zh_l))}</button>'
+        for k, en_l, zh_l in categories
     )
 
     rows = []
     for n in notes:
-        tags_html = "".join(f'<span class="tag">{html.escape(t)}</span>' for t in n["tags"])
+        c_list = comments_map.get(n["note_id"], [])
+        c_count = sum(1 + len(c.get("sub_comments", [])) for c in c_list)
+        c_tag = f'<span class="tag">{bi(f"{c_count} comments", f"{c_count} 条评论")}</span>' if c_count else ""
+        tags_html = "".join(f'<span class="tag">{html.escape(t)}</span>' for t in n["tags"][:4])
         rows.append(
             f"""      <article class="note-row" data-category="{html.escape(n['category'])}">
         <div class="note-date">{html.escape(n['date'])}</div>
         <div>
-          <a class="note-title" href="{html.escape(n['slug'])}.html">{html.escape(n['title'])}</a>
-          <p class="note-excerpt">{html.escape(n['excerpt'])}</p>
+          <a class="note-title" href="{html.escape(n['slug'])}.html">{bi(html.escape(n['title']), html.escape(n['title_zh']))}</a>
+          <p class="note-excerpt">{bi(html.escape(n['excerpt']), html.escape(n['excerpt_zh'] or n['excerpt']))}</p>
           <div class="tag-list">
-            <span class="tag" style="color:var(--accent);font-weight:550;">{html.escape(n['category_label'])}</span>
+            <span class="tag" style="color:var(--accent);font-weight:550;">{bi(html.escape(n['category_label']), html.escape(n['category_label_zh']))}</span>
             {tags_html}
+            {c_tag}
           </div>
         </div>
       </article>"""
         )
 
     body = f"""    <section class="article-header" style="margin-bottom:1.5rem;">
-      <div class="article-kicker">Research Notes &amp; Deep Dives</div>
-      <h1 class="article-title">Embodied AI, VLA/WAM &amp; Interpretability Notes</h1>
-      <p class="article-subtitle">English direct translations of my Chinese embodied AI, VLA/WAM, interpretability, and real-robot notes originally published on <a href="{html.escape(site['xiaohongshu'])}" target="_blank" rel="noopener">RedNote</a>.</p>
+      <div class="article-kicker">{bi('Research Notes &amp; RedNote Archive', '研究笔记与小红书原文归档')}</div>
+      <h1 class="article-title">{bi('Embodied AI, VLA/WAM &amp; Interpretability Notes', '具身智能、VLA/WAM 与可解释性笔记')}</h1>
+      <p class="article-subtitle">{bi(f'Direct English translations and original Chinese texts of my recent non-promotional notes from <a href="{html.escape(site["xiaohongshu"])}" target="_blank" rel="noopener">RedNote</a>, including archived reader discussions.', f'收录我近期在 <a href="{html.escape(site["xiaohongshu"])}" target="_blank" rel="noopener">小红书</a> 发布的 20 篇非广告原创技术笔记（中文版保留原文，英文版为忠实直译，文末附原帖评论区讨论）。')}</p>
     </section>
 
     <div class="filter-bar" role="tablist" aria-label="Filter notes by topic">
@@ -568,7 +657,7 @@ def build_notes_index(site: dict[str, Any], notes: list[dict[str, Any]]) -> str:
 
     return page_shell(
         title=f"Research Notes — {site['site_title']}",
-        description="Research notes on VLA, World-Action Models, mechanistic interpretability, and real-robot deployment.",
+        description="Bilingual research notes on VLA, World-Action Models, mechanistic interpretability, and real-robot deployment.",
         active_nav="notes",
         body_html=body,
         site=site,
@@ -577,33 +666,43 @@ def build_notes_index(site: dict[str, Any], notes: list[dict[str, Any]]) -> str:
     )
 
 
-def build_note_page(site: dict[str, Any], note: dict[str, Any]) -> str:
+def build_note_page(site: dict[str, Any], note: dict[str, Any], comments: list[dict[str, Any]]) -> str:
     tags_html = "".join(f'<span class="tag">{html.escape(t)}</span>' for t in note["tags"])
     source_html = ""
     if note["source_url"]:
         source_html = f"""    <aside class="source-box">
-      <strong>Original Chinese Post:</strong> Directly translated from my RedNote post
-      <a href="{html.escape(note['source_url'])}" target="_blank" rel="noopener">&ldquo;{html.escape(note['source_title'])}&rdquo;</a>.
+      {bi(
+          f'<strong>Original Chinese Post:</strong> Directly translated from my RedNote post <a href="{html.escape(note["source_url"])}" target="_blank" rel="noopener">&ldquo;{html.escape(note["source_title"])}&rdquo;</a>. Click <strong>中文</strong> in the top bar to read the exact Chinese original.',
+          f'<strong>小红书原帖：</strong> 中文版保留我在小红书发布的原文 <a href="{html.escape(note["source_url"])}" target="_blank" rel="noopener">《{html.escape(note["source_title"])}》</a>，点击顶部 <strong>EN</strong> 可切换英文直译版。'
+      )}
     </aside>"""
 
-    body = f"""    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; Back to Research Notes</a></p>
+    comments_html = render_comments_html(comments, note["source_url"])
+    likes_meta = f'<span>&#9825; {html.escape(note["likes"])}</span>' if note["likes"] else ""
+
+    body = f"""    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; {bi('Back to Research Notes', '返回全部研究笔记')}</a></p>
     <article>
       <header class="article-header">
-        <div class="article-kicker">{html.escape(note['category_label'])}</div>
-        <h1 class="article-title">{html.escape(note['title'])}</h1>
-        <p class="article-subtitle">{html.escape(note['subtitle'])}</p>
+        <div class="article-kicker">{bi(html.escape(note['category_label']), html.escape(note['category_label_zh']))}</div>
+        <h1 class="article-title">{bi(html.escape(note['title']), html.escape(note['title_zh']))}</h1>
+        <p class="article-subtitle">{bi(html.escape(note['subtitle']), html.escape(note['subtitle_zh']))}</p>
         <div class="article-meta">
           <span>{html.escape(note['date'])}</span>
           <span>{html.escape(note['reading_time'])}</span>
-          <span>Fangchuan Wang</span>
+          <span>{bi('Fangchuan Wang', '王方川 (33)')}</span>
+          {likes_meta}
         </div>
         <div class="tag-list" style="margin-top:0.75rem;">{tags_html}</div>
       </header>
-      <div class="prose">
-{note['body_html']}
+      <div class="prose lang-en">
+{note['en_html']}
+      </div>
+      <div class="prose lang-zh">
+{note['zh_html']}
       </div>
 {source_html}
-    </article>"""
+    </article>
+{comments_html}"""
 
     return page_shell(
         title=f"{note['title']} — {site['site_title']}",
@@ -619,7 +718,7 @@ def build_note_page(site: dict[str, Any], note: dict[str, Any]) -> str:
 def build_cv(site: dict[str, Any]) -> str:
     pubs = "\n".join(
         f"""        <li>
-          <strong>{html.escape(p['title'])}</strong> ({html.escape(p['role'])}, {html.escape(p['venue'])}).<br>
+          <strong>{html.escape(p['title'])}</strong> ({bi(html.escape(p['role']), html.escape(p.get('role_zh', p['role'])))}, {html.escape(p['venue'])}).<br>
           <span style="color:var(--text-muted);font-size:0.9rem;">{format_authors(p['authors'])}</span>
         </li>"""
         for p in site["publications"]
@@ -627,40 +726,39 @@ def build_cv(site: dict[str, Any]) -> str:
     exp = "\n".join(
         f"""      <div class="exp-item">
         <div class="exp-header">
-          <span class="exp-title">{html.escape(e['org'])}</span>
-          <span class="exp-date">{html.escape(e['period'])}</span>
+          <span class="exp-title">{bi(html.escape(e['org']), html.escape(e.get('org_zh', e['org'])))}</span>
+          <span class="exp-date">{bi(html.escape(e['period']), html.escape(e.get('period_zh', e['period'])))}</span>
         </div>
-        <div class="exp-sub">{html.escape(e['role'])}</div>
-        <ul class="exp-bullets">
-          {"".join(f"<li>{b}</li>" for b in e["bullets"])}
-        </ul>
+        <div class="exp-sub">{bi(html.escape(e['role']), html.escape(e.get('role_zh', e['role'])))}</div>
+        <ul class="exp-bullets lang-en">{"".join(f"<li>{b}</li>" for b in e["bullets"])}</ul>
+        <ul class="exp-bullets lang-zh">{"".join(f"<li>{b}</li>" for b in e.get("bullets_zh", e["bullets"]))}</ul>
       </div>"""
         for e in site["experience"]
     )
     projs = "\n".join(
         f"""      <div class="exp-item">
         <div class="exp-header">
-          <span class="exp-title">{html.escape(pr['title'])}</span>
+          <span class="exp-title">{bi(html.escape(pr['title']), html.escape(pr.get('title_zh', pr['title'])))}</span>
           <span class="exp-date">{html.escape(pr['period'])}</span>
         </div>
         <div class="exp-sub">{html.escape(pr['stack'])}</div>
-        <p style="margin:0.2rem 0 0;font-size:0.91rem;">{pr['desc']}</p>
+        <p style="margin:0.2rem 0 0;font-size:0.91rem;">{bi(pr['desc'], pr.get('desc_zh', pr['desc']))}</p>
       </div>"""
         for pr in site["projects"]
     )
     edu = "\n".join(
         f"""      <div class="exp-item">
         <div class="exp-header">
-          <span class="exp-title">{html.escape(ed['school'])}</span>
-          <span class="exp-date">{html.escape(ed['period'])}</span>
+          <span class="exp-title">{bi(html.escape(ed['school']), html.escape(ed.get('school_zh', ed['school'])))}</span>
+          <span class="exp-date">{bi(html.escape(ed['period']), html.escape(ed.get('period_zh', ed['period'])))}</span>
         </div>
-        <div class="exp-sub">{html.escape(ed['degree'])}</div>
-        <p style="margin:0.2rem 0 0;font-size:0.91rem;">{html.escape(ed['details'])}</p>
+        <div class="exp-sub">{bi(html.escape(ed['degree']), html.escape(ed.get('degree_zh', ed['degree'])))}</div>
+        <p style="margin:0.2rem 0 0;font-size:0.91rem;">{bi(html.escape(ed['details']), html.escape(ed.get('details_zh', ed['details'])))}</p>
       </div>"""
         for ed in site["education"]
     )
     skills = "\n".join(
-        f'        <li><strong>{html.escape(s["label"])}:</strong> {html.escape(s["value"])}</li>'
+        f'        <li><strong>{bi(html.escape(s["label"]), html.escape(s.get("label_zh", s["label"])))}:</strong> {bi(html.escape(s["value"]), html.escape(s.get("value_zh", s["value"])))}</li>'
         for s in site["skills"]
     )
 
@@ -673,33 +771,33 @@ def build_cv(site: dict[str, Any]) -> str:
           <a href="{html.escape(site['url'])}">hipanda667.github.io</a>
         </p>
       </div>
-      <button class="pill-link no-print" type="button" onclick="window.print()">Print / Save PDF</button>
+      <button class="pill-link no-print" type="button" onclick="window.print()">{bi('Print / Save PDF', '打印 / 导出 PDF')}</button>
     </div>
 
     <section class="section" style="margin-top:1.5rem;">
-      <div class="section-header"><h2>Education</h2></div>
+      <div class="section-header"><h2>{bi('Education', '教育背景')}</h2></div>
 {edu}
     </section>
 
     <section class="section">
-      <div class="section-header"><h2>Publications &amp; Preprints</h2></div>
+      <div class="section-header"><h2>{bi('Publications &amp; Preprints', '论文与预印本')}</h2></div>
       <ol class="exp-bullets">
 {pubs}
       </ol>
     </section>
 
     <section class="section">
-      <div class="section-header"><h2>Research Experience</h2></div>
+      <div class="section-header"><h2>{bi('Research Experience', '科研与实习经历')}</h2></div>
 {exp}
     </section>
 
     <section class="section">
-      <div class="section-header"><h2>Selected Projects</h2></div>
+      <div class="section-header"><h2>{bi('Selected Projects', '代表性项目')}</h2></div>
 {projs}
     </section>
 
     <section class="section">
-      <div class="section-header"><h2>Skills &amp; Community Output</h2></div>
+      <div class="section-header"><h2>{bi('Skills &amp; Community Output', '技能与技术输出')}</h2></div>
       <ul class="exp-bullets">
 {skills}
       </ul>
@@ -718,19 +816,26 @@ def build_cv(site: dict[str, Any]) -> str:
 
 def main() -> None:
     site = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    comments_map = json.loads(COMMENTS_FILE.read_text(encoding="utf-8")) if COMMENTS_FILE.exists() else {}
     notes = load_notes()
 
     NOTES_OUT.mkdir(parents=True, exist_ok=True)
+    # Remove stale note htmls
+    valid_htmls = {"index.html"} | {f"{n['slug']}.html" for n in notes}
+    for existing in NOTES_OUT.glob("*.html"):
+        if existing.name not in valid_htmls:
+            existing.unlink()
+
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
-    (ROOT / "index.html").write_text(build_home(site, notes), encoding="utf-8")
-    (NOTES_OUT / "index.html").write_text(build_notes_index(site, notes), encoding="utf-8")
+    (ROOT / "index.html").write_text(build_home(site, notes, comments_map), encoding="utf-8")
+    (NOTES_OUT / "index.html").write_text(build_notes_index(site, notes, comments_map), encoding="utf-8")
     (ROOT / "cv.html").write_text(build_cv(site), encoding="utf-8")
 
     for note in notes:
         out_file = NOTES_OUT / f"{note['slug']}.html"
-        out_file.write_text(build_note_page(site, note), encoding="utf-8")
+        out_file.write_text(build_note_page(site, note, comments_map.get(note["note_id"], [])), encoding="utf-8")
 
-    print(f"Built index.html, cv.html, notes/index.html, and {len(notes)} research note pages.")
+    print(f"Built bilingual index.html, cv.html, notes/index.html, and {len(notes)} research note pages.")
 
 
 if __name__ == "__main__":
