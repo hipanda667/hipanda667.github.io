@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Robot VLA Deployment Experience — Fangchuan Wang</title>
+  <meta name="description" content="Hands-on notes from deploying VLA policies on Piper robotic arms—covering the three-machine setup (training, inference, robot control), data collection, normalization checks, async inference, and debugging.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="site-brand" href="../index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../notes/index.html" class="active">Research Notes</a>
+        <a href="../cv.html">CV</a>
+        <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; Back to Research Notes</a></p>
+    <article>
+      <header class="article-header">
+        <div class="article-kicker">Benchmarks &amp; Real-Robot Systems</div>
+        <h1 class="article-title">Real-Robot VLA Deployment Experience</h1>
+        <p class="article-subtitle">Direct translation of my original Chinese note: VLA的真机部署经验</p>
+        <div class="article-meta">
+          <span>2026-08-18</span>
+          <span>5 min read</span>
+          <span>Fangchuan Wang</span>
+        </div>
+        <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">Real-Robot</span><span class="tag">Piper</span><span class="tag">ROS</span><span class="tag">Async Inference</span><span class="tag">Deployment</span><span class="tag">VLA</span></div>
+      </header>
+      <div class="prose">
+<p>This is a personal summary of my real-robot deployment experience covering SFT data collection, model training, and real-robot serving. So far I have worked mainly with <strong>Piper</strong> arms; I will update this as I gain more hardware experience.</p>
+<p>In most real-robot deployments, training and inference are separated. To keep things clear, I split the setup into three machines:</p>
+<ul><li><strong>Training machine:</strong> trains the model.</li><li><strong>Inference machine:</strong> serves the trained weights (Server).</li><li><strong>Control / operation machine:</strong> runs ROS and controls the arm (Client).</li></ul>
+<p>A full real-robot workflow builds on a policy (existing, reproduced, or modified), then connects Server and Client across three stages: <strong>Data Collection $\rightarrow$ Training $\rightarrow$ Inference &amp; Deployment</strong>.</p>
+<h2>1. Data Collection (Control Machine)</h2>
+<p>If you are setting up a brand-new arm from scratch:</p>
+<ol><li><strong>Verify CAN communication first before touching ROS.</strong> Loose wires or hardware issues happen often; use a simple script to confirm the arm connects reliably before bringing up ROS (ROS 1 or ROS 2 both work similarly here).</li><li><strong>Verify camera connections.</strong> A powered USB hub lets a single laptop connect cameras and CAN adapters simultaneously (though a desktop/workstation is preferable over a laptop).</li><li><strong>Set up ROS communication</strong> so both collection and inference client share the same ROS interface.</li><li><strong>Write or adopt a recording script.</strong> Define your task, data format, and collection procedure clearly upfront. I used a dual-arm <strong>Cobot Magic</strong> setup recording <strong>HDF5</strong>. If you already know which policy codebase you will train on, record directly in its native format to avoid extra format conversions.</li></ol>
+<p><strong>Dataset scale:</strong> Roughly <code>90–120</code> trajectories for complex long-horizon tasks, and <code>30–60</code> for simpler tasks. Keep demonstrations diverse—collecting lots of nearly identical trajectories adds little value.</p>
+<p><strong>Piper tip:</strong> Piper supports master and slave modes. Master mode has gravity compensation so you can drag-teach smoothly; slave mode is near unpowered. Double-clicking the teach button enters/exits teach mode to replay your dragged trajectory.</p>
+<h2>2. Training Machine</h2>
+<ol><li><strong>Inspect data before training:</strong> Write a quick script to filter out corrupted/garbage episodes, incomplete rollouts, or long static pauses.</li><li><strong>Enforce exact observation/action parity</strong> between collection and training.</li><li><strong>Verify computed <code>norm_stats</code>:</strong> Prefer the baseline repository&#x27;s original normalization script; if you implement it yourself, double-check the stats so training doesn&#x27;t collapse.</li><li><strong>Keep training and inference in the same repo whenever possible</strong> to avoid version/config conflicts. For custom models, reuse the server from your simulation/baseline repo or integrate into deployment frameworks like <code>RLinf</code> or <code>OpenPI</code>; for reproducing/fine-tuning large baselines like $\pi_{0.5}$, using the official train+infer stack directly is usually cleanest.</li></ol>
+<h2>3. Inference Machine (Server)</h2>
+<ol><li>Run the inference server from the training repository on a fixed port so the client can continuously query it, keeping the server–client contract crystal clear.</li><li><strong>Decide synchronous vs. asynchronous inference:</strong> For asynchronous inference, you can adopt an existing open-source implementation (such as LeRobot) or write your own—remembering to update client and server together.</li><li><strong>Tune action horizon and published chunk length:</strong> Among <code>10</code>, <code>16</code>, and <code>25</code> that I tested, <code>16</code> felt best.</li><li><strong>Smoothness:</strong> Adding <strong>RTC</strong> or interpolation smoothing makes motion noticeably smoother (mostly implemented on the client side, aligned with the server).</li></ol>
+<h2>4. Control Machine (Client)</h2>
+<ol><li><strong>Dry-run 5–10 steps before full rollout</strong> to inspect whether predicted chunks contain sudden jumps or anomalies.</li><li><strong>Add safety guards</strong> (joint/velocity limits) to prevent the arm from hurting anyone.</li><li>In my setup, the client directly publishes the absolute positions returned by the server without extra coordinate transforms.</li><li>For control-frequency trade-offs, NVIDIA&#x27;s paper <em>How Fast Can I Run My VLA?</em> (<code>arXiv:2602.18397</code>) is a great read: practical VLA execution typically spans <code>10–100 Hz</code>, and <code>25–30 Hz</code> already works very well in my experiments. Add per-stage timing logs on the client to spot abnormal latency spikes—though the biggest latency chunk is usually policy forward inference itself.</li></ol>
+<p>Get the full end-to-end loop working reliably first, then optimize the details.</p>
+      </div>
+    <aside class="source-box">
+      <strong>Original Chinese Post:</strong> Directly translated from my RedNote post
+      <a href="https://www.xiaohongshu.com/explore/6a84369d0000000005028699" target="_blank" rel="noopener">&ldquo;VLA的真机部署经验&rdquo;</a>.
+    </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; Xinjiang University</div>
+    <div>
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn">Email</a> &middot;
+      <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener">RedNote</a>
+    </div>
+  </footer>
+</body>
+</html>

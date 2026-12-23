@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interpretability Analysis Methods for VLA — Fangchuan Wang</title>
+  <meta name="description" content="A walkthrough of common representation analysis methods used in VLA interpretability—PCA, Linear Probe, CKA, and t-SNE—covering how they work, when to use them, and what they can and cannot show.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="site-brand" href="../index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../notes/index.html" class="active">Research Notes</a>
+        <a href="../cv.html">CV</a>
+        <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; Back to Research Notes</a></p>
+    <article>
+      <header class="article-header">
+        <div class="article-kicker">Interpretability &amp; Representations</div>
+        <h1 class="article-title">Interpretability Analysis Methods for VLA</h1>
+        <p class="article-subtitle">Direct translation of my original Chinese note: VLA的可解释性分析方法</p>
+        <div class="article-meta">
+          <span>2026-12-03</span>
+          <span>6 min read</span>
+          <span>Fangchuan Wang</span>
+        </div>
+        <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">VLA</span><span class="tag">Interpretability</span><span class="tag">PCA</span><span class="tag">Linear Probe</span><span class="tag">CKA</span><span class="tag">t-SNE</span></div>
+      </header>
+      <div class="prose">
+<h2>Intro</h2>
+<p>VLA interpretability is a relatively niche direction with only a handful of accepted papers so far. Most works adopt representation analysis and intervention methods previously used in LLMs to do interpretability analysis. This kind of work tends to make relatively strong claims and can provide guidance for subsequent VLA model design. (Though honestly, with the arrival of agentic approaches, maybe interpreting VLAs that haven&#x27;t had a fundamental paradigm breakthrough won&#x27;t matter as much—still, I really love interpretability and action representations!)</p>
+<p>I plan to split this series into two parts: this first part summarizes common analysis methods—how they are used, in what situations, what phenomena they output, and what they can explain. The second part will cover concrete empirical proofs and key takeaways from existing papers (mostly accepted ones), including both observational and interventional findings.</p>
+<p>This is a study summary based on methods I have studied and partially reproduced; corrections are welcome.</p>
+<h2>1. PCA</h2>
+<p>A classic method in machine learning that can be used not only for preliminary analysis, but also directly as part of method design (such as RALI in IQA, or W2A compressing future representations). Its main role is dimensionality reduction, usually combined with other methods, and it only requires model activations/parameters.</p>
+<p>Examples:</p>
+<ul><li><code>arXiv:2609.23369</code> reduces representations from different vision encoders to a unified dimension and combines this with linear probes to analyze which encoder features contain more action information.</li><li><code>arXiv:2611.02600</code> compresses WAM future predictions into a low-dimensional subspace for the action model.</li></ul>
+<p><strong>Core idea:</strong> Find a projection vector onto which the centered data $X_c$ has maximum variance. Writing the covariance matrix as $C$, this becomes a quadratic optimization problem:</p>
+<p>$$\mathrm{Var}(z) = \frac{1}{N - 1} w^\top X_c^\top X_c w = w^\top C w$$</p>
+<p>By Lagrange multipliers, the largest eigenvalue corresponds to the maximum variance, and decomposing by top eigenvalues reduces the data to the target dimension.</p>
+<p><strong>Usage:</strong></p>
+<ol><li><strong>2D / 3D visualization:</strong> For example, in my earlier K-Means + PCA experiment (<code>VideoPost, layer 14</code>, $K=4$ on <em>Open drawer</em>, <em>Push plate</em>, <em>Bowl on plate</em>, <em>Bottle on rack</em>; <code>PC1</code> 12.7%, <code>PC2</code> 12.2%), task semantics separate quite clearly.</li><li><strong>Feature compression and layer collapse:</strong> Using cumulative explained variance to observe different degrees of representation collapse across layers.</li></ol>
+<p>However, PCA finds directions of <strong>largest data variance</strong>, which are not necessarily directions with clear <strong>physical semantics</strong>. For instance, changes in background, lighting, or initial robot pose may carry large variance, whereas gripper-closing information that actually determines grasp success may live in low-variance directions. Because of this, people currently prefer nonlinear dimensionality reduction like t-SNE for analysis.</p>
+<h2>2. Linear Probe</h2>
+<p>The most basic and straightforward method. Essentially, you train a simple linear model to test whether certain features contain specific information—i.e., whether that information can be extracted. Because of this, it requires supervised data and labels (if labels aren&#x27;t readily available, you can construct auxiliary ones).</p>
+<p><strong>Example:</strong> In my own paper <strong>RelayWAM</strong> (<code>arXiv:2611.22994</code>), we used linear probing to show that as Video DiT depth increases, more future information is written into the representations (higher Future $R^2$ with future supervision vs. action-only). At the same time, using reverse probing, we showed that as depth increases, the action space becomes less sensitive to that future information.</p>
+<p>Linear probing has many great variants and categories (enough for a separate post). Common outputs include $R^2$ curves and scatter projections—such as projecting Llama-2-70B layer-50 activations onto learned spatial/temporal linear probe directions (e.g., Spearman $r = 0.925$ / $0.863$ for historical dates and world maps).</p>
+<h2>3. CKA</h2>
+<p>Here the target shifts to comparing <strong>two different representation spaces</strong> (whereas PCA analyzes a single space). CKA is suitable for investigating whether representations across different models or layers are similar, and how representations are shaped—even when the two spaces have <strong>different dimensions</strong>.</p>
+<p><strong>Example:</strong> EMNLP 2026 <code>VLA-Trace</code> (<code>arXiv:2605.30117</code>) uses it to measure similarity between vision and text representation spaces.</p>
+<p>Cosine similarity is commonly used to compare vectors, but in high-dimensional spaces cosine similarity can get compressed and sensitive; CKA is often clearer.</p>
+<p><strong>Principle:</strong> Given two centered spaces $X \in \mathbb{R}^{N \times D_1}$ and $Y \in \mathbb{R}^{N \times D_2}$, construct their $N \times N$ Gram matrices $K = X X^\top$ and $L = Y Y^\top$ (both become $N \times N$, which is why CKA works across different feature dimensions). Flattening the two centered relational matrices and taking their inner product yields the Hilbert-Schmidt Independence Criterion $\mathrm{Tr}(K_c L_c)$. Written in terms of covariance matrices:</p>
+<p>$$\mathrm{CKA}(X, Y) = \frac{\| C_{XY} \|_F^2}{\| C_{XX} \|_F \, \| C_{YY} \|_F}$$</p>
+<p>Notice that this shares a property with PCA: <strong>Linear CKA</strong> is also easily dominated by high-variance principal components. If you analyze scenes with strong background variance, two representations may look very similar while ignoring action features. Just like moving from linear PCA to t-SNE, you can switch from linear kernel $K = X X^\top$ to <strong>RBF CKA</strong> using $K_{ij} = \exp(-\|x_i - x_j\|^2 / 2\sigma^2)$.</p>
+<p><strong>How to use:</strong></p>
+<ol><li>Comparing different modalities (e.g., video vs. action).</li><li>Comparing representations across layers, across tasks, or across training stages.</li></ol>
+<h2>4. t-SNE</h2>
+<p>In VLA / WAM interpretability, t-SNE appears to be used more frequently than PCA.</p>
+<p><strong>Principle:</strong> Given a high-dimensional space $X \in \mathbb{R}^{N \times D}$, we want a low-dimensional embedding $Y \in \mathbb{R}^{N \times 2}$. Similar in spirit to CKA, instead of analyzing raw features directly, we construct a pairwise relationship matrix among samples. First, a Gaussian kernel converts high-dimensional distances into neighborhood probabilities:</p>
+<p>$$p_{j|i} = \frac{\exp(-\|x_i - x_j\|^2 / 2\sigma_i^2)}{\sum_{k \neq i} \exp(-\|x_i - x_k\|^2 / 2\sigma_i^2)}, \qquad p_{ij} = \frac{p_{j|i} + p_{i|j}}{2N}$$</p>
+<p>Here $\sigma_i$ is determined by <strong>Perplexity</strong> (effectively the number of neighbors each sample focuses on). Next, initialize $Y$ and build a low-dimensional relationship matrix $Q$ using a <strong>Student-$t$ distribution</strong>:</p>
+<p>$$q_{ij} = \frac{(1 + \|y_i - y_j\|^2)^{-1}}{\sum_{k \neq l} (1 + \|y_k - y_l\|^2)^{-1}}$$</p>
+<p>The Student-$t$ distribution is used instead of a Gaussian because its heavy tails push dissimilar samples farther apart in 2D, mitigating the <strong>Crowding Problem</strong>. Finally, gradient descent updates $Y$ to minimize the KL divergence:</p>
+<p>$$C_{\text{t-SNE}} = \sum_i \sum_j p_{ij} \log \frac{p_{ij}}{q_{ij}}$$</p>
+<p>Because KL divergence is asymmetric, t-SNE prioritizes keeping nearby high-dimensional neighbors close together.</p>
+<p><strong>Usage and metrics:</strong> In a CoRL paper I reproduced and really liked, comparing pretrained vs. fine-tuned checkpoints shows that the <strong>Silhouette score</strong> of the VLA action head&#x27;s residual stream drops sharply after vanilla fine-tuning (e.g., <code>Pretrained: Silhouette = 0.27</code> $\rightarrow$ <code>Vanilla FT: Silhouette = 0.06</code>), becoming much harder to separate—and this metric correlates closely with OOD generalization.</p>
+      </div>
+    <aside class="source-box">
+      <strong>Original Chinese Post:</strong> Directly translated from my RedNote post
+      <a href="https://www.xiaohongshu.com/explore/6b106434000000002003eec5" target="_blank" rel="noopener">&ldquo;VLA的可解释性分析方法&rdquo;</a>.
+    </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; Xinjiang University</div>
+    <div>
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn">Email</a> &middot;
+      <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener">RedNote</a>
+    </div>
+  </footer>
+</body>
+</html>

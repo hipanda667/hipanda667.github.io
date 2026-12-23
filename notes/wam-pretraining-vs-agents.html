@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes on WAM Pretraining (1): Does It Still Matter When Agents Dominate? — Fangchuan Wang</title>
+  <meta name="description" content="With Fable 5.2 and GPT6-Astra demonstrating strong zero-shot demos while Motubrain 2.0 livestreams 500k-hour WAM pretraining, what concrete capabilities does WAM pretraining actually provide?">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="site-brand" href="../index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../notes/index.html" class="active">Research Notes</a>
+        <a href="../cv.html">CV</a>
+        <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; Back to Research Notes</a></p>
+    <article>
+      <header class="article-header">
+        <div class="article-kicker">World-Action Models</div>
+        <h1 class="article-title">Notes on WAM Pretraining (1): Does It Still Matter When Agents Dominate?</h1>
+        <p class="article-subtitle">Direct translation of my original Chinese note: 关于WAM的预训练（1）</p>
+        <div class="article-meta">
+          <span>2026-11-11</span>
+          <span>4 min read</span>
+          <span>Fangchuan Wang</span>
+        </div>
+        <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">WAM</span><span class="tag">Pretraining</span><span class="tag">Embodied Agents</span><span class="tag">Scaling</span><span class="tag">Real-Robot</span></div>
+      </header>
+      <div class="prose">
+<p><em>(Disclaimer: on the agent side, I have only run a few Astra robot-arm control experiments, so my views may be incomplete; this note also does not discuss RSI or coding-agent-style policies.)</em></p>
+<h2>Two Camps</h2>
+<p>On November 10, <strong>Fable 5.2</strong> was released, reaching <code>64.9%</code> on RoboDojo. Meanwhile, on November 11, <strong>Motubrain 2.0</strong> is still livestreaming its RMB 8.62M WAM pretraining run.</p>
+<p>It has only been 69 days since GPT6-Astra came out on September 3, and this debate between the two paradigms has left many people unsure about direction—wondering whether working on WAMs still makes sense over the next few years, with some arguing agents will just replace VLA/WAM outright.</p>
+<p>Yet looking at Motubrain 2.0&#x27;s live training run: it has run for ~12.7 days, processed 768M samples across 200k steps using 500,000 hours of embodied data for pretraining, and is now continuing into livestreamed post-training.</p>
+<h2>Why Still Emphasize WAM Pretraining?</h2>
+<p>A major reason people are bullish on embodied agents is that they require <strong>no post-training data</strong>—on any robot arm with a well-designed demo setup, they immediately show execution capability and can even beat SFT&#x27;d VLA models. So why still emphasize WAM pretraining?</p>
+<p>As I see it, both routes share the exact same selling point: <strong>strong out-of-distribution generalization</strong>, which is the core problem of robotics. For Fable / Astra, generalization is already close to solved, leaving <strong>execution speed and execution precision</strong> as the main bottlenecks. For WAM, generalization itself is still the central challenge.</p>
+<p><em>(Side note: some people observe that local fine-tuning after large-scale WAM/VLA pretraining degrades pretrained capabilities. I suspect this relates directly to the training objective—a flow-matching head fitting an action loss over a narrow fixed trajectory space. The gripper-inversion issue seen during Motubrain 2.0&#x27;s pretraining livestream, where further training lowered success, may also be tied to this representation behavior.)</em></p>
+<h2>What Pretraining Brings (Using Motubrain 2.0 &amp; Recent Works)</h2>
+<p>One question targeted by the livestream is the same capability agents display: <strong>can pretraining yield zero-shot compositional generalization?</strong> If a model trains on massive data covering grasping, placing, and diverse instructions, can it stitch those skills together? Deploying raw Motubrain 2.0 checkpoints without target-task fine-tuning onto real robots across six randomized-distractor tasks raised average success from <code>23.15%</code> at 10k steps to <code>69.44%</code> at 140k steps.</p>
+<p>Earlier pretraining (like $\pi_{0.5}$) still required task-specific fine-tuning, where pretraining mainly made fine-tuning stronger and more sample-efficient. For example, on a Piper cup-hanging task in the Motubrain 2.0 livestream:</p>
+<ul><li><strong>Without task SFT:</strong> Clean <code>0/20</code>, Random <code>2/20</code></li><li><strong>With 50 demonstrations of SFT:</strong> Clean <code>18/20</code> (<code>90%</code>), Random <code>16/20</code> (<code>80%</code>)</li></ul>
+<p>Combining large-scale runs such as <strong>Motubrain 2.0, GR00T 2, Dyna-2, GE-Act 2.0, and GEN</strong>, we can summarize seven concrete benefits of WAM pretraining:</p>
+<ol><li>More pretraining data yields higher success rates under the same frozen/post-training setup.</li><li>Very few trajectories (even single-digit demos) produce sharp post-training gains—requiring much less post-training data.</li><li>Zero-shot generalization improves with scale, unlocking more 0-to-1 tasks (<code>GE-Act 2.0</code>).</li><li>Holding robot data fixed, adding human video data during pretraining further improves success rates.</li><li>Skills collected on one embodiment transfer to another—cross-embodiment transfer (<code>GR00T 2</code>).</li><li>Language actually becomes useful: changing instructions under the same scene layout yields higher success.</li><li>Stronger in-context and test-time training (TTT) success rates.</li></ol>
+<p>Coming back to the original question: Fable and Astra have largely answered <em>&quot;can it be done?&quot;</em>, with speed remaining the gap—yet what if part of physical capability inherently comes from <strong>speed</strong> itself? WAM pretraining is beginning to exhibit these generalizable abilities too, though it still needs partial post-training and trails agents on true zero-cost generalization for now.</p>
+      </div>
+    <aside class="source-box">
+      <strong>Original Chinese Post:</strong> Directly translated from my RedNote post
+      <a href="https://www.xiaohongshu.com/explore/6af43f5e000000002c00c618" target="_blank" rel="noopener">&ldquo;关于WAM的预训练（1）&rdquo;</a>.
+    </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; Xinjiang University</div>
+    <div>
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn">Email</a> &middot;
+      <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener">RedNote</a>
+    </div>
+  </footer>
+</body>
+</html>

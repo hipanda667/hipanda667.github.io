@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>After LIBERO Is Saturated, What Should VLA Benchmark Next? — Fangchuan Wang</title>
+  <meta name="description" content="With papers routinely reporting 98–100% on LIBERO, is the issue the benchmark or the models, why does everyone still use it, and what should VLA evaluation focus on next?">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="site-brand" href="../index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../notes/index.html" class="active">Research Notes</a>
+        <a href="../cv.html">CV</a>
+        <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; Back to Research Notes</a></p>
+    <article>
+      <header class="article-header">
+        <div class="article-kicker">Benchmarks &amp; Real-Robot Systems</div>
+        <h1 class="article-title">After LIBERO Is Saturated, What Should VLA Benchmark Next?</h1>
+        <p class="article-subtitle">Direct translation of my original Chinese note: LIBERO 被刷爆之后，VLA 还应该刷什么？</p>
+        <div class="article-meta">
+          <span>2026-06-29</span>
+          <span>4 min read</span>
+          <span>Fangchuan Wang</span>
+        </div>
+        <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">LIBERO</span><span class="tag">LIBERO-PRO</span><span class="tag">Benchmarks</span><span class="tag">Evaluation</span><span class="tag">VLA</span></div>
+      </header>
+      <div class="prose">
+<p>In current VLA papers, the opening main benchmark is almost always <strong>LIBERO</strong>, usually followed right away by LIBERO-Plus as the primary experiment, and then RoboTwin or another suite as the second experiment.</p>
+<p>Looking at paper after paper posting glossy numbers like <code>98%</code>, <code>99.2%</code>, and <code>100%</code>, I can&#x27;t help wondering: <strong>now that LIBERO is saturated, why is everyone still benchmarking on it, and where should we go next?</strong></p>
+<h2>Is It the Benchmark&#x27;s Fault or the Model&#x27;s Fault?</h2>
+<p>This debate has never really stopped. Looking at 2025–2026 progress, VLA models are clearly getting more mature, with many strong works expanding data modalities and reasoning mechanisms.</p>
+<p>In a sharing session by a Zhihu author (<em>Mengluohua</em>), I heard an interesting observation: some VLA models trained at large scale on huge datasets don&#x27;t show obvious gains on these benchmarks—sometimes even dipping (citing recent NVIDIA and Qwen efforts). In fact, the earlier $\pi$ series already illustrates this: after massive pretraining, their LIBERO numbers weren&#x27;t always the flashiest, yet their real-world performance received consistent praise.</p>
+<p>So <strong>the benchmark itself probably accounts for the bigger share of the problem</strong>. In the standard LIBERO setup, training and test distributions are very close, so models easily learn stable action patterns—which does not prove they truly understand language instructions, object semantics, or spatial relationships. In 2025, <strong>LIBERO-PRO</strong> (<code>arXiv:2510.03827</code>) ran a revealing test: replacing inference instructions with corrupted instructions or meaningless tokens left action outputs nearly unchanged—turning VLA completely into <strong>&quot;VA&quot;</strong>. Meanwhile, moving object positions or swapping task order caused performance to plummet. To a large extent, this shows models are reproducing high-probability trajectories under fixed layouts and instruction templates rather than understanding and executing tasks.</p>
+<p>Of course, model-side and community factors play a role too. Paper inflation is obvious—easily 20+ VLA arXiv papers a week (not counting unaccepted submissions), with both universities and companies accelerating. Tweaking modalities or recombining existing modules rarely lowers scores because the underlying codebase baselines are already so strong.</p>
+<h2>Why Is Everyone Still Using LIBERO?</h2>
+<p>Concretely, it comes down to three practical reasons:</p>
+<ol><li><strong>Strong recognized baselines:</strong> Widely accepted baselines like $\pi_{0.5}$ (<code>arXiv:2504.16054</code>) and OpenVLA-OFT (<code>arXiv:2502.19645</code>) sit around <code>96–97%</code>, and codebases like StarVLA (<code>arXiv:2604.05014</code>) already hit <code>97–98%</code>. As long as a new method doesn&#x27;t break the original recipe, LIBERO scores won&#x27;t look bad. In other words, LIBERO is still a convenient <strong>sanity check</strong>, even though it can no longer prove fundamental capability gains on its own.</li><li><strong>Fast and cheap to train:</strong> The dataset is relatively small; well-resourced embodied labs can finish a full experimental sweep in a single day, making iteration speed huge.</li><li><strong>Community consensus:</strong> Everyone uses it and accepts it—if papers get accepted with it, why drop it?</li></ol>
+<h2>Where Should VLA Evaluation Go Next?</h2>
+<p>First, benchmarks need to catch up. Evaluating a model shouldn&#x27;t just look at aggregate success rate—or even just add simple perturbations—it should focus on <strong>what the model truly learned</strong>: did it compress physical-world semantics, or did it just memorize trajectory replay?</p>
+<p>Rather than just bolting on another &quot;XX thinking&quot; or &quot;XX CoT&quot;, we should care whether the model learns genuine compression and long-horizon capability (ideally moving toward <em>&quot;train once, evaluate across all benchmarks&quot;</em>). And instead of focusing only on a <code>+1%</code> bump, we should <strong>explain where that <code>+1%</code> comes from</strong>: better language grounding, stronger spatial generalization, better historical memory, stronger failure recovery—or simply a recipe better tuned to the current benchmark?</p>
+<h3>Works Mentioned</h3>
+<ul><li>LIBERO (<code>arXiv:2306.03310</code>)</li><li>OpenVLA-OFT (<code>arXiv:2502.19645</code>)</li><li>$\pi_{0.5}$ (<code>arXiv:2504.16054</code>)</li><li>LIBERO-PRO (<code>arXiv:2510.03827</code>)</li><li>StarVLA (<code>arXiv:2604.05014</code>)</li></ul>
+      </div>
+    <aside class="source-box">
+      <strong>Original Chinese Post:</strong> Directly translated from my RedNote post
+      <a href="https://www.xiaohongshu.com/explore/6a423b5f000000000f032338" target="_blank" rel="noopener">&ldquo;LIBERO 被刷爆之后，VLA 还应该刷什么？&rdquo;</a>.
+    </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; Xinjiang University</div>
+    <div>
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn">Email</a> &middot;
+      <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener">RedNote</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Role of Language in Pretraining: Notes on SWAM — Fangchuan Wang</title>
+  <meta name="description" content="Sharing a very interesting paper (SWAM) examining how much pretrained video-language capability survives action training, from both data-side caption richness and model-side architecture decoupling.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="site-brand" href="../index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../notes/index.html" class="active">Research Notes</a>
+        <a href="../cv.html">CV</a>
+        <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; Back to Research Notes</a></p>
+    <article>
+      <header class="article-header">
+        <div class="article-kicker">World-Action Models</div>
+        <h1 class="article-title">The Role of Language in Pretraining: Notes on SWAM</h1>
+        <p class="article-subtitle">Direct translation of my original Chinese note: Language在预训练中的作用</p>
+        <div class="article-meta">
+          <span>2026-12-17</span>
+          <span>3 min read</span>
+          <span>Fangchuan Wang</span>
+        </div>
+        <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">WAM</span><span class="tag">SWAM</span><span class="tag">Video Pretraining</span><span class="tag">Language Grounding</span><span class="tag">OOD Generalization</span></div>
+      </header>
+      <div class="prose">
+<p>Sharing a very interesting piece of work: recent discussions around World-Action Models (WAM) mostly focus on architecture—such as how to fuse video and action streams, or whether to generate future frames at inference time. Yet a more fundamental question has rarely been answered: <strong>after introducing action training, how much of the language–video capability learned during video pretraining is still preserved?</strong></p>
+<p><strong>SWAM</strong>, released jointly by Shanghai Jiao Tong University, Shanghai Innovation Institute, and Noematrix, investigates this question from both the data and model sides—studying how to preserve this prior and extend it into generalizable robot control.</p>
+<h2>1. Data Side: Increasing the Richness and Diversity of Language Supervision</h2>
+<p>Based on roughly 47,000 hours of multi-source data, the team re-segmented sub-tasks using Qwen and Seed and annotated them with three levels of detail (<em>Brief / Medium / Detailed</em>) for action descriptions, plus scene and lighting descriptions.</p>
+<p>The results show that more detailed descriptions yield higher success rates in randomized scenes:</p>
+<ul><li><strong>Brief:</strong> <code>47.20%</code></li><li><strong>Medium:</strong> <code>49.60%</code></li><li><strong>Detailed:</strong> <code>53.52%</code></li><li><strong>Detailed + Environment/Lighting description:</strong> <code>55.04%</code></li></ul>
+<p>Meanwhile, clean-scene success rates remained almost unchanged (<code>83.60%</code> to <code>83.92%</code>), showing that language quality primarily drives <strong>out-of-distribution generalization</strong>.</p>
+<p>Motivated by this, the team audited open-source robot datasets and found extreme instruction homogeneity: <strong>145,000 trajectories corresponded to only 592 unique instructions</strong>. Merely applying synonym paraphrasing lifted randomized-scene success from <code>50.80%</code> to <code>54.96%</code>, and rewriting per-trajectory detailed descriptions raised it further to <code>56.16%</code>.</p>
+<h2>2. Model Side: The Action Branch Does Not Directly Read Language</h2>
+<p>The model uses <strong>Wan2.2-TI2V-5B</strong> as the video branch paired with a randomly initialized Action DiT in a dual-stream MoT structure. Language enters <em>only</em> the video branch via cross-attention, while the action branch reads video tokens through layer-wise shared masked attention to obtain language information indirectly.</p>
+<p>The authors argue that adding a newly initialized, unpretrained text pathway directly to the action branch can interfere with reusing the video branch&#x27;s pretrained semantics. Empirically, randomized-scene success rates were:</p>
+<ul><li><strong>Single-stream architecture:</strong> <code>52.56%</code></li><li><strong>Standard dual-stream architecture:</strong> <code>52.48%</code></li><li><strong>Removing the text pathway from the action branch:</strong> <code>57.36%</code></li></ul>
+<p>While the VLA community already has quite a few <em>&quot;what matters&quot;</em> studies, the WAM field is still mostly in an architecture-exploration phase. Together, these two sets of results from the data and model sides point to the same conclusion: <strong>WAM generalization depends mainly on preserving video-pretraining priors, rather than adding extra modules.</strong></p>
+      </div>
+    <aside class="source-box">
+      <strong>Original Chinese Post:</strong> Directly translated from my RedNote post
+      <a href="https://www.xiaohongshu.com/explore/6b2400e5000000000401be42" target="_blank" rel="noopener">&ldquo;Language在预训练中的作用&rdquo;</a>.
+    </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; Xinjiang University</div>
+    <div>
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn">Email</a> &middot;
+      <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener">RedNote</a>
+    </div>
+  </footer>
+</body>
+</html>

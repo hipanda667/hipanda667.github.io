@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K-Means + PCA Analysis Works Surprisingly Well on VLA — Fangchuan Wang</title>
+  <meta name="description" content="Applying K-Means + PCA visualization separately to VLA video layers and action layers across four LIBERO-Goal tasks reveals clear task separation in video layers but overlapping cross-task activations in the action head.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="site-brand" href="../index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../notes/index.html" class="active">Research Notes</a>
+        <a href="../cv.html">CV</a>
+        <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p style="margin:0 0 1.25rem;font-size:0.88rem;"><a href="index.html">&larr; Back to Research Notes</a></p>
+    <article>
+      <header class="article-header">
+        <div class="article-kicker">Interpretability &amp; Representations</div>
+        <h1 class="article-title">K-Means + PCA Analysis Works Surprisingly Well on VLA</h1>
+        <p class="article-subtitle">Direct translation of my original Chinese note: K-means+pca的分析对vla好有效！</p>
+        <div class="article-meta">
+          <span>2026-10-25</span>
+          <span>3 min read</span>
+          <span>Fangchuan Wang</span>
+        </div>
+        <div class="tag-list" style="margin-top:0.75rem;"><span class="tag">VLA</span><span class="tag">Action Subspace</span><span class="tag">K-Means</span><span class="tag">PCA</span><span class="tag">LIBERO-Goal</span></div>
+      </header>
+      <div class="prose">
+<p>Recently I have been learning visualization and representation-analysis techniques. Following Prof. Sida Liu&#x27;s K-Means + PCA analysis, I ran a visualization on a VLA model and found the results very interesting.</p>
+<p>I split the VLA into three parts: the <strong>video layers</strong>, the <strong>action layers</strong>, and the <strong>joint full model</strong>. I selected four different tasks from <strong>LIBERO-Goal</strong> (<em>Open drawer</em>, <em>Push plate</em>, <em>Bowl on plate</em>, <em>Bottle on rack</em>), collected their activations, ran K-Means to form four clusters ($K = 4$), and projected them into 2D via PCA to see what structure exists in the model&#x27;s activation space.</p>
+<p>Originally, I wanted to mimic Prof. Liu&#x27;s analysis of how Qwen organizes Monday through Sunday—checking whether the discovered clusters cleanly match semantic task identities. For VLA, however, it turned out somewhat differently.</p>
+<p>Looking at the video-layer plots (one colored by ground-truth task, one colored by K-Means cluster): the clusters themselves separate very cleanly. When colored by task, some tasks fall into different clusters and occasionally overlap slightly, yet overall the <strong>video activations still clearly separate different tasks</strong>, whether viewed by task label or by cluster assignment.</p>
+<p>In the <strong>action layers</strong>, however, things look completely different. The clusters themselves are no longer cleanly separated, and <strong>the activation spaces of different tasks overlap substantially</strong>.</p>
+<p>Does this mean the action head may have a <strong>cross-task shared activation space</strong>? The video layers partition activations into distinct spaces according to the task, yet after the action head consumes these relatively distinct representations, it produces similar and overlapping activations.</p>
+<p>Could this be one source of pretraining generalization? If so, we shouldn&#x27;t only increase the diversity of the action space—we should also increase the diversity of input prompts and tasks.</p>
+<p><em>(Note: I originally titled this post &quot;Does the action head have a cross-task shared activation space?&quot; before softening the title to reflect the exploratory nature of this visualization.)</em></p>
+      </div>
+    <aside class="source-box">
+      <strong>Original Chinese Post:</strong> Directly translated from my RedNote post
+      <a href="https://www.xiaohongshu.com/explore/6adcf0400000000033034ca7" target="_blank" rel="noopener">&ldquo;K-means+pca的分析对vla好有效！&rdquo;</a>.
+    </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; Xinjiang University</div>
+    <div>
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn">Email</a> &middot;
+      <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener">RedNote</a>
+    </div>
+  </footer>
+</body>
+</html>

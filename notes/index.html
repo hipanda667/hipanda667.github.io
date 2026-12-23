@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research Notes — Fangchuan Wang</title>
+  <meta name="description" content="Research notes on VLA, World-Action Models, mechanistic interpretability, and real-robot deployment.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="site-brand" href="../index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../notes/index.html" class="active">Research Notes</a>
+        <a href="../cv.html">CV</a>
+        <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="article-header" style="margin-bottom:1.5rem;">
+      <div class="article-kicker">Research Notes &amp; Deep Dives</div>
+      <h1 class="article-title">Embodied AI, VLA/WAM &amp; Interpretability Notes</h1>
+      <p class="article-subtitle">English direct translations of my Chinese embodied AI, VLA/WAM, interpretability, and real-robot notes originally published on <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener">RedNote</a>.</p>
+    </section>
+
+    <div class="filter-bar" role="tablist" aria-label="Filter notes by topic">
+        <button class="filter-btn active" type="button" data-filter="all">All (8)</button>
+        <button class="filter-btn" type="button" data-filter="interpretability">Interpretability &amp; Representations</button>
+        <button class="filter-btn" type="button" data-filter="wam">World-Action Models</button>
+        <button class="filter-btn" type="button" data-filter="systems">Benchmarks &amp; Real-Robot Systems</button>
+    </div>
+
+    <section>
+      <article class="note-row" data-category="wam">
+        <div class="note-date">2026-12-17</div>
+        <div>
+          <a class="note-title" href="swam-preserving-video-language-priors.html">The Role of Language in Pretraining: Notes on SWAM</a>
+          <p class="note-excerpt">Sharing a very interesting paper (SWAM) examining how much pretrained video-language capability survives action training, from both data-side caption richness and model-side architecture decoupling.</p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;">World-Action Models</span>
+            <span class="tag">WAM</span><span class="tag">SWAM</span><span class="tag">Video Pretraining</span><span class="tag">Language Grounding</span><span class="tag">OOD Generalization</span>
+          </div>
+        </div>
+      </article>
+      <article class="note-row" data-category="interpretability">
+        <div class="note-date">2026-12-03</div>
+        <div>
+          <a class="note-title" href="vla-interpretability-methods.html">Interpretability Analysis Methods for VLA</a>
+          <p class="note-excerpt">A walkthrough of common representation analysis methods used in VLA interpretability—PCA, Linear Probe, CKA, and t-SNE—covering how they work, when to use them, and what they can and cannot show.</p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;">Interpretability &amp; Representations</span>
+            <span class="tag">VLA</span><span class="tag">Interpretability</span><span class="tag">PCA</span><span class="tag">Linear Probe</span><span class="tag">CKA</span><span class="tag">t-SNE</span>
+          </div>
+        </div>
+      </article>
+      <article class="note-row" data-category="wam">
+        <div class="note-date">2026-11-11</div>
+        <div>
+          <a class="note-title" href="wam-pretraining-vs-agents.html">Notes on WAM Pretraining (1): Does It Still Matter When Agents Dominate?</a>
+          <p class="note-excerpt">With Fable 5.2 and GPT6-Astra demonstrating strong zero-shot demos while Motubrain 2.0 livestreams 500k-hour WAM pretraining, what concrete capabilities does WAM pretraining actually provide?</p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;">World-Action Models</span>
+            <span class="tag">WAM</span><span class="tag">Pretraining</span><span class="tag">Embodied Agents</span><span class="tag">Scaling</span><span class="tag">Real-Robot</span>
+          </div>
+        </div>
+      </article>
+      <article class="note-row" data-category="interpretability">
+        <div class="note-date">2026-10-25</div>
+        <div>
+          <a class="note-title" href="kmeans-pca-vla-action-subspace.html">K-Means + PCA Analysis Works Surprisingly Well on VLA</a>
+          <p class="note-excerpt">Applying K-Means + PCA visualization separately to VLA video layers and action layers across four LIBERO-Goal tasks reveals clear task separation in video layers but overlapping cross-task activations in the action head.</p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;">Interpretability &amp; Representations</span>
+            <span class="tag">VLA</span><span class="tag">Action Subspace</span><span class="tag">K-Means</span><span class="tag">PCA</span><span class="tag">LIBERO-Goal</span>
+          </div>
+        </div>
+      </article>
+      <article class="note-row" data-category="systems">
+        <div class="note-date">2026-08-18</div>
+        <div>
+          <a class="note-title" href="real-robot-vla-deployment-checklist.html">Real-Robot VLA Deployment Experience</a>
+          <p class="note-excerpt">Hands-on notes from deploying VLA policies on Piper robotic arms—covering the three-machine setup (training, inference, robot control), data collection, normalization checks, async inference, and debugging.</p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;">Benchmarks &amp; Real-Robot Systems</span>
+            <span class="tag">Real-Robot</span><span class="tag">Piper</span><span class="tag">ROS</span><span class="tag">Async Inference</span><span class="tag">Deployment</span><span class="tag">VLA</span>
+          </div>
+        </div>
+      </article>
+      <article class="note-row" data-category="systems">
+        <div class="note-date">2026-08-04</div>
+        <div>
+          <a class="note-title" href="long-horizon-vla-memory.html">Long-Horizon VLA and Memory</a>
+          <p class="note-excerpt">Why VLAs cannot simply copy 1M-token LLM context windows, and a personal summary of how 2024–2026 VLA papers construct pixel-level, latent, external, and structured memory.</p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;">Benchmarks &amp; Real-Robot Systems</span>
+            <span class="tag">VLA</span><span class="tag">Memory</span><span class="tag">Long-Horizon</span><span class="tag">Latency</span><span class="tag">Survey</span>
+          </div>
+        </div>
+      </article>
+      <article class="note-row" data-category="systems">
+        <div class="note-date">2026-06-29</div>
+        <div>
+          <a class="note-title" href="beyond-libero-vla-benchmarks.html">After LIBERO Is Saturated, What Should VLA Benchmark Next?</a>
+          <p class="note-excerpt">With papers routinely reporting 98–100% on LIBERO, is the issue the benchmark or the models, why does everyone still use it, and what should VLA evaluation focus on next?</p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;">Benchmarks &amp; Real-Robot Systems</span>
+            <span class="tag">LIBERO</span><span class="tag">LIBERO-PRO</span><span class="tag">Benchmarks</span><span class="tag">Evaluation</span><span class="tag">VLA</span>
+          </div>
+        </div>
+      </article>
+      <article class="note-row" data-category="wam">
+        <div class="note-date">2026-05-11</div>
+        <div>
+          <a class="note-title" href="wam-vla-unified-state-transition.html">WAM and VLA Ultimately Learn the Same Thing: Predicting State</a>
+          <p class="note-excerpt">Why calling a query token a &#x27;future token&#x27; does not automatically make it predict the future, four concrete tests for a genuine state token, and a unified view of VLA and WAM.</p>
+          <div class="tag-list">
+            <span class="tag" style="color:var(--accent);font-weight:550;">World-Action Models</span>
+            <span class="tag">WAM</span><span class="tag">VLA</span><span class="tag">Latent State</span><span class="tag">World Models</span><span class="tag">Representation Learning</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; Xinjiang University</div>
+    <div>
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn">Email</a> &middot;
+      <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener">RedNote</a>
+    </div>
+  </footer>
+</body>
+</html>

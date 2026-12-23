@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV — Fangchuan Wang</title>
+  <meta name="description" content="Curriculum Vitae of Fangchuan Wang (王方川)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="site-brand" href="index.html">Fangchuan Wang<span class="cn-name">王方川</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html#about">About</a>
+        <a href="index.html#publications">Publications</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="notes/index.html">Research Notes</a>
+        <a href="cv.html" class="active">CV</a>
+        <button id="theme-toggle" class="theme-toggle" type="button">Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-header" style="margin-bottom:0.5rem;">
+      <div>
+        <h1 class="hero-name" style="font-size:1.75rem;">Fangchuan Wang <span class="cn">王方川</span></h1>
+        <p style="margin:0.25rem 0 0;font-size:0.92rem;color:var(--text-muted);">
+          <a href="mailto:wangfangchuan@stu.xju.edu.cn">wangfangchuan@stu.xju.edu.cn</a> &middot;
+          <a href="https://github.com/hipanda667" target="_blank" rel="noopener">github.com/hipanda667</a> &middot;
+          <a href="https://hipanda667.github.io">hipanda667.github.io</a>
+        </p>
+      </div>
+      <button class="pill-link no-print" type="button" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <section class="section" style="margin-top:1.5rem;">
+      <div class="section-header"><h2>Education</h2></div>
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-title">Xinjiang University</span>
+          <span class="exp-date">Sep 2025 – Jun 2029 (Expected)</span>
+        </div>
+        <div class="exp-sub">B.S. in Data Science and Big Data Technology · School of Mathematics and System Sciences</div>
+        <p style="margin:0.2rem 0 0;font-size:0.91rem;">GPA: 4.03 / 5.0 · Rank: 7 / 74 (Top 9.5%) · Coursework &amp; Self-Study: Mathematical Analysis, Advanced Algebra, Stanford CS336, Dive into Deep Learning</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header"><h2>Publications &amp; Preprints</h2></div>
+      <ol class="exp-bullets">
+        <li>
+          <strong>Making Future-Predictive Representations Actionable (RelayWAM)</strong> (First Author, arXiv 2026).<br>
+          <span style="color:var(--text-muted);font-size:0.9rem;"><span class="me">Fangchuan Wang</span>, Hao Zhang, Qiyan Zhao, Huanqi Zhao, Guanting Ye, Xu-Yao Zhang, Yuqing Gao</span>
+        </li>
+        <li>
+          <strong>Ordered Action Transport for Generative Robot Policies (AT-RoPE)</strong> (Co-First Author, Preprint 2026).<br>
+          <span style="color:var(--text-muted);font-size:0.9rem;">Guanting Ye*, <span class="me">Fangchuan Wang*</span>, Wenhao Yu, Jiahao Li, Haohan Ge, Qiyan Zhao, Xiaofeng Zhang, Sin-Chi Kuok, Ka-Veng Yuen</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <div class="section-header"><h2>Research Experience</h2></div>
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-title">Shanghai Jiao Tong University (SJTU) — RhOS Lab</span>
+          <span class="exp-date">Aug 2026 – Sep 2026</span>
+        </div>
+        <div class="exp-sub">Embodied AI Research Intern (On-site)</div>
+        <ul class="exp-bullets">
+          <li>Rebuilt real-robot teleoperation, Human-in-the-Loop (HIL) collection, and automated cleaning pipelines on an ALOHA (4-arm Piper) platform for fine-grained tasks such as precision balance weighing.</li><li>Built a from-scratch &pi;<sub>0.5</sub> fine-tuning pipeline in <strong>RLinf</strong> and reproduced two-stage RL-Token training on real Piper manipulators, substantially improving end-effector accuracy.</li><li>Refactored the legacy ROS 1 inference client with <strong>Real-Time Chunking (RTC) and asynchronous inference</strong>, cutting end-to-end task completion time from <strong>75s to 45s (~40% reduction)</strong> at unchanged model latency.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header"><h2>Selected Projects</h2></div>
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-title">HubVLA: Coordinate-Aware Context Compression for VLA</span>
+          <span class="exp-date">Jun 2026 – Jul 2026</span>
+        </div>
+        <div class="exp-sub">PyTorch · StarVLA-PI · Flow Matching · LIBERO</div>
+        <p style="margin:0.2rem 0 0;font-size:0.91rem;">Designed ACR-Hub, a coordinate-aware token registry and learnable Hub-Query resampler that compresses heterogeneous visual, linguistic, proprioceptive, and historical tokens into fixed-length action-context tokens for a Flow Matching head. Reached <strong>94.2% SR</strong> on LIBERO-Goal at 20k steps (+10.8 pp over the 83.4% baseline).</p>
+      </div>
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-title">Single Piper Recorder &amp; 100 Hz Multi-Model Real-Robot Platform</span>
+          <span class="exp-date">Jul 2026 – Present</span>
+        </div>
+        <div class="exp-sub">SocketCAN · Piper SDK · LeRobot · ROS · WALL-OSS / DM0.5 / Fast-WAM / π0.5</div>
+        <p style="margin:0.2rem 0 0;font-size:0.91rem;">Open-source Piper-to-LeRobot recording toolkit for drag teaching, dual-camera capture, dataset validation, and 100 Hz single-CAN master-slave teleoperation. Unified closed-loop deployment interface benchmarking WALL-OSS, DM0.5, Fast-WAM, and &pi;<sub>0.5</sub> on real-robot fruit picking under lighting perturbations.</p>
+      </div>
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-title">Piper 6D Autonomous Grasping System</span>
+          <span class="exp-date">Jun 2026</span>
+        </div>
+        <div class="exp-sub">ROS 2 · RealSense · GraspNet · FastAPI · TF2 · RViz2</div>
+        <p style="margin:0.2rem 0 0;font-size:0.91rem;">End-to-end 6D grasping loop combining RealSense RGB-D point-cloud cropping, voxel downsampling, and color filtering with remote GPU GraspNet inference over FastAPI, TF2 coordinate transforms, inverse kinematics, and RViz2 monitoring.</p>
+      </div>
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-title">TinyMoELLM: From-Scratch Dense/MoE Transformer</span>
+          <span class="exp-date">Jan 2026 – Feb 2026</span>
+        </div>
+        <div class="exp-sub">PyTorch · NCCL DDP · BF16 · RoPE · MoE · KV-Cache</div>
+        <p style="margin:0.2rem 0 0;font-size:0.91rem;">Built a Decoder-Only Transformer supporting MHA/GQA and Dense/MoE routing from scratch following Stanford CS336, trained with BF16 DDP on TinyStories / TinyStories-Instruct (response-only val loss 1.1876). Layer-wise KV-Cache boosted decode throughput by ~17%, and grouped expert dispatch accelerated MoE router microbenchmarks by 3.2–4.0&times;.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header"><h2>Skills &amp; Community Output</h2></div>
+      <ul class="exp-bullets">
+        <li><strong>Robotics &amp; Systems:</strong> ROS 1 / ROS 2, RViz2, LeRobot, RLinf, SocketCAN, ALOHA / Piper / YAM / SO-101 bring-up, HIL teleoperation, 3D-printed fixtures, STM32</li>
+        <li><strong>ML &amp; Infrastructure:</strong> Python, PyTorch, Distributed Training (DDP / DeepSpeed), Mechanistic Interpretability (Probing, Attribution, CKA), Linux / SSH Clusters, Git, Docker, LaTeX</li>
+        <li><strong>Technical Writing:</strong> 50+ embodied AI, VLA/WAM, and interpretability research notes published on RedNote (7,000+ likes &amp; bookmarks)</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>&copy; 2026 Fangchuan Wang (王方川) &middot; Xinjiang University</div>
+    <div>
+      <a href="mailto:wangfangchuan@stu.xju.edu.cn">Email</a> &middot;
+      <a href="https://github.com/hipanda667" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href="https://www.xiaohongshu.com/user/profile/684a5080000000001d00b030" target="_blank" rel="noopener">RedNote</a>
+    </div>
+  </footer>
+</body>
+</html>
