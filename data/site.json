@@ -12,7 +12,7 @@
   "location": "Urumqi / Shanghai, China",
   "avatar": "assets/img/avatar.jpg",
   "bio_paragraphs": [
-    "I am an undergraduate student in Data Science and Big Data Technology at the School of Mathematics and System Sciences, <strong>Xinjiang University</strong> (2025–2029, GPA 4.03/5.0, Rank 7/74). Previously, I was an Embodied AI Research Intern at the <strong>RhOS Lab, Shanghai Jiao Tong University</strong>, working on real-robot manipulation, RL-based fine-tuning, and low-latency deployment on ALOHA/Piper platforms.",
+    "I am an undergraduate student in Data Science and Big Data Technology at the School of Mathematics and System Sciences, <strong>Xinjiang University</strong> (2025–2029). Previously, I was an Embodied AI Research Intern at the <strong>RhOS Lab, Shanghai Jiao Tong University</strong>, working on real-robot manipulation, RL-based fine-tuning, and low-latency deployment on ALOHA/Piper platforms.",
     "My research centers on <strong>Vision-Language-Action (VLA) models</strong>, <strong>World-Action Models (WAM)</strong>, and <strong>mechanistic interpretability for robotic policies</strong>. I am particularly interested in diagnosing how future-predictive representations, temporal action transport, and language priors are internally encoded and utilized—and turning those mechanistic findings into cleaner architectures and reliable real-robot systems."
   ],
   "callout": "I am actively seeking research internships and future <strong>MPhil / PhD opportunities</strong> in Embodied AI, Robot Learning, and Multimodal Representation Learning. Feel free to reach out via email.",
@@ -149,7 +149,7 @@
       "school": "Xinjiang University",
       "degree": "B.S. in Data Science and Big Data Technology · School of Mathematics and System Sciences",
       "period": "Sep 2025 – Jun 2029 (Expected)",
-      "details": "GPA: 4.03 / 5.0 · Rank: 7 / 74 (Top 9.5%) · Coursework & Self-Study: Mathematical Analysis, Advanced Algebra, Stanford CS336, Dive into Deep Learning"
+      "details": "Coursework & Self-Study: Mathematical Analysis, Advanced Algebra, Stanford CS336, Dive into Deep Learning"
     }
   ],
   "skills": [
